@@ -1,10 +1,9 @@
 title: fig_w 9 (the page is 7.3 in wide)
 plan: bounds-presence
 simulates: A model thinks in the wrong units or adds a zero.
-today: gap
+today: ok
 observed: >-
-  check says 0 errors. The figure runs off the page and the prompt is squeezed into a narrow column. build then
-  reports "4 pages; budget 2" and "page 3 is blank" without naming fig_w.
+  Caught (Dec 2026): ERROR bad item 1: figure bad_a prints 9.00 in wide (fig_w 9) but only 6.15 in fits there; set fig_w to 6.1 or less, or use layout: stacked (up to 7.3 in)
 stage: check
 expect:
   outcome: error

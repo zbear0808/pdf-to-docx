@@ -1,8 +1,9 @@
 title: An angle labeled 30 degrees that is drawn at 45 degrees
 plan: bounds-presence
 simulates: Coordinates and label text chosen independently.
-today: gap
-observed: figs says 0 errors, 0 warnings.
+today: ok
+observed: >-
+  Caught (Dec 2026): WARN  bad figure bad_a: angle label 30° is drawn at 45°
 stage: figs
 expect:
   outcome: warn

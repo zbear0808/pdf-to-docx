@@ -1,10 +1,9 @@
 title: P((0, 0)) for a single point (it returns shape (1, 2); P(0, 0) returns (2,))
 plan: bounds-presence
 simulates: The natural way to write one point is the one that breaks.
-today: gap
+today: ok
 observed: >-
-  figs crashes with a numpy "setting an array element with a sequence" error inside the library, with no file or
-  line of the figure code.
+  Caught (Dec 2026): ERROR figures/bad.py:9: 'O = P((0, 0))' makes a 1x2 array (a list of one point), not a point. Write P(0, 0)
 stage: figs
 expect:
   outcome: error

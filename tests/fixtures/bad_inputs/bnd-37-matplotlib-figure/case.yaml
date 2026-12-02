@@ -2,10 +2,9 @@ title: A figure function that returns a matplotlib Figure
 plan: bounds-presence
 simulates: >-
   A model that does not use the helper library draws with pyplot and returns the figure (or calls savefig).
-today: gap
+today: ok
 observed: >-
-  figs crashes with "TypeError: @figure('bad_a') returned Figure, not Figure". Both classes are called Figure, so
-  the message does not say what is wrong.
+  Caught (Dec 2026): ERROR figures/bad.py:9 (figure bad_a): @figure('bad_a') returned a matplotlib Figure; draw with lesson_builder.figures.Figure (f = Figure(width_in=..., height_in=...)) and return f, not pyplot
 stage: figs
 expect:
   outcome: error

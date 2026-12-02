@@ -1,8 +1,9 @@
 title: label_poly given two names for three vertices
 plan: bounds-presence
 simulates: A model drops a name from the list.
-today: gap
-observed: figs says 0 errors, 0 warnings. One vertex is silently left unlabeled.
+today: ok
+observed: >-
+  Caught (Dec 2026): ERROR figures/bad.py:12 (figure bad_a): ValueError: label_poly got 2 names ['A', 'B'] for 3 points; give one name per point (None leaves a point unlabeled)
 stage: figs
 expect:
   outcome: error

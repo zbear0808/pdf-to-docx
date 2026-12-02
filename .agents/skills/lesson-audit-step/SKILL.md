@@ -79,8 +79,9 @@ Load the skills your brief lists: `lesson-style` (the rules to check), this skil
 
 | Defect | Fix |
 |---|---|
-| Figure text small, or a label warning | Raise `fig_w`, enlarge the figure, or move points apart in `figures/<stem>.py` |
-| Label in the wrong place for the math | `direction=`, or `fixed=True` if the auto spot is wrong |
+| Figure text small, or a label touching ink | Raise `fig_w`, enlarge the figure, or move points apart in `figures/<stem>.py` |
+| Label in the wrong place for the math | `direction=`, or `fixed=True` if the auto spot is wrong (still must not touch ink) |
+| Side or angle label not drawn to scale (`figs` WARN) | Move the points to match (add `assert_lengths`), or `to_scale=False` if the prompt says not to scale |
 | Figure contradicts the problem | Change the points and add an assert |
 | Answer visible on the student copy | Move that ink to `layer="answer"`, or reword the prompt |
 | Too little room | Raise `work:` / `box:` |

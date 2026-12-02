@@ -1,0 +1,15 @@
+title: Text drawn with ax.text inside Figure.custom at 5 pt
+plan: bounds-presence
+simulates: A model writes a note into a custom drawing with a small matplotlib fontsize.
+today: ok
+observed: >-
+  The size check only counted f.label / f.text sizes, so text from Figure.custom was never measured.
+stage: figs
+expect:
+  outcome: error
+  mention: [item 1, pt]
+fix_figure:
+  - old: |-
+      fontsize=5
+    new: |-
+      fontsize=11

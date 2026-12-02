@@ -1,0 +1,17 @@
+title: A side label pinned on top of its segment (offset_pt=0, fixed=True)
+plan: bounds-presence
+simulates: >-
+  A model nudges a label by hand until the warning goes away, then pins it with fixed=True. The label prints on the
+  line, which students read as a smudge or a different number.
+today: ok
+observed: >-
+  Was a WARN that suggested fixed=True, so the build passed. Now an ERROR that says fixed=True does not clear it.
+stage: figs
+expect:
+  outcome: error
+  mention: [bad_a, touches]
+fix_figure:
+  - old: |-
+      , offset_pt=0, fixed=True)
+    new: |-
+      )

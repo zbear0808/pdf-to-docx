@@ -1,11 +1,13 @@
 """Figure with a "given" layer (black, student copy) and an "answer" layer (red, key only)."""
 from __future__ import annotations
 
+import ast
 import hashlib
 import importlib.util
 import json
 import re
 import sys
+import traceback
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -34,7 +36,26 @@ TRIM_PAD = 8
 MARGIN_IN = 0.75  # blank canvas around the axes so nothing is clipped; trimmed away afterwards
 RC = {"mathtext.fontset": "stix", "font.family": "STIXGeneral"}
 LAYERS = ("given", "answer")
-COLORS = {"given": BLACK, "answer": RED}
+
+
+class _LayerColors(dict):
+    def __missing__(self, layer):
+        raise ValueError(f"layer {layer!r} is not a layer. Use \"given\" (student copy, black) or \"answer\" "
+                         "(key only, red)")
+
+
+COLORS = _LayerColors(given=BLACK, answer=RED)
+SCALE_TOL = 0.10    # numeric side labels of one shape: drawn length / label may differ by this fraction
+ANGLE_TOL = 5.0     # a numeric angle label may differ from the drawn angle by this many degrees
+_NUM = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(?:cm|mm|in|ft|m|km|yd|mi|units?)?\.?\s*$")
+_DEG = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(?:°|\^\s*\{?\\circ\}?|\\degree)\s*$")
+
+
+def _number(s: str, deg: bool = False) -> float | None:
+    """The number a label prints ("3", "$4.5$ cm", "30°", "$30^\\circ$"), or None for x, 2x+1, 3√2, ..."""
+    t = re.sub(r"\\(?:text|mathrm)\{([^}]*)\}", r"\1", s.replace("$", ""))
+    m = (_DEG if deg else _NUM).match(t.replace(r"\,", "").replace(r"\ ", " "))
+    return float(m.group(1)) if m else None
 
 
 @dataclass
@@ -85,15 +106,23 @@ class Figure:
     actual_size="cm" (or "mm", "in"): one data unit prints as one centimetre (millimetre, inch), so a ruler on
     the paper measures the lengths in the drawing. The canvas then fits the drawing at that scale (leave out
     width_in and height_in), and the item must print it at its drawn width (no fig_w / fig); `check` measures
-    the printed width in the PDF."""
+    the printed width in the PDF.
+
+    to_scale=True (default): numeric side labels of one shape must match the drawn lengths within 10%, and a
+    numeric angle label the drawn angle within 5 degrees (`figs` warns). to_scale=False for a figure that is
+    meant to be not to scale."""
     width_in: float = 0.0
     height_in: float = 0.0
     name: str | None = None
     key_frame: str = "same"
     actual_size: str | None = None
+    to_scale: bool = True
     _ops: list[_Op] = field(default_factory=list, repr=False)
     lint: list[str] = field(default_factory=list, repr=False)
     _placed: bool = field(default=False, repr=False)
+    _sides: list = field(default_factory=list, repr=False)    # (a, b, number, text) of numeric side labels
+    _angles: list = field(default_factory=list, repr=False)   # (vertex, p1, p2, degrees, text)
+    _custom_pt: list = field(default_factory=list, repr=False)  # sizes of text drawn by Figure.custom
 
     def __post_init__(self):
         if self.key_frame not in ("same", "union"):
@@ -189,8 +218,12 @@ class Figure:
 
     def label_poly(self, pts, names, layer="given", overrides=None, offset_pt=10):
         pts = np.asarray(pts, float)
+        names = list(names)
+        if len(names) != len(pts):
+            raise ValueError(f"label_poly got {len(names)} names {names} for {len(pts)} points; give one name per "
+                             "point (None leaves a point unlabeled)")
         overrides = overrides or {}
-        for p, nm, d in zip(pts, list(names), vertex_directions(pts)):
+        for p, nm, d in zip(pts, names, vertex_directions(pts)):
             if nm is not None:
                 self.label(p, nm, layer=layer, direction=overrides.get(nm, d), offset_pt=offset_pt)
 
@@ -266,10 +299,14 @@ class Figure:
         nrm /= np.linalg.norm(nrm)
         if np.dot(nrm, m - np.asarray(center, float)) < 0:
             nrm = -nrm
+        if (num := _number(str(text))) is not None and num > 0:
+            self._sides.append((a, b, num, str(text)))
         self._annotate(m, f"${text}$" if italic else text, nrm * offset_pt, layer, size or FS, "side", fixed)
 
     def angle_label(self, vertex, p1, p2, text, dist=None, layer="given", size=None, fixed=False):
         v, p1, p2 = (np.asarray(x, float) for x in (vertex, p1, p2))
+        if (deg := _number(str(text), deg=True)) is not None:
+            self._angles.append((v, p1, p2, deg, str(text)))
         u1, u2 = (p1 - v) / np.linalg.norm(p1 - v), (p2 - v) / np.linalg.norm(p2 - v)
         b = u1 + u2
         b = b / np.linalg.norm(b) if np.linalg.norm(b) > 1e-9 else np.array([-u1[1], u1[0]])
@@ -307,8 +344,45 @@ class Figure:
 
     @property
     def min_text_pt(self) -> float | None:
-        sizes = [lab.size for lab in self.labels]
+        sizes = [lab.size for lab in self.labels] + list(self._custom_pt)
         return min(sizes) if sizes else None
+
+    def scale_lint(self) -> list[str]:
+        """Numeric labels that don't match the drawing: side labels of one shape (segments joined by shared
+        endpoints) whose drawn-length-to-label ratios differ by more than SCALE_TOL, and angle labels more than
+        ANGLE_TOL degrees off the drawn angle. Empty with to_scale=False."""
+        if not self.to_scale:
+            return []
+        out = []
+        key = lambda p: tuple(np.round(p, 6))  # noqa: E731
+        parent: dict = {}
+
+        def root(k):
+            while parent.setdefault(k, k) != k:
+                k = parent[k]
+            return k
+
+        for a, b, _, _ in self._sides:
+            parent[root(key(a))] = root(key(b))
+        groups: dict = {}
+        for a, b, num, text in self._sides:
+            groups.setdefault(root(key(a)), []).append((float(np.linalg.norm(b - a)), num, text))
+        for sides in groups.values():
+            if len(sides) < 2:
+                continue
+            ratios = [d / n for d, n, _ in sides]
+            if max(ratios) > min(ratios) * (1 + SCALE_TOL):
+                labels = ", ".join(_plain(t) for _, _, t in sides)
+                drawn = ", ".join(f"{d:.3g}" for d, _, _ in sides)
+                out.append(f"side labels {labels} are drawn with lengths {drawn} (not to scale: the length per "
+                           f"unit varies {max(ratios) / min(ratios):.2f}x)")
+        for v, p1, p2, deg, text in self._angles:
+            u1, u2 = p1 - v, p2 - v
+            drawn = float(np.degrees(np.arccos(np.clip(np.dot(u1, u2) / (np.linalg.norm(u1) * np.linalg.norm(u2)),
+                                                       -1, 1))))
+            if abs(drawn - deg) > ANGLE_TOL:
+                out.append(f"angle label {_plain(text)} is drawn at {drawn:.0f}°")
+        return out
 
     def _new_axes(self, frame="student"):
         xl, yl, w_in, h_in = self._frame(frame)
@@ -332,6 +406,8 @@ class Figure:
                     if op.kind != "label":
                         op.draw(ax)
                 fig.canvas.draw()
+                self._custom_pt = [float(t.get_fontsize()) for t in ax.texts
+                                   if t.get_visible() and t.get_text().strip()]
                 anchors = [op.pts for op in self._ops if op.kind == "dots"]
                 anchors += [op.label.anchor[None] for op in self._ops if op.label and op.label.kind == "point"]
                 anchors = np.unique(np.round(np.vstack(anchors), 9), axis=0) if anchors else np.zeros((0, 2))
@@ -451,6 +527,66 @@ def trim(path, pad=TRIM_PAD) -> Path:
 _REGISTRY: dict[str, Callable[[], Figure]] = {}
 
 
+class FigureError(ValueError):
+    """A figure file that can't be loaded or a figure that can't be drawn: one line naming the file, the line
+    in that file, and the figure."""
+
+    def __init__(self, msg: str, file: str | None = None, line: int | None = None, figure: str | None = None):
+        super().__init__(msg)
+        self.file, self.line, self.figure = file, line, figure
+
+
+def _short(path: Path) -> str:
+    path = Path(path)
+    return f"{path.parent.name}/{path.name}" if path.parent.name == "figures" else path.name
+
+
+def _first_line(e: BaseException) -> str:
+    text = str(e).strip().splitlines()
+    return f"{type(e).__name__}: {text[0][:160]}" if text else type(e).__name__
+
+
+def _line_in(e: BaseException, path: Path) -> int | None:
+    """Line of the innermost traceback frame in `path` (the figure file), or a SyntaxError's line."""
+    if isinstance(e, SyntaxError) and e.lineno and Path(e.filename or "").resolve() == Path(path).resolve():
+        return e.lineno
+    line = None
+    for fr in traceback.extract_tb(e.__traceback__):
+        if Path(fr.filename).resolve() == Path(path).resolve():
+            line = fr.lineno
+    return line
+
+
+def _figure_error(e: BaseException, path: Path, name: str | None = None, line: int | None = None) -> FigureError:
+    line = line or _line_in(e, path)
+    where = _short(path) + (f":{line}" if line else "") + (f" (figure {name})" if name else "")
+    return FigureError(f"{where}: {_first_line(e)}", _short(path), line, name)
+
+
+def _is_pair(node) -> bool:
+    return isinstance(node, (ast.Tuple, ast.List)) and len(node.elts) == 2 and \
+        not any(isinstance(x, (ast.Tuple, ast.List)) for x in node.elts)
+
+
+def source_issues(path: Path) -> list[str]:
+    """Mistakes in a figure file that Python accepts but that break or mislead later: `O = P((0, 0))` is a
+    1x2 array of one point, not a point (P(0, 0) is)."""
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    tree = ast.parse(text, filename=str(path))
+    out = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            v = node.value
+            if isinstance(v, ast.Call) and isinstance(v.func, ast.Name) and v.func.id == "P" and \
+                    len(v.args) == 1 and not v.keywords and _is_pair(v.args[0]):
+                a, b = (ast.get_source_segment(text, x) for x in v.args[0].elts)
+                seg = ast.get_source_segment(text, node)
+                out.append(f"{_short(path)}:{node.lineno}: '{seg}' makes a 1x2 array (a list of one point), not "
+                           f"a point. Write P({a}, {b})")
+    return out
+
+
 def figure(name: str):
     def deco(fn: Callable[[], Figure]):
         _REGISTRY[name] = fn
@@ -469,6 +605,12 @@ def load_module(path: Path) -> ModuleType:
     (for example figures/_helpers.py) can be imported with `from _helpers import ...`."""
     path = Path(path).resolve()
     name = _module_name(path)
+    try:
+        bad = source_issues(path)
+    except SyntaxError as e:
+        raise _figure_error(e, path) from None
+    if bad:
+        raise FigureError("; ".join(bad), _short(path))
     for k in [k for k, fn in _REGISTRY.items() if fn.__module__ == name]:
         del _REGISTRY[k]
     sys.modules.pop(name, None)
@@ -484,8 +626,10 @@ def load_module(path: Path) -> ModuleType:
     no_pyc, sys.dont_write_bytecode = sys.dont_write_bytecode, True   # no figures/__pycache__ litter
     try:
         spec.loader.exec_module(mod)
-    except BaseException:
+    except BaseException as e:
         sys.modules.pop(name, None)
+        if isinstance(e, Exception):
+            raise _figure_error(e, path) from e
         raise
     finally:
         sys.dont_write_bytecode = no_pyc
@@ -536,10 +680,20 @@ def render_all(module_or_path, out_dir: Path, names: list[str] | None = None, fo
         return not force and p.exists() and p.stat().st_mtime > src_mtime
 
     result = {}
-    for name, fn in figs.items():
+
+    def one(name, fn) -> dict:
         f = fn()
         if not isinstance(f, Figure):
-            raise TypeError(f"@figure({name!r}) returned {type(f).__name__}, not Figure")
+            line = getattr(getattr(fn, "__code__", None), "co_firstlineno", None)
+            if f is None:
+                why = "returned None; end the function with `return f`"
+            elif isinstance(f, matplotlib.figure.Figure):
+                why = ("returned a matplotlib Figure; draw with lesson_builder.figures.Figure "
+                       "(f = Figure(width_in=..., height_in=...)) and return f, not pyplot")
+            else:
+                why = f"returned {type(f).__name__}, not a lesson_builder.figures.Figure"
+            raise FigureError(f"{_short(Path(src)) if src else mod.__name__}{f':{line}' if line and src else ''} "
+                              f"(figure {name}): @figure({name!r}) {why}", src and _short(Path(src)), line, name)
         f.name = f.name or name
         student, key = out_dir / f"{name}.png", out_dir / f"{name}_key.png"
         meta_p = out_dir / f"{name}.json"
@@ -548,8 +702,7 @@ def render_all(module_or_path, out_dir: Path, names: list[str] | None = None, fo
             if not (fresh(student) and fresh(meta_p)):
                 f.save(student)
                 _write_meta(meta_p, f, student)
-            result[name] = {"student": student, "key": None, "meta": json.loads(meta_p.read_text("utf-8"))}
-            continue
+            return {"student": student, "key": None, "meta": json.loads(meta_p.read_text("utf-8"))}
         if not (fresh(student) and fresh(key) and fresh(meta_p)):
             full, given = f.render(LAYERS), f.render(("given",))
             if f.key_frame == "same":
@@ -560,7 +713,17 @@ def render_all(module_or_path, out_dir: Path, names: list[str] | None = None, fo
             crop(full, kbox).save(key, dpi=(DPI, DPI))
             crop(given, sbox).save(student, dpi=(DPI, DPI))
             _write_meta(meta_p, f, student, key)
-        result[name] = {"student": student, "key": key, "meta": json.loads(meta_p.read_text("utf-8"))}
+        return {"student": student, "key": key, "meta": json.loads(meta_p.read_text("utf-8"))}
+
+    for name, fn in figs.items():
+        try:
+            result[name] = one(name, fn)
+        except FigureError:
+            raise
+        except Exception as e:
+            if not src:
+                raise
+            raise _figure_error(e, Path(src), name) from e
     return result
 
 
@@ -586,7 +749,7 @@ def _write_meta(path: Path, f: Figure, png: Path, key_png: Path | None = None):
         w_in = im.width / DPI
         lint = list(f.place()) + _colour_lint(im)
     meta = {"width_in": round(w_in, 3), "min_text_pt": f.min_text_pt, "lint": lint, "key_frame": f.key_frame,
-            "labels": _label_meta(f), "key_labels": _label_meta(f, ("answer",))}
+            "scale_lint": f.scale_lint(), "labels": _label_meta(f), "key_labels": _label_meta(f, ("answer",))}
     if f.actual_size:
         meta["actual_size"] = f.actual_size
     if key_png is not None:

@@ -116,7 +116,9 @@ named lines clipped to a box, and `parallel_names(lines, reference)` computes th
 | `arc` / `right_angle` | `(vertex, p1, p2, n=1, r=0.35, layer, gap=0.07)` / `(vertex, p1, p2, size=0.18, layer)` |
 | `custom` | `(fn, layer="given", extent=None, pad_pt=0)`: `fn(ax, color)` draws with matplotlib in data units; pass `color` to every artist; frame from `extent=[(x0,y0),(x1,y1)]` or the data limits (text doesn't count); keeps layers, trim, sidecar, lint |
 
-Labels place themselves (requested spot first, then rotated or farther spots); lines under 0.6 pt are not obstacles; `fixed=True` keeps the spot. Blocked labels and mixed prime styles (`A'` vs `A^{\prime}`) are `figs` WARN lint. Default label 13 pt. Printed pt = text pt × `fig_w` / drawn width: under 7 pt ERROR, under 8 WARN. The `.json` sidecar lists label texts (integrity reads them) and `key_width_in`.
+Labels place themselves (requested spot first, then rotated or farther spots); lines under 0.6 pt are not obstacles; `fixed=True` keeps the spot. A label that still touches a line, dot, arrow or label is a `figs` ERROR, and `fixed=True` does not clear it. Colour on the student copy is an ERROR. Mixed prime styles (`A'` vs `A^{\prime}`) are a WARN. Default label 13 pt. Printed pt = text pt × placed width / drawn width, on the student copy and on the key copy (a `key_frame="union"` key is wider, so the same `fig_w` prints it smaller). Text from `custom` counts too. Under 7 pt is an ERROR, under 8 a WARN. A figure wider than its room is an ERROR: 7.3 in for a full row, 7.3 − 1.15 for `layout: side`, 7.3 / cells − 0.12 for a practice or two-column cell. Numeric side labels of one shape that don't match the drawn lengths (10%), or an angle label more than 5° off, are a WARN. Use `Figure(..., to_scale=False)` only for a figure that is meant to be not to scale. The `.json` sidecar lists label texts (integrity reads them) and `key_width_in`.
+
+Figure-file mistakes are one `ERROR figures/<stem>.py:<line> (figure <name>): ...` line, and that document is not built: `O = P((0, 0))` (write `P(0, 0)`), a `layer` other than `"given"` or `"answer"`, `label_poly` with the wrong number of names, a function that doesn't `return f`, or a matplotlib figure instead of `Figure`.
 
 **Geometry (`lesson_builder.figures`).** Transforms return `(N, 2)` arrays, even for one point.
 
@@ -171,7 +173,7 @@ def q2() -> Figure:
 | Targets | unknown or duplicate target id | assessment target with no items; all `demand` mem/pwoc |
 | Refs | unknown `{ref:x}`; "Problem N" missing in its group; `selected` number not a practice item | "Problem N" in `plan`/`guide_notes` not in the document |
 | Text | odd `$`; `___` | `$3 and $5` money-as-math; `''` in a block scalar; `TODO` left in; `header_right` |
-| Layout | box under 0.9 in; minutes over budget; points ≠ `total_points`; unknown figure name; print under 7 pt; pages over budget; student/key page count or item numbers differ; red on student copy | print under 8 pt; colour or under 150 dpi asset |
+| Layout | box under 0.9 in; minutes over budget; points ≠ `total_points`; unknown figure name; print under 7 pt (student or key copy); figure wider than its room; label touching ink; colour on a student figure; figure-file error; pages over budget; student/key page count or item numbers differ; red on student copy | print under 8 pt; side or angle labels not to scale; mixed prime styles; colour or under 150 dpi asset |
 | Bundle | retained PNG missing or not matching the DOCX image (build/`retain`) | |
 
 ## 6. Math in document text (`$...$` to Word OMML)

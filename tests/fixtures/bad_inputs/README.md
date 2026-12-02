@@ -139,17 +139,17 @@ should stop a build is an `ERROR` line that names the item and the token, and th
 | `bnd-08-draw-in-practice-cell` | check | gap | A draw box inside a practice cell (practice cells ignore draw, table and columns) |
 | `bnd-09-table-in-practice-cell` | check | gap | An arrow table inside a practice cell |
 | `bnd-10-choices-on-draw-item` | check | gap | choices on an item that also has a draw box |
-| `bnd-11-fig-w-too-wide` | check | gap | fig_w 9 (the page is 7.3 in wide) |
+| `bnd-11-fig-w-too-wide` | check | ok | fig_w 9 (the page is 7.3 in wide) |
 | `bnd-12-work-too-tall` | check | gap | work 30 (inches of answer space) |
 | `bnd-13-box-too-tall` | check | gap | box 12 (a write-in box taller than the page) |
 | `bnd-14-negative-work` | check | gap | A negative work value |
 | `bnd-15-choice-cols-too-many` | check | gap | choice_cols 7 on a four-choice item |
-| `bnd-18-label-poly-arity` | figs | gap | label_poly given two names for three vertices |
-| `bnd-19-wrong-layer-name` | figs | gap | layer="key" (the layers are "given" and "answer") |
-| `bnd-20-side-label-vs-length` | figs | gap | Side labels 3, 4, 5 on a triangle drawn 6, 4, 7.2 |
-| `bnd-21-angle-label-vs-drawn` | figs | gap | An angle labeled 30 degrees that is drawn at 45 degrees |
-| `bnd-22-figure-returns-none` | figs | gap | A figure function that never returns the figure |
-| `bnd-23-single-point-p` | figs | gap | P((0, 0)) for a single point (it returns shape (1, 2); P(0, 0) returns (2,)) |
+| `bnd-18-label-poly-arity` | figs | ok | label_poly given two names for three vertices |
+| `bnd-19-wrong-layer-name` | figs | ok | layer="key" (the layers are "given" and "answer") |
+| `bnd-20-side-label-vs-length` | figs | ok | Side labels 3, 4, 5 on a triangle drawn 6, 4, 7.2 |
+| `bnd-21-angle-label-vs-drawn` | figs | ok | An angle labeled 30 degrees that is drawn at 45 degrees |
+| `bnd-22-figure-returns-none` | figs | ok | A figure function that never returns the figure |
+| `bnd-23-single-point-p` | figs | ok | P((0, 0)) for a single point (it returns shape (1, 2); P(0, 0) returns (2,)) |
 | `bnd-24-typo-key` | check | gap | A mistyped field name (anwser) |
 | `bnd-25-invented-fields` | check | gap | Fields the schema does not have (solution, hint) |
 | `bnd-26-bad-section-kind` | check | gap | kind warm-up (the kinds are warmup, together, partner, notes, cyu, exit, plain) |
@@ -163,8 +163,12 @@ should stop a build is an `ERROR` line that names the item and the token, and th
 | `bnd-34-negative-points` | check | gap | Negative points |
 | `bnd-35-bad-item-enums` | check | gap | type short and demand medium (type is sr, cr or performance; demand is mem, pwoc, pwc or dm) |
 | `bnd-36-id-differs-from-stem` | check | gap | The id inside the file does not match the file name |
-| `bnd-37-matplotlib-figure` | figs | gap | A figure function that returns a matplotlib Figure |
+| `bnd-37-matplotlib-figure` | figs | ok | A figure function that returns a matplotlib Figure |
 | `bnd-38-number-typed-in-prompt` | check | gap | The item number typed into the prompt as well as numbering the item |
+| `bnd-39-label-on-a-line` | figs | ok | A side label pinned on top of its segment (offset_pt=0, fixed=True) |
+| `bnd-40-union-key-text-too-small` | figs | ok | A key_frame="union" figure whose key image is shrunk by fig_w |
+| `bnd-41-custom-text-too-small` | figs | ok | Text drawn with ax.text inside Figure.custom at 5 pt |
+| `bnd-42-colour-on-student-copy` | figs | ok | A blue fill on the given layer (student copies print black and white) |
 | **shrink-surface** | | | |
 | `shr-01-typed-answer-vs-model` | check | gap | A typed answer that contradicts the item's own model (scale is 3/2, the key says 2) |
 | **control** | | | |

@@ -1,0 +1,18 @@
+title: A key_frame="union" figure whose key image is shrunk by fig_w
+plan: bounds-presence
+simulates: >-
+  A model sizes fig_w for the student copy. With key_frame="union" the key image is wider, and the same fig_w
+  shrinks it, so the key labels print far smaller than the student labels.
+today: ok
+observed: >-
+  The size check only measured the student image, so check said 0 errors while the key labels printed at about
+  6 pt.
+stage: figs
+expect:
+  outcome: error
+  mention: [item 1, key copy, pt]
+fix:
+  - old: |-
+      fig_w: 1.1
+    new: |-
+      fig_w: 1.8

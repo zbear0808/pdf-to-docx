@@ -101,3 +101,85 @@ def test_choice_rows_share_a_baseline():
     h._choices(cell, ["$\\frac{1}{4}$", "2", "$\\frac{5}{4}$", "4"], 4)
     assert not cell.tables and len([p for p in cell.paragraphs if "[A]" in p.text]) == 1
     assert np.all([("[B]" in p.text) == ("[A]" in p.text) for p in cell.paragraphs if p.text])
+
+
+# ---- figure checks that fail the build (label collisions, printed size, fit, figure-file mistakes)
+def _figs(tmp_path, body: str) -> dict:
+    src = tmp_path / "figs.py"
+    src.write_text("from lesson_builder.figures import Figure, figure, P, translate\n" + body, encoding="utf-8")
+    return render_all(src, tmp_path / "out")
+
+
+def _doc(items=None, practice=None) -> LessonSpec:
+    data = {"id": "t", "title": "t", "sections": [{"kind": "plain", "items": items or []}]}
+    if practice:
+        data["practice"] = {"title": "Practice", "rows": practice}
+    return LessonSpec(**data)
+
+
+def test_label_on_a_line_is_an_error_even_when_fixed(tmp_path):
+    res = _figs(tmp_path, "@figure('tri')\ndef tri():\n    f = Figure(2.4, 1.8)\n    t = P((0, 0), (3, 0), (0, 4))\n"
+                "    f.poly(t)\n    f.side_label(t[0], t[1], '3', t.mean(0), offset_pt=0, fixed=True)\n    return f\n")
+    issues = check_figures(_doc([{"n": "1", "prompt": "p", "figure": "tri", "answer": "x"}]), res)
+    assert any(i.startswith("ERROR") and "touches a line" in i and "fixed=True" in i for i in issues)
+
+
+def test_union_key_copy_text_size(tmp_path):
+    res = _figs(tmp_path, "@figure('u')\ndef u():\n    f = Figure(1.4, 1.4, key_frame='union')\n"
+                "    t = P((0, 0), (3, 0), (0, 4))\n    f.poly(t)\n    f.label_poly(t, 'ABC')\n"
+                "    f.poly(translate(t, (8, 0)), layer='answer')\n    return f\n")
+    meta = res["u"]["meta"]
+    w = meta["width_in"]   # student copy prints at its drawn size (13 pt); the wider key is shrunk to fit it
+    issues = check_figures(_doc([{"n": "1", "prompt": "p", "figure": "u", "fig_w": w, "answer": "x"}]), res)
+    assert [i for i in issues if i.startswith("ERROR")] == [i for i in issues if "(key copy)" in i] != []
+
+
+def test_figure_wider_than_its_cell(tmp_path):
+    res = _figs(tmp_path, "@figure('wide')\ndef wide():\n    f = Figure(4.5, 1.0)\n    f.seg(P(0, 0), P(9, 0))\n"
+                "    f.label(P(0, 0), 'A')\n    return f\n")
+    cell = {"n": "1", "prompt": "p", "figure": "wide", "answer": "x"}
+    issues = check_figures(_doc(practice=[{"cells": [cell, {**cell, "n": "2", "figure": None}]}]), res)
+    assert any(i.startswith("ERROR t practice item 1") and "fits there" in i for i in issues)
+    assert not check_figures(_doc([{**cell, "layout": "stacked"}]), res)   # a full-width row has room
+
+
+def test_custom_text_counts_for_print_size(tmp_path):
+    res = _figs(tmp_path, "@figure('c')\ndef c():\n    f = Figure(2.0, 1.0)\n    f.seg(P(0, 0), P(4, 0))\n"
+                "    f.custom(lambda ax, col: ax.text(2, 1, 'note', fontsize=5, color=col), extent=[(0, 0), (4, 1)])\n"
+                "    return f\n")
+    assert res["c"]["meta"]["min_text_pt"] == 5
+
+
+def test_scale_lint_groups_shapes_and_respects_to_scale():
+    f = Figure(3.0, 2.0)
+    t = P((0, 0), (6, 0), (0, 4))
+    for a, b, s in ((0, 1, "3"), (0, 2, "4"), (1, 2, "5")):
+        f.side_label(t[a], t[b], s, t.mean(0))
+    assert len(f.scale_lint()) == 1 and "3, 4, 5" in f.scale_lint()[0]
+    f.to_scale = False
+    assert f.scale_lint() == []
+    g = Figure(3.0, 2.0)   # two similar triangles drawn at different scales: each one is to scale
+    for k, x0 in ((1, 0), (2, 10)):
+        s = P((x0, 0), (x0 + 3 * k, 0), (x0, 4 * k))
+        g.side_label(s[0], s[1], "3", s.mean(0))
+        g.side_label(s[0], s[2], "4", s.mean(0))
+    g.angle_label(P(0, 0), P(1, 0), P(0, 1), "$90^\\circ$")
+    g.angle_label(P(0, 0), P(1, 0), P(1, 1), "30°")
+    assert g.scale_lint() == ["angle label 30° is drawn at 45°"]
+
+
+def test_figure_file_mistakes_name_the_file_and_line(tmp_path):
+    import pytest
+
+    from lesson_builder.figures.core import FigureError, source_issues
+    src = tmp_path / "figures" / "doc.py"
+    src.parent.mkdir()
+    src.write_text("from lesson_builder.figures import P\nO = P((0, 0))\nQ = P((11, 5))[0]\nT = P((0, 0), (1, 1))\n",
+                   encoding="utf-8")
+    assert source_issues(src) == ["figures/doc.py:2: 'O = P((0, 0))' makes a 1x2 array (a list of one point), not a "
+                                  "point. Write P(0, 0)"]
+    src.write_text("from lesson_builder.figures import Figure, figure, P\n@figure('bad')\ndef bad():\n"
+                   "    f = Figure(1, 1)\n    f.poly(P((0, 0), (1, 0), (0, 1)), layer='key')\n    return f\n",
+                   encoding="utf-8")
+    with pytest.raises(FigureError, match=r"figures/doc.py:5 \(figure bad\): ValueError: layer 'key'.*given.*answer"):
+        render_all(src, tmp_path / "out")

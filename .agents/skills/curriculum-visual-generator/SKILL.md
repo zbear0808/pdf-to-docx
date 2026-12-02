@@ -57,17 +57,18 @@ def q3() -> Figure:
 ## Labels
 
 - Labels place themselves. Give the preferred side with `direction=` (or let `label_poly` use the outward direction). If that spot touches a line, dot, arrow, or label, the nearest clear spot is used, and student and key share the result.
-- `fixed=True` keeps a spot exactly as written. Use it only when the auto spot is wrong for the math (for example a label that must sit inside a region).
+- `fixed=True` keeps a spot exactly as written. Use it only when the auto spot is wrong for the math (for example a label that must sit inside a region). It does not silence a collision: a fixed label that touches ink is still an ERROR.
 - Never nudge offsets by hand or write fix scripts. A label that still touches something means the figure is too crowded: enlarge it, raise `fig_w`, or move points apart.
 - Grid lines from `f.grid(...)` are thin enough that labels may sit on them.
 - Use one prime style per file (`A'`); mixed styles are `figs` lint.
+- Draw given lengths and angles to scale. Numeric side labels of one shape must match the drawn lengths (within 10%), and a numeric angle label must match the drawn angle (within 5°), or `figs` warns. `Figure(..., to_scale=False)` is only for a figure that is meant to be not to scale. If you use it, the prompt says so.
 
 ## The figure loop
 
 1. `uv run lesson-builder figs units/<course>/<unit-slug> -l <stem>` (seconds, no Word).
-2. Fix every ERROR and every label warning ("touches a line"). Printed text under 7 pt is an error; the message gives the `fig_w` that reaches 9 pt.
+2. Fix every ERROR. These are errors: a label touching a line, dot, arrow, or label; colour on the student copy; text that prints under 7 pt on the student or key copy; a figure wider than the room it prints in; a mistake in the figure file (named by file and line). The size message gives the `fig_w` that reaches 9 pt.
 3. Open `_temp/figures/<stem>_sheet.png`: each figure at print size, student and key side by side, with its smallest text size. Check the student copy shows no answer and the key matches the problem.
-4. Repeat until 0 errors and no label warnings. Then hand off to the YAML/build step.
+4. Repeat until `figs` shows 0 errors. Read each WARN (for example a side label not drawn to scale) and fix it, or leave it only when the figure is meant to look that way. Then hand off to the YAML/build step.
 
 The cache re-renders when the figure file, a `figures/_*.py` helper, the library, or a file in `assets/` changes. `--force` is rarely needed.
 

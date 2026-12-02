@@ -154,11 +154,16 @@ canvas fits the drawing, and `meta["actual_size"]` tells `check` to require the 
 carries candidate spots, the requested one first. `Figure.place()` draws all layers' ink once and keeps, per label,
 the first candidate whose ink box (measured from the glyphs) clears lines ≥ 0.6 pt wide, dots, arrows, and earlier
 labels, and (for point labels) is nearer its own point than any other. Student and key share the result. Labels with
-no clear spot keep the least-bad one and become lint ("touches a line"). Deterministic; `fixed=True` opts out. Primes
+no clear spot keep the least-bad one and fail the check ("touches a line"; ERROR, and `fixed=True` doesn't change that).
+Deterministic; `fixed=True` keeps the requested spot. Primes
 in mathtext labels are set as U+2032 so they sit against the letter; mixed prime styles in one figure are lint.
 
 `lesson-builder figs <unit> [-l stem]` renders figures only and writes `_temp/figures/<stem>_sheet.png` (print-size
-contact sheet) plus lint and printed-size checks (text under 7 pt at the item's `fig_w` is an error).
+contact sheet) plus the figure checks (`check.check_figures`). ERROR: a label touching ink, colour on the student
+copy, text under 7 pt on the student or key copy at the placed width (custom text counts), a figure wider than the
+room it prints in, and a figure file that fails to load or draw (`FigureError`: one line with file, line, figure;
+that document is skipped). WARN: under 8 pt, numeric side or angle labels not drawn to scale (`Figure(to_scale=False)`
+opts out), mixed prime styles.
 
 ### Document YAML (see `templates/unit/lessons/example.yaml` and `templates/unit/assessments/example.yaml`)
 - Sections (`kind`): `warmup`, `together`, `partner`, `notes` (new page: header + printed QuickNotes), `apply` (the

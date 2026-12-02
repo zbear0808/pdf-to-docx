@@ -19,32 +19,47 @@ def _out(msg: str):
     sys.stdout.write(msg + "\n")
 
 
-def _figures(unit, force=False, docs=None, tolerant=False) -> dict:
+def _figures(unit, force=False, docs=None, tolerant=False, issues: Optional[list] = None) -> dict:
     """Shared figures.py plus figures/<doc stem>.py per document. Returns {doc stem or "": rendered}.
-    tolerant=True: a figure file that fails to load (another agent mid-edit) is skipped with a note, not fatal."""
+    tolerant=True: a figure file that fails to load (another agent mid-edit) is skipped with a note, not fatal.
+    issues=[...]: a figure file that fails to load or draw adds one ERROR line naming the file, line and figure,
+    and its entry is None (see _figs_for); without it the FigureError is raised."""
     from .figures import render_all
-    out = {"": {}}
+    from .figures.core import FigureError
+
+    def run(src, dest, key):
+        try:
+            out[key] = render_all(src, dest, force=force)
+        except Exception as e:
+            if tolerant:
+                _out(f"WARN  {src.name} did not load ({type(e).__name__}: {e}); its labels are skipped")
+                out[key] = {}
+            elif issues is not None:
+                msg = str(e) if isinstance(e, FigureError) else f"{src.name}: {type(e).__name__}: {e}"
+                issues.append(f"ERROR {msg.splitlines()[0] if msg else type(e).__name__}")
+                out[key] = None
+            else:
+                raise
+
+    out: dict = {"": {}}
     tmp = unit.dir / "_temp" / "figures"
     shared = unit.dir / (unit.figures or "figures.py")
     if shared.is_file():
-        out[""] = render_all(shared, tmp, force=force)
+        run(shared, tmp, "")
     folder = unit.dir / "figures"
     if folder.is_dir():
         for p in sorted(folder.glob("*.py")):
             if p.stem.startswith("_"):  # shared helpers for this unit's figure files, not a document
                 continue
             if docs is None or p.stem in docs:
-                try:
-                    out[p.stem] = render_all(p, tmp / p.stem, force=force)
-                except Exception as e:
-                    if not tolerant:
-                        raise
-                    _out(f"WARN  figures/{p.name} did not load ({type(e).__name__}: {e}); its labels are skipped")
-                    out[p.stem] = {}
+                run(p, tmp / p.stem, p.stem)
     return out
 
 
-def _figs_for(figs: dict, lesson) -> dict:
+def _figs_for(figs: dict, lesson) -> Optional[dict]:
+    """The figures a document can use, or None when its figure file (or the shared one) failed to load."""
+    if figs.get("", {}) is None or figs.get(lesson.stem, {}) is None:
+        return None
     return {**figs.get("", {}), **figs.get(lesson.stem, {})}
 
 
@@ -104,12 +119,12 @@ def check(unit_dir: Path, lesson: Optional[List[str]] = typer.Option(None, "--le
     from .render import outputs as out_paths
     unit = load_unit(unit_dir)
     specs = _lessons(unit, lesson)
-    figs = _figures(unit, docs={l.stem for l in specs})
     issues = []
+    figs = _figures(unit, docs={l.stem for l in specs}, issues=issues)
     for l in specs:
         lf = _figs_for(figs, l)
         issues += check_spec(unit, l, lf)
-        if outputs:
+        if outputs and lf is not None:
             issues += _output_issues(unit, l, lf, {k: v.with_suffix(".pdf") for k, v in out_paths(unit, l).items()})
     for i in issues:
         _out(i)
@@ -146,16 +161,20 @@ def build(unit_dir: Path, lesson: Optional[List[str]] = typer.Option(None, "--le
     specs = _lessons(unit, lesson)
     if lesson and not specs:
         raise typer.BadParameter(f"no document matches {lesson}")
-    figs = _figures(unit, force_figures, docs={l.stem for l in specs})
+    figs_issues: list = []
+    figs = _figures(unit, force_figures, docs={l.stem for l in specs}, issues=figs_issues)
     engine = pdf_engine()
     _out(f"PDF engine: {engine or 'none found'}" + ("" if engine in ("word", None) else
          " (not Word: line positions and wrapping can differ from Word's PDFs by a few pt)"))
-    issues = []
+    issues = figs_issues
     tmp = unit.dir / "_temp"
     for l in specs:
         lf = _figs_for(figs, l)
         spec_issues = check_spec(unit, l, lf)
         issues += spec_issues
+        if lf is None:
+            _out(f"{l.id}: not built, its figure file has errors (fix them, then run `figs`)")
+            continue
         if strict and summarize(spec_issues)[0]:
             _out(f"{l.id}: spec errors, not built (--strict)")
             continue
@@ -242,10 +261,12 @@ def figs(unit_dir: Path, lesson: Optional[List[str]] = typer.Option(None, "--les
     from .figures.sheet import contact_sheet
     unit = load_unit(unit_dir)
     specs = _lessons(unit, lesson)
-    rendered = _figures(unit, force, docs={l.stem for l in specs})
     issues = []
+    rendered = _figures(unit, force, docs={l.stem for l in specs}, issues=issues)
     for l in specs:
         lf = _figs_for(rendered, l)
+        if lf is None:
+            continue
         own = rendered.get(l.stem, {})
         issues += check_figures(l, lf)
         if sheet and own:

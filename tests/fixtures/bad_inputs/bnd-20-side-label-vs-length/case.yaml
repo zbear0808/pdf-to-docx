@@ -3,8 +3,9 @@ plan: bounds-presence
 simulates: >-
   A model picks coordinates and labels separately and never calls assert_lengths. The skills say given lengths
   must look like their values.
-today: gap
-observed: figs says 0 errors, 0 warnings.
+today: ok
+observed: >-
+  Caught (Dec 2026): WARN  bad figure bad_a: side labels 3, 4, 5 are drawn with lengths 6, 4, 7.21 (not to scale: the length per unit varies 2.00x)
 stage: figs
 expect:
   outcome: warn

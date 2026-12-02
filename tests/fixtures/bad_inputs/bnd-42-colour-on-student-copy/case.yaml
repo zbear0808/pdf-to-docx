@@ -1,0 +1,14 @@
+title: A blue fill on the given layer (student copies print black and white)
+plan: bounds-presence
+simulates: A model shades a region with a matplotlib colour.
+today: ok
+observed: Was a WARN, so the build passed. Now an ERROR.
+stage: figs
+expect:
+  outcome: error
+  mention: [bad_a, colour]
+fix_figure:
+  - old: |-
+      color="#4a90d9"
+    new: |-
+      color="0.85"

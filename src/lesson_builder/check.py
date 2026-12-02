@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 from statistics import median
 
@@ -88,6 +89,73 @@ def placed_widths(lesson: LessonSpec, figures: dict, explicit: bool = False) -> 
 
 MIN_PT, WARN_PT = 7.0, 8.0
 MIN_BOX_W = 0.9   # inches: narrowest fill-in box a student can write in (lesson-write-step)
+PAGE_W = 7.3        # text width of a page: 8.5 in less two 0.6 in margins (docbuilder.Handout)
+SIDE_GAP = 0.15     # between the prompt and a side figure (docbuilder.problem)
+MIN_SIDE_TEXT = 1.0 # a side figure leaves at least this much width for the prompt
+CELL_PAD = 0.12     # left and right margins of a practice or two-column grid cell
+FIT_TOL = 0.02
+
+
+@dataclass
+class Use:
+    """One place a registered figure prints: which copy, which of its PNGs, at what width, in how much room."""
+    name: str
+    label: str
+    copy: str              # student | key
+    image: str             # student | key: the PNG that copy shows
+    width: float | None    # explicit printed width (fig_w / fig / key_fig_w); None prints the PNG at its own width
+    room: float | None     # the widest it can print there; None when not known
+    field: str = "fig_w"   # the YAML field that sets the width
+    side: bool = False     # a side figure (layout: side): the prompt takes part of the width
+
+    def printed(self, meta: dict) -> float | None:
+        return self.width or self.drawn(meta)
+
+    def drawn(self, meta: dict) -> float | None:
+        return meta.get("key_width_in") if self.image == "key" else meta.get("width_in")
+
+
+def figure_uses(lesson: LessonSpec, figures: dict) -> list[Use]:
+    """Every placement of a registered figure on the student and key copies, as render.py lays them out."""
+    out: list[Use] = []
+
+    def add(name, label, copy, width, room, field="fig_w", side=False):
+        r = figures.get(name or "")
+        if r:
+            image = "key" if copy == "key" and r.get("key") else "student"
+            out.append(Use(name, label, copy, image, float(width) if width else None, room, field, side))
+
+    def item(it: Item, label: str, room: float, cell: bool):
+        if it.draw and not cell:
+            ref = it.draw.key_figure or it.key_figure or it.figure
+            add(ref, label, "key", draw_key_width(it.draw, figures, ref), PAGE_W - it.draw.steps_w - 0.35,
+                "draw.key_fig_w")
+            return
+        side = not cell and it.layout == "side"
+        if side:
+            room -= SIDE_GAP + MIN_SIDE_TEXT
+        add(it.figure, label, "student", it.width, room, side=side)
+        add(it.key_figure or it.figure, label, "key", it.width, room, side=side)
+
+    for s in lesson.sections:
+        if s.kind == "notes":
+            continue
+        for it in s.items:
+            label = f"item {it.n}" if it.n else "unnumbered item"
+            if s.columns == 2 and not (it.draw or it.table or it.columns):
+                item(it, label, PAGE_W / 2 - CELL_PAD, True)
+            else:
+                item(it, label, PAGE_W, False)
+    if lesson.practice:
+        for row in lesson.practice.rows:
+            for it in row.cells:
+                item(it, f"practice item {it.n}" if it.n else "unnumbered practice item",
+                     PAGE_W / max(1, len(row.cells)) - CELL_PAD, True)
+    if lesson.notes_figure:
+        for copy in ("student", "key"):
+            add(lesson.notes_figure, "QuickNotes", copy, lesson.notes_fig_w, PAGE_W - 0.25 - MIN_SIDE_TEXT,
+                "notes_fig_w")
+    return out
 
 
 def _box_issues(it: Item | Part, label: str) -> list[str]:
@@ -116,32 +184,63 @@ def check_guide_text(md: str, where: str) -> list[str]:
     return out
 
 
+LINT_TOUCH, LINT_COLOUR = "touches", "colour ink"   # lint lines that print wrong (ERROR); the rest are advice
+
+
 def check_figures(lesson: LessonSpec, figures: dict) -> list[str]:
-    """Label lint from the figure renders, and printed text size at the width each item places the figure."""
-    issues = []
+    """Label collisions and colour on student copies (ERROR), drawn-to-scale lint (WARN), printed text size on
+    each copy at the width it is placed, and figures wider than the room they print in."""
+    issues: list[str] = []
+    if not figures:
+        return issues
     where = lesson.id
-    for name, uses in placed_widths(lesson, figures).items():
+    uses = figure_uses(lesson, figures)
+    for name in dict.fromkeys(u.name for u in uses):
         meta = figures[name].get("meta") or {}
         for msg in meta.get("lint", []):
-            issues.append(f"WARN  {where} figure {name}: {msg} (move it, enlarge the figure, or set fixed=True)")
-        drawn, pt = meta.get("width_in"), meta.get("min_text_pt")
+            if LINT_TOUCH in msg:
+                issues.append(f"ERROR {where} figure {name}: {msg}. Move it (direction=, offset_pt=) or give the "
+                              "figure more room; fixed=True keeps the spot but does not clear this error")
+            elif LINT_COLOUR in msg:
+                issues.append(f"ERROR {where} figure {name}: {msg}")
+            else:
+                issues.append(f"WARN  {where} figure {name}: {msg}")
+        for msg in meta.get("scale_lint", []):
+            issues.append(f"WARN  {where} figure {name}: {msg}. Draw it to scale (assert_lengths, angle_deg) or, "
+                          "if it is meant to be not to scale, use Figure(..., to_scale=False) and say so in the prompt")
+        drawn = meta.get("width_in")
         if meta.get("actual_size"):
             for label, w, which in placed_widths(lesson, {name: figures[name]}, explicit=True).get(name, []):
                 if drawn and abs(w - drawn) > 0.01:
                     issues.append(f"ERROR {where} {label}: figure {name} is drawn at actual size "
                                   f"(1 unit = 1 {meta['actual_size']}) but fig_w/fig prints it at {w:.2f} in "
                                   f"instead of {drawn:.2f} in ({100 * w / drawn:.0f}%); delete fig_w/fig")
-        if not drawn or not pt:
+    seen = set()
+    for u in uses:
+        meta = figures[u.name].get("meta") or {}
+        pt, drawn, w = meta.get("min_text_pt"), u.drawn(meta), u.printed(meta)
+        if (u.label, u.name, u.image, w) in seen or not w:
             continue
-        for label, w, which in uses:
-            if not w:
-                continue
+        seen.add((u.label, u.name, u.image, w))
+        copy = " (key copy)" if u.image == "key" else ""
+        field = u.field
+        if pt and drawn:
             printed = pt * w / drawn
             if printed < WARN_PT:
                 need = drawn * 9 / pt
                 level = "ERROR" if printed < MIN_PT else "WARN "
-                issues.append(f"{level} {where} {label}: figure {name} text prints at {printed:.1f} pt "
-                              f"(placed {w:.2f} in, drawn {drawn:.2f} in); use fig_w >= {need:.1f} or larger labels")
+                issues.append(f"{level} {where} {u.label}: figure {u.name}{copy} text prints at {printed:.1f} pt "
+                              f"(placed {w:.2f} in, drawn {drawn:.2f} in); use {field} >= {need:.1f} or larger "
+                              "labels")
+        if u.room and w > u.room + FIT_TOL:
+            most = f"{int(u.room * 10) / 10:.1f}"
+            how = (f"set {field} to {most} or less" if u.width else
+                   f"set fig_w to {most} or less, or draw it narrower (width_in)")
+            if u.side:
+                how += f", or use layout: stacked (up to {PAGE_W:g} in)"
+            issues.append(f"ERROR {where} {u.label}: figure {u.name}{copy} prints {w:.2f} in wide "
+                          f"({field + ' ' + format(u.width, 'g') if u.width else 'its drawn width'}) but only "
+                          f"{u.room:.2f} in fits there; {how}")
     return issues
 
 
