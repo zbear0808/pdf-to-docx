@@ -199,7 +199,7 @@ def q6() -> Figure:
     T3 = pt(tx, ty)
     M3, C3 = pt(tx, ty - 500), pt(tx - ct, ty)
     assert abs(dist(M3, C3) - mc) < 1e-9 and abs(angle_deg(T3, M3, C3) - 90) < 1e-9
-    f = Figure(width_in=3.5, height_in=3.8)
+    f = Figure(width_in=3.5, height_in=3.8, to_scale=False)   # side views stretched x2 (key only)
     c1, c2, c3 = ctr(M1, T1, H1), ctr(C2, T2, H2), ctr(T3, M3, C3)
     f.poly([M1, T1, H1])
     f.right_angle(T1, M1, H1, size=16)

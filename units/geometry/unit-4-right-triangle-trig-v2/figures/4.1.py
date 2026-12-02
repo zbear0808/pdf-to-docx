@@ -137,7 +137,7 @@ def _slope_tri(run, rise, sy, angle_txt, ratio_txt, ans, rise_txt="4 in"):
     """Right triangle for a 1:n slope: foot at the origin, right angle under the top."""
     assert round(math.degrees(math.atan(rise / run)), 1) == float(angle_txt)
     A, B, C = np.array((0.0, 0.0)), np.array((run, 0.0)), np.array((run, rise * sy))
-    f = Figure(width_in=2.6, height_in=1.8)
+    f = Figure(width_in=2.6, height_in=1.8, to_scale=sy == 1)   # sy > 1 stretches the rise (printed: not to scale)
     f.poly([A, B, C])
     f.right_angle(B, A, C, size=2.2)
     f.side_label(B, C, rise_txt, center=A, size=11)

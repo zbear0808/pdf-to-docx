@@ -35,7 +35,7 @@ def q2() -> Figure:
     R, T, H = P((0, 0), (28, 0), (0, 2 * k))
     theta = math.degrees(math.atan(2 / 28))
     assert abs(theta - 4.09) < 0.01
-    f = Figure(width_in=3.0, height_in=1.6)
+    f = Figure(width_in=3.0, height_in=1.6, to_scale=False)   # printed: not drawn to scale
     f.poly([R, T, H])
     f.right_angle(R, T, H, size=1.2)
     f.side_label(R, H, "2 ft", center=T)

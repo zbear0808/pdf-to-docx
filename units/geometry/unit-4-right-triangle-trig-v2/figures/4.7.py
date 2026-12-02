@@ -192,7 +192,7 @@ def _eiffel_w(y):
 
 @figure(f"{S}_p1")
 def pr1() -> Figure:
-    f = Figure(width_in=2.0, height_in=2.8)
+    f = Figure(width_in=2.0, height_in=2.8, to_scale=False)   # the prompt says not to scale
     cx = E_B[0]
     ys = np.linspace(0, 1000, 41)
     for s in (-1, 1):
