@@ -164,8 +164,8 @@ def test_exam_quiz_compilation():
     assert r"\end{questions}" in tex_code
 
 
-def test_subagent_workspace_merge_and_compile():
-    report_dir = Path("test_output/latex_subagent_report")
+def test_subagent_workspace_merge_and_compile(tmp_path):
+    report_dir = tmp_path / "latex_subagent_report"
     workspace = report_dir / "workspace"
     assets_dir = report_dir / "assets"
     workspace.mkdir(parents=True, exist_ok=True)

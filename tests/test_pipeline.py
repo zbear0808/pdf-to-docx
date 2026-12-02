@@ -17,7 +17,7 @@ from pdf_to_docx.ir_schema import (
 from pdf_to_docx.docx_compiler import DocxCompiler
 
 
-def test_compiler():
+def test_compiler(tmp_path):
     spec = DocumentSpec(
         title="Quarterly Business Review",
         theme_hex="#1F4E79",
@@ -75,7 +75,7 @@ def test_compiler():
         ],
     )
 
-    test_dir = Path("test_output/sample_report")
+    test_dir = tmp_path / "sample_report"
     test_dir.mkdir(parents=True, exist_ok=True)
     test_out = test_dir / "sample_report.docx"
     compiler = DocxCompiler(spec)

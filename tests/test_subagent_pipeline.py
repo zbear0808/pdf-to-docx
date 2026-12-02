@@ -18,8 +18,8 @@ from pdf_to_docx.ir_schema import (
 from pdf_to_docx.docx_compiler import DocxCompiler
 
 
-def test_page_specs_merge_and_compile():
-    report_dir = Path("test_output/subagent_report")
+def test_page_specs_merge_and_compile(tmp_path):
+    report_dir = tmp_path / "subagent_report"
     workspace = report_dir / "workspace"
     assets_dir = report_dir / "assets"
     workspace.mkdir(parents=True, exist_ok=True)

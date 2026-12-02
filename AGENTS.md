@@ -4,6 +4,8 @@ This repository and all subagents working on document tasks (PDFs, Microsoft Wor
 
 **Lessons, assessments, and units (`units/`, lesson-builder):** start with the `lesson-orchestrator` skill. The orchestrator dispatches each step to an independent subagent that loads its own step skill (`lesson-plan-step`, `curriculum-visual-generator`, `lesson-write-step`, `lesson-audit-step`) plus `lesson-style`, the teacher's lesson rules. Use `unit-revision-pass` for a change across many documents.
 
+**Where the rules live:** agent rules are only in this file and `.agents/skills/`. `GEMINI.md` imports this file. Files under `docs/` are plans and history, not rules. When a rule changes, edit the skill that owns it and delete the old wording. Don't add a second copy somewhere else.
+
 ---
 
 ## 1. Directory Structure Standard for Document Workflows

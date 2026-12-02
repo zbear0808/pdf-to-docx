@@ -105,7 +105,7 @@ Save the outputs before changing code and again after, then `diff`. Expected: no
 - Every result above comes from throwaway scripts in a scratch folder. No plan has been implemented or run as code in the repo.
 - The boundary was prototyped on a toy Typer app, not on the 14 real commands. `Annotated[..., Range]` metadata was tested on a toy model. The `yaml.compose` marks and the repair splice were not tested on CRLF files.
 - My counts differ from the brief's: Unit 3 `check` has 15 WARNs here (brief: 20); 3,353 `\command` uses of which 52% start with a silent letter (brief: 3,617, 54%); 1,040 single-quoted scalars with a backslash (brief: 1,178); 155 of 208 commands fail the converter (brief: 89 of 141, a different list). The finished figure files here contain no non-raw `"$88^\circ$"` (they use raw strings); `ctl-05` still pins that form.
-- Only Units 2 and 3 were available. Nothing was checked against Unit 1, Unit 4 sources, or Periods 5 and 6 documents; the CodeHS source (`codehs unit 1 assesment.md`) was read only to size the code decision.
+- Only Units 2 and 3 were available. Nothing was checked against Unit 1, Unit 4 sources, or Periods 5 and 6 documents; the CodeHS source (`docs/sources/codehs-unit-1-assessment.md`) was read only to size the code decision.
 
 ## Open questions for the teacher (each with my recommendation)
 

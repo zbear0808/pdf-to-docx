@@ -1,3 +1,7 @@
+# OS and editor litter
+.DS_Store
+*.bak
+
 # Python-generated files
 __pycache__/
 *.py[oc]

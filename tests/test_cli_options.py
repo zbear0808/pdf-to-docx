@@ -19,8 +19,8 @@ from pdf_to_docx.ir_schema import (
 runner = CliRunner()
 
 
-def test_docx_compile_pages_save_ast_options():
-    test_dir = Path("test_output/test_cli_docx")
+def test_docx_compile_pages_save_ast_options(tmp_path):
+    test_dir = tmp_path / "test_cli_docx"
     workspace = test_dir / "workspace"
     workspace.mkdir(parents=True, exist_ok=True)
 
@@ -74,8 +74,8 @@ def test_docx_compile_pages_save_ast_options():
     assert custom_ast.exists(), "Custom AST file should exist when --ast-path is specified"
 
 
-def test_latex_compile_pages_save_ast_options():
-    test_dir = Path("test_output/test_cli_latex")
+def test_latex_compile_pages_save_ast_options(tmp_path):
+    test_dir = tmp_path / "test_cli_latex"
     workspace = test_dir / "workspace"
     workspace.mkdir(parents=True, exist_ok=True)
 
@@ -126,12 +126,12 @@ def test_latex_compile_pages_save_ast_options():
     assert custom_ast.exists(), "Custom AST file should exist when --ast-path is specified"
 
 
-def test_independent_workspace_directory_resolution():
+def test_independent_workspace_directory_resolution(tmp_path):
     sample_pdf = Path("tests/sample.pdf")
     if not sample_pdf.exists():
         return
 
-    test_dir = Path("test_output/test_independent_workspace")
+    test_dir = tmp_path / "test_independent_workspace"
     test_dir.mkdir(parents=True, exist_ok=True)
     out_docx = test_dir / "custom_sample.docx"
     custom_workspace = test_dir / "my_custom_workspace"
