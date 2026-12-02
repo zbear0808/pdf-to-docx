@@ -1,0 +1,15 @@
+title: An angle labeled 30 degrees that is drawn at 45 degrees
+plan: bounds-presence
+simulates: Coordinates and label text chosen independently.
+today: gap
+observed: figs says 0 errors, 0 warnings.
+stage: figs
+expect:
+  outcome: warn
+  mention: [bad_a]
+  match: '(?i)angle'
+fix_figure:
+  - old: |-
+      P((0, 0), (4, 0), (1, 3))
+    new: |-
+      P((0, 0), (4, 0), (1.402, 1.5))

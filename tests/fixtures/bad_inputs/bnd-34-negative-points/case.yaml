@@ -1,0 +1,14 @@
+title: Negative points
+plan: bounds-presence
+simulates: A sign slip.
+today: gap
+observed: check says 0 errors. The student copy prints "(-2 pts)".
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, points]
+fix:
+  - old: |-
+      points: -2
+    new: |-
+      points: 2

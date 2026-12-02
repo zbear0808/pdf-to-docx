@@ -20,7 +20,7 @@ Use this file while drafting and reviewing. Every rule was checked against the r
 - No "all of the above", "none of the above", "A and B", or similar (T&N7 p6).
 - No overlapping or partially correct distractors. Exactly one defensible answer (T&N7 p6).
 - No trick items (T&N7 p5).
-- Avoid NOT/EXCEPT stems. They add cognitive load that is not the target (T&N7 p7). If one is truly needed, capitalize the negative (house rule).
+- Avoid NOT/EXCEPT stems. They add cognitive load that is not the target (T&N7 p7). If one is truly needed, bold the negative (`**NOT**`), per `authentic-writer`; no all-caps (`lesson-style` §10).
 - Each distractor comes from a real student error or misconception: a sign slip, a reversed operation, confusing independent with disjoint, an off-by-one loop. Write each distractor's error in the key with `distractors: {A: '...'}` (T&N7 p7; Taylor22 p123). Good source: Chief Reader reports and student work.
 - Vary the position of the correct answer across the test. Never use a fixed pattern. Check the key for clues across items (T&N7 p5). `lesson-builder check` warns when one letter keys more than half the MC items or the same key appears three times in a row, and errors when a key letter is outside the choices or `key:` disagrees with the `[X]` in `answer:`. Across forms, `lesson-builder integrity` flags matching key positions; compare against the version table in `requirements.md`.
 - House default is four options (A)-(D). Three good options beat four with a throwaway; if a fourth distractor would be silly, say so and use three (T&N7 p4). `check` warns on fewer than 3 or more than 4 (true/false and select-all exempt), errors on empty, duplicate, and "all/none of the above" or "A and B" choices, and warns when one choice is over twice the median length.
@@ -29,7 +29,7 @@ Use this file while drafting and reviewing. Every rule was checked against the r
 ## 3. Short answer and constructed response (T&N Ch. 7 and 8)
 
 - Ask for exactly what you want ("Give two reasons...", "Show your work and state the final angle measure") (T&N7 p9).
-- Put expectations in a short "Be sure to include:" list instead of stacking many sub-questions in one prompt (T&N8 p3-4).
+- Assessments only: when a constructed response is scored on more than one element, list them in one short "Be sure to include:" line instead of stacking sub-questions in the prompt (T&N8 p3-4). Lessons don't use it (`lesson-style` §7).
 - Write the model answer before finalizing the prompt. Revise the prompt if the model answer shows it is unclear (T&N8 p5).
 - For each item, the key lists: acceptable answers, where each point comes from, and a note to give credit for any valid strategy (T&N7 p9-12).
 - Accept everyday wording that shows correct reasoning ("they never cross" for parallel lines) (Moschkovich p14 appendix; Woodbury).
@@ -63,7 +63,7 @@ Goal: lower the language load without lowering the math. Same mathematical aim, 
 - Pair key text with a visual: labeled diagram, table, or graph. Do not assume students see in a diagram what you see; label what matters (Roberts p460; Lotan p73-74).
 - Leave white space. Math text packs many ideas per sentence, so break items into parts (Zwiers p102).
 - Let students answer with drawings, tables, or labeled diagrams where the target allows (Moschkovich p24-25; T&N8 p14).
-- Sentence starters, if used: optional, matched to the language function (explain, compare, justify), and they start the sentence without giving the claim. "I know the triangles are congruent because ___" is fine. A frame that contains the reasoning is not (Rodriguez-Mojica p399-401). Use them on 1-3 explain items, not every item. On the page, each blank is a labeled box under its own problem, naming the figure it refers to, with the answer in the key (`lesson-write-step` §1).
+- Sentence starters, if used: optional, matched to the language function (explain, compare, justify), and they start the sentence without giving the claim. "I know the triangles are congruent because ___" is fine. A frame that contains the reasoning is not (Rodriguez-Mojica p399-401). Use them on 1-3 explain items, not every item. How they print on the page (labeled boxes, no `___`): `lesson-write-step` §1.
 - One version for everyone. Accommodations (extra time, dictionary, reading aloud, oral response) keep the same target. Changing the target is a modification and needs IEP or specialist input (T&N5 p70-71; Guskey & Jung p2; Stigler & Hiebert p4).
 
 ## 7. Contexts and fairness
@@ -91,20 +91,20 @@ Add a short "Scoring notes" block to the key when the class has MLLs (SCASS EL r
 
 ## Sources
 
-Base: `C:\Users\zubair\Documents\canvas-extractor\export\`
+Base: `~/Documents/github/canvas-extractor/export/`
 
 | Short | Path under base |
 |---|---|
-| T&N1, T&N5, T&N7, T&N8 | `edtep-573-a-au-26_-assessment-in-secondary-education\google_drive\readings\Taylor___Nolen_Chp{1,5,7,8}.pdf` (scanned, needs OCR) |
-| Taylor22 | `edtep-573-...\google_drive\readings\Taylor_2022.pdf` (Ch. 6, book pages) |
-| SCASS EL review | `edtep-573-...\google_drive\readings\reading___how_should_I_review_my_EL_student_responses.pdf` (scanned) |
-| Guskey & Jung, Scriffiny | `edtep-573-...\google_drive\readings\SBG_resource_*` |
-| Chesbro | `edtep-573-...\google_drive\readings\Chesbro_2010.pdf` (post-test error analysis) |
-| Smith & Stein | `edtep-582-a-sp-26_-teaching-mathematics-in-the-secondary-school-i\files\smith-&-stein-(1998).pdf` (scanned) |
-| Levels table | `edtep-583-a-au-26_-teaching-mathematics-in-the-secondary-school-ii\google_drive\Spring_2026\Week_7\Levels_of_Cognitive_Demand_Table.pdf` |
-| Aguirre, Lotan, Stigler & Hiebert | `edtep-582-...\files\` |
-| Woodbury | `edtep-583-...\files\woodbury(2000)_teachingtwrdsbigideasalg.pdf` |
-| Moschkovich, Roberts, Zwiers, Rodriguez-Mojica, Baker-Bell | `edtep-575-a&b-su-26_-language-&-literacy-(l&l)\files\` |
+| T&N1, T&N5, T&N7, T&N8 | `edtep-573-a-au-26_-assessment-in-secondary-education/google_drive/readings/Taylor___Nolen_Chp{1,5,7,8}.pdf` (scanned, needs OCR) |
+| Taylor22 | `edtep-573-.../google_drive/readings/Taylor_2022.pdf` (Ch. 6, book pages) |
+| SCASS EL review | `edtep-573-.../google_drive/readings/reading___how_should_I_review_my_EL_student_responses.pdf` (scanned) |
+| Guskey & Jung, Scriffiny | `edtep-573-.../google_drive/readings/SBG_resource_*` |
+| Chesbro | `edtep-573-.../google_drive/readings/Chesbro_2010.pdf` (post-test error analysis) |
+| Smith & Stein | `edtep-582-a-sp-26_-teaching-mathematics-in-the-secondary-school-i/files/smith-&-stein-(1998).pdf` (scanned) |
+| Levels table | `edtep-583-a-au-26_-teaching-mathematics-in-the-secondary-school-ii/google_drive/Spring_2026/Week_7/Levels_of_Cognitive_Demand_Table.pdf` |
+| Aguirre, Lotan, Stigler & Hiebert | `edtep-582-.../files/` |
+| Woodbury | `edtep-583-.../files/woodbury(2000)_teachingtwrdsbigideasalg.pdf` |
+| Moschkovich, Roberts, Zwiers, Rodriguez-Mojica, Baker-Bell | `edtep-575-a&b-su-26_-language-&-literacy-(l&l)/files/` |
 
 Scanned PDFs have no text layer. To re-read one, OCR it into `_temp/`:
 `uv run --no-project --with rapidocr_onnxruntime --with pymupdf python <ocr script>`

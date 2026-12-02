@@ -1,0 +1,14 @@
+title: A negative work value
+plan: bounds-presence
+simulates: A sign slip, or "-1" read as "use the default".
+today: gap
+observed: check says 0 errors.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, work]
+fix:
+  - old: |-
+      work: -1
+    new: |-
+      work: 1.0

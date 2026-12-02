@@ -1,0 +1,16 @@
+id: bad
+title: 'Bad input probe'
+notes_title: 'Topic'
+framing: >-
+  One question for the class.
+sections:
+  - kind: partner
+    items:
+      - n: 1
+        minutes: 30
+        prompt: 'Find $x$.'
+        answer: '5'
+      - n: 2
+        minutes: 20
+        prompt: 'Find $y$.'
+        answer: '6'

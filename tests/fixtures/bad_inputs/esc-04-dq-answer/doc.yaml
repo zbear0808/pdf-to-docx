@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Triangle $ABC$ is isosceles with $AB = AC$. Explain why $\angle B$ equals $\angle C$.'
+        answer: "Base angles of an isosceles triangle are equal, so $\angle B = \angle C$ in $\triangle ABC$."

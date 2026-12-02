@@ -1,0 +1,22 @@
+title: Hand-numbered items that repeat 2 and skip to 5
+plan: bounds-presence
+simulates: A model numbers by hand and loses count after a cut or a paste.
+today: gap
+observed: check says 0 errors. The student copy prints 1, 2, 2, 5.
+stage: check
+expect:
+  outcome: warn
+  match: '(?i)duplicate|skip|gap|sequence|out of order'
+fix:
+  - old: |-
+      n: 2
+      points: 2
+      prompt: 'Third.'
+    new: |-
+      n: 3
+      points: 2
+      prompt: 'Third.'
+  - old: |-
+      n: 5
+    new: |-
+      n: 4

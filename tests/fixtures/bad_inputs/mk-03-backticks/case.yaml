@@ -1,0 +1,23 @@
+title: Backticks around identifiers
+plan: math-dry-run
+simulates: >-
+  A model follows the authentic-writer skill's own example ("Consider the following `BankAccount` class") and
+  uses backticks. voice.py treats them as code, but the renderer prints them.
+today: gap
+observed: check says 0 errors. The student copy prints the backtick characters.
+stage: check
+expect:
+  any_of:
+    - outcome: error
+      mention: [item 1]
+      match: '(?i)backtick|`'
+    - outcome: renders
+      contains: ['withdraw']
+      forbids: ['`']
+fix:
+  - old: |-
+      prompt: 'In the BankAccount class, which method does `withdraw` call first?'
+      answer: 'The `getBalance` method.'
+    new: |-
+      prompt: 'In the BankAccount class, which method does withdraw call first?'
+      answer: 'The getBalance method.'

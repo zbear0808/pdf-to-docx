@@ -1,0 +1,16 @@
+title: AP Statistics symbols (\bar, \hat, \mu, \sigma, \sum) are rejected by the converter
+plan: math-dry-run
+simulates: Period 5 content needs these in almost every item.
+today: gap
+observed: check says 0 errors. build dies on the first unknown command with no item number.
+stage: render
+expect:
+  outcome: renders
+  contains: ['μ', 'σ']
+fix:
+  - old: |-
+      prompt: 'Write the sample mean $\bar{x}$ as a sum, $\bar{x} = \frac{\sum x_i}{n}$. Then name $\mu$, $\hat{p}$ and $\sigma$.'
+      answer: '$\mu$ is the population mean, $\hat{p}$ the sample proportion and $\sigma$ the population standard deviation.'
+    new: |-
+      prompt: 'Write the sample mean $\overline{x}$ as a sum, $\overline{x} = \frac{∑ x_i}{n}$. Then name $μ$, p-hat and $σ$.'
+      answer: '$μ$ is the population mean, p-hat the sample proportion and $σ$ the population standard deviation.'

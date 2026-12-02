@@ -1,0 +1,18 @@
+title: distractors name a letter that is not a choice, and the key letter
+plan: bounds-presence
+simulates: A model fills the distractor table from memory.
+today: gap
+observed: check says 0 errors. The Teacher Notes print a distractor row for E and one for the right answer.
+stage: check
+expect:
+  outcome: warn
+  mention: [item 1, distractor]
+fix:
+  - old: |-
+      distractors:
+        B: 'chose the right answer'
+        E: 'chose a letter that does not exist'
+    new: |-
+      distractors:
+        A: 'chose the first value'
+        C: 'chose the middle value'

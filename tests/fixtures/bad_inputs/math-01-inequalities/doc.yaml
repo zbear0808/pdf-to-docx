@@ -1,0 +1,18 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Solve $2x + 3 \leq 11$.'
+        answer: '$x \leq 4$'
+      - points: 2
+        prompt: 'Is $x \geq 5$ true when $x = 5$?'
+        answer: 'Yes.'
+      - points: 2
+        prompt: 'Find one value of $x$ with $x \ne 7$.'
+        answer: '$x \ne 7$, for example $x = 3$.'

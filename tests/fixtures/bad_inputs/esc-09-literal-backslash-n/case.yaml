@@ -1,0 +1,17 @@
+title: A literal \n typed inside a single-quoted prompt
+plan: escape-lint
+simulates: >-
+  A weaker model writes \n to start a new line. In single quotes (and in LaTeX text) it is just a backslash
+  and the letter n.
+today: gap
+observed: check says 0 errors. The student copy prints the two characters \n in the middle of the sentence.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)\\n|new ?line|line break'
+fix:
+  - old: |-
+      prompt: 'Find $x$.\nThen find $y$.'
+    new: |-
+      prompt: ['Find $x$.', 'Then find $y$.']

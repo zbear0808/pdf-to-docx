@@ -1,0 +1,8 @@
+title: Spaces inside math that are fine (equations, and units inside \text)
+plan: control
+simulates: A unit lint ($5 cm$) must not flag $x = 5$, $3x + 2$ or $5\text{ cm}$.
+today: ok
+stage: all
+expect:
+  outcome: clean
+  contains: ['cm']

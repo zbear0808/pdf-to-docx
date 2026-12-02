@@ -1,0 +1,22 @@
+title: A drawing task whose figure has no answer layer
+plan: control
+simulates: A model asks students to draw but never draws the answer.
+today: ok
+observed: Already caught, but only because the prompt starts with a drawing verb (see bnd-05).
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, key figure]
+fix_figure:
+  - old: |-
+      from lesson_builder.figures import Figure, P, figure
+    new: |-
+      from lesson_builder.figures import Figure, P, figure, foot
+  - old: |-
+      return f
+    new: |-
+      H = foot(A, B, C)
+      f.seg(A, H, layer="answer")
+      f.dots([H], layer="answer")
+      f.label(H, "H", layer="answer")
+      return f

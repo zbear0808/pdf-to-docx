@@ -1,0 +1,14 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Which symbol means "is not equal to"?'
+        choices: ["$\angle ABC$", "$\triangle ABC$", "$\neq$", "$\times$"]
+        key: C
+        answer: 'The sign with the slash through the equal sign.'

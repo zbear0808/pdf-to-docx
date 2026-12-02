@@ -1,0 +1,18 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: |
+          What is printed by the following code segment?
+
+          int a = 2;
+          int b = 3;
+          int c = 4;
+          System.out.println(a * b * c);
+        answer: '24'

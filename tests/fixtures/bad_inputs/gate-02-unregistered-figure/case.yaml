@@ -1,0 +1,17 @@
+title: build crashes on an unknown figure and hides the check error that predicted it
+plan: build-gate
+simulates: A model refers to a figure it never registered, then runs build.
+today: gap
+observed: >-
+  check reports the ERROR. build prints only a Python traceback (FileNotFoundError) because the spec issues
+  are printed after the loop that crashed.
+stage: build
+expect:
+  outcome: blocked
+  mention: [missing_fig]
+fix:
+  - old: |-
+      prompt: 'Find the length.'
+      figure: missing_fig
+    new: |-
+      prompt: 'Find the length.'

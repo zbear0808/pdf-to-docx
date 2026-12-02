@@ -1,0 +1,15 @@
+title: The item number typed into the prompt as well as numbering the item
+plan: bounds-presence
+simulates: A model numbers the question by hand while numbering is automatic.
+today: gap
+observed: check says 0 errors. The student copy prints "1." twice ("1.  1. Find x ...").
+stage: check
+expect:
+  outcome: warn
+  mention: [item 1]
+  match: '(?i)number'
+fix:
+  - old: |-
+      prompt: '1. Find $x$ when $x + 2 = 7$.'
+    new: |-
+      prompt: 'Find $x$ when $x + 2 = 7$.'

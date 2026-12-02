@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 4
+        prompt: 'Write the sample mean $\bar{x}$ as a sum, $\bar{x} = \frac{\sum x_i}{n}$. Then name $\mu$, $\hat{p}$ and $\sigma$.'
+        answer: '$\mu$ is the population mean, $\hat{p}$ the sample proportion and $\sigma$ the population standard deviation.'

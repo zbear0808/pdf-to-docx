@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: "Is $\frac{1}{2}$ equal to $\frac{2}{4}$?"
+        answer: 'Yes, both are one half.'

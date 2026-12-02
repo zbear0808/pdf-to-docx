@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Use the value you found in {ref:nothing} to find $y$.'
+        answer: '6'

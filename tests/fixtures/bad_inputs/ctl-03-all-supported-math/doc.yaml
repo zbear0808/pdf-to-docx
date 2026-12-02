@@ -1,0 +1,18 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Lines: $\overline{AB} \cong \overline{CD}$, $\overleftrightarrow{AB} \parallel \overleftrightarrow{CD}$, $\overrightarrow{AB} \perp \overrightarrow{CD}$. Shapes: $\triangle ABC \sim \triangle DEF$, $\square$, $\angle A = 40^\circ$.'
+        answer: 'Fractions: $\frac{1}{2} + \dfrac{1}{3} + \tfrac{1}{4}$, roots $\sqrt{2} + \sqrt[3]{8}$, scripts $x^2 + y_1 + A''$.'
+      - points: 2
+        prompt: 'Operators: $a \cdot b \times c \div d \pm e \neq f \approx g \le h \ge i$, $\infty$, $\theta \pi \ell \alpha \beta \gamma \delta \phi$.'
+        answer: 'Functions: $\sin 30^\circ + \cos 60^\circ + \tan 45^\circ + \arcsin 0.5 + \log 10 + \ln e$.'
+      - points: 2
+        prompt: 'Spacing and words: $\left( x \right) \quad y$, $\text{two words}$, $A \to B \leftrightarrow C \ldots$, $a \colon b$, $x \prime$.'
+        answer: '$3 \lt 4 \gt 2$'

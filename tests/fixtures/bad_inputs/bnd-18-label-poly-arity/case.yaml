@@ -1,0 +1,14 @@
+title: label_poly given two names for three vertices
+plan: bounds-presence
+simulates: A model drops a name from the list.
+today: gap
+observed: figs says 0 errors, 0 warnings. One vertex is silently left unlabeled.
+stage: figs
+expect:
+  outcome: error
+  mention: [label_poly]
+fix_figure:
+  - old: |-
+      ["A", "B"]
+    new: |-
+      ["A", "B", "C"]

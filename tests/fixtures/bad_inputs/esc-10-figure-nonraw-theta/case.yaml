@@ -1,0 +1,15 @@
+title: Non-raw Python string in a figure label ("$\theta$" holds a TAB)
+plan: escape-lint
+simulates: A weaker model writes a LaTeX label in a normal Python string instead of a raw string.
+today: gap
+observed: figs says 0 errors. The label prints "heta" (the TAB is invisible).
+stage: figs
+expect:
+  outcome: error
+  mention: [bad.py]
+  match: '(?i)control char|escape|raw string'
+fix_figure:
+  - old: |-
+      f.angle_label(B, A, C, "$\theta$")
+    new: |-
+      f.angle_label(B, A, C, r"$\theta$")

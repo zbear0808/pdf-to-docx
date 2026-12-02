@@ -1,0 +1,14 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Find the area of triangle $OAB$.'
+        figure: bad_a
+        fig: medium
+        answer: '6'

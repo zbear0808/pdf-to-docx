@@ -1,0 +1,12 @@
+id: 'Unit 3 Test B'
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Find $x$ when $x + 2 = 7$.'
+        answer: '5'

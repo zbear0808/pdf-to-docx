@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Compute $x = 5 \hspace{1cm} y = 6$.'
+        answer: '$x + y = 11$'

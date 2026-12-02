@@ -1,0 +1,73 @@
+id: bad
+title: 'Bad input probe'
+notes_title: 'Right triangles'
+framing: >-
+  How long is the longest side of a right triangle?
+materials: ruler
+numbering: auto
+targets:
+  - id: LT1
+    understand: 'Students will understand that the legs set the length of the hypotenuse.'
+    able_to: 'Students will be able to find a hypotenuse.'
+sections:
+  - kind: warmup
+    items:
+      - minutes: 4
+        prompt: 'What do you notice about the triangle?'
+        answer: 'It has a right angle.'
+  - kind: together
+    items:
+      - id: find_c
+        minutes: 6
+        target: LT1
+        prompt: 'Find the hypotenuse of a right triangle with legs 3 and 4.'
+        fill: [['Hypotenuse:', '5']]
+  - kind: partner
+    items:
+      - minutes: 12
+        target: LT1
+        prompt: 'Use {ref:find_c} to find the hypotenuse when the legs are 6 and 8.'
+        fill: [['Hypotenuse:', '10']]
+      - minutes: 4
+        prompt: 'Explain why the answer is double.'
+        frame: [['Both legs are', 'doubled', ', so the hypotenuse is doubled.']]
+  - kind: notes
+  - kind: cyu
+    items:
+      - minutes: 4
+        prompt: 'Which could be the legs of a right triangle with hypotenuse 5?'
+        choices: ['1 and 2', '3 and 4', '2 and 2', '5 and 5']
+        key: B
+        answer: 'The legs 3 and 4 give 5.'
+  - kind: exit
+    items:
+      - minutes: 4
+        prompt: 'Find the hypotenuse when the legs are 5 and 12.'
+        box: 1.0
+        answer: '13'
+quicknotes:
+  - target: LT1
+    title: 'Hypotenuse'
+    bullets: ['The hypotenuse is the longest side.', 'Its length comes from the two legs.']
+practice:
+  title: 'Practice: hypotenuse'
+  rows:
+    - cells:
+        - prompt: 'Legs 5 and 12. Find the hypotenuse.'
+          answer: '13'
+        - prompt: 'Legs 8 and 15. Find the hypotenuse.'
+          answer: '17'
+  selected: auto
+plan: |
+  **Overview.** Where this lesson sits in the unit.
+
+  **Quick look (40 min).**
+  | Time | Part | Who talks |
+  |---|---|---|
+  | 0-4 | Warm-up | Students |
+  | 4-10 | Together | Teacher + class |
+  | 10-26 | With a partner | Students (pairs) |
+  | 26-30 | QuickNotes | Teacher + class |
+  | 30-34 | Check your understanding | Students |
+  | 34-38 | Exit ticket | Students |
+  | 38-40 | Collect, assign practice | Teacher |

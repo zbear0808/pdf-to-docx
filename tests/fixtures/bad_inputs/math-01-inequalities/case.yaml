@@ -1,0 +1,32 @@
+title: \leq, \geq and \ne are the usual LaTeX spellings but the converter only knows \le, \ge and \neq
+plan: math-dry-run
+simulates: Any model writes the standard LaTeX names.
+today: gap
+observed: >-
+  check says 0 errors. build dies with "ValueError: unknown latex command \leq in '2x + 3 \\leq 11'" and no
+  item number. The converter's own unit test expects that ValueError.
+stage: render
+expect:
+  outcome: renders
+  contains: ["≤", "≥", "≠"]
+fix:
+  - old: |-
+      'Solve $2x + 3 \leq 11$.'
+    new: |-
+      'Solve $2x + 3 \le 11$.'
+  - old: |-
+      '$x \leq 4$'
+    new: |-
+      '$x \le 4$'
+  - old: |-
+      'Is $x \geq 5$ true when $x = 5$?'
+    new: |-
+      'Is $x \ge 5$ true when $x = 5$?'
+  - old: |-
+      'Find one value of $x$ with $x \ne 7$.'
+    new: |-
+      'Find one value of $x$ with $x \neq 7$.'
+  - old: |-
+      '$x \ne 7$, for example $x = 3$.'
+    new: |-
+      '$x \neq 7$, for example $x = 3$.'

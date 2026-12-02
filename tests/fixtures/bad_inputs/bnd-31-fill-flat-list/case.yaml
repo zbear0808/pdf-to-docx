@@ -1,0 +1,15 @@
+title: fill written as one flat list instead of a list of [label, answer] pairs
+plan: bounds-presence
+simulates: A model drops one level of brackets.
+today: gap
+observed: A traceback ending in "Input should be a valid list".
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, fill]
+  max_lines: 8
+fix:
+  - old: |-
+      fill: ['$x =$', '5']
+    new: |-
+      fill: [['$x =$', '5']]

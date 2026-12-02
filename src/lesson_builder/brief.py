@@ -27,7 +27,7 @@ TEMPLATES = REPO / "templates" / "unit"
 MAX_SOURCE_LINES = 400
 SK = ".agents/skills"
 LB = f"{SK}/lesson-builder/references"
-RULES = ("Write files in pieces of 150 lines or fewer; use the edit tool, not PowerShell replace; no `python -c` "
+RULES = ("Write files in pieces of 150 lines or fewer; use the edit tool, not a shell or regex replace; no `python -c` "
          "with nested quotes (save a script in _temp/build/). Never edit src/, unit.yaml, other documents, or a DOCX. "
          "A missing builder feature or figure helper: use the closest existing field and log "
          "`GAP: <file>:<feature>: <symptom> | workaround` in changes.md.")
@@ -302,13 +302,14 @@ def _skills(step: str, doc_type: str, mll: Optional[bool], forms: bool) -> list[
     m = (["`mll-literacy-scaffolding`" + ("" if mll else " (if the class has MLLs)")] if mll is not False else [])
     rules = f"`{SK}/lesson-write-step/references/item-rules.md`"
     if step == "plan":
-        out = ["`lesson-plan-step`" + (" (sections 1-3, 5)" if doc_type == "lesson" else " (sections 1-2, 4-5)"),
+        out = ["`lesson-plan-step`" + (" (sections 2-5; skip 4b and 6)" if doc_type == "lesson"
+                                       else " (sections 2-6; skip 4a)"),
                "`lesson-style`"]
         if doc_type == "lesson":
             out.append("`warmup-design`")
         out += m + ["`classroom-context` (the period profile)", "`course-content-extractor` (only if sources are missing)"]
         if forms:
-            out[0] = out[0].replace(")", "; §4 Exam integrity for the version table)")
+            out[0] = out[0].replace(")", "; §6 Exam integrity for the version table)")
         return out
     if step == "figures":
         return ["`curriculum-visual-generator`", f"`{LB}/api_cheatsheet.md`"]
@@ -317,7 +318,7 @@ def _skills(step: str, doc_type: str, mll: Optional[bool], forms: bool) -> list[
             (["`warmup-design` (for the warm-up)"] if doc_type == "lesson" else []) + [f"`{LB}/api_cheatsheet.md`"]
     return ["`lesson-audit-step`", "`lesson-style`", f"item-rules ({rules})"] + \
         ([m[0].replace("`mll-literacy-scaffolding`", "`mll-literacy-scaffolding` checklist")] if m else []) + \
-        ["`authentic-writer`"]
+        ["`authentic-writer`"] + (["`warmup-design` (to check the warm-up style)"] if doc_type == "lesson" else [])
 
 
 def _mll(period: str) -> Optional[bool]:
@@ -402,7 +403,7 @@ def brief(unit: Union[str, Path, UnitSpec], stem: str, step: str = "plan", out: 
         hits = [p for p in u.doc_paths() if fnmatch.fnmatch(p.stem, g) and p != path]
         reads += [f"`{_rel(p)}` (do not reuse: `{g}`)" for p in hits]
 
-    sections = "sections 2-5" if doc_type == "assessment" else "sections 2-4"
+    sections = "sections 2-6" if doc_type == "assessment" else "sections 2-5"
     writes = {"plan": [f"`{_rel(own_req)}` {sections} (keep the Intake as written)"],
               "figures": [f"`{_rel(fig_file)}`", f"`{_rel(u.dir / 'assets' / stem)}/`",
                           f"`{_rel(specs / stem / 'changes.md')}` (GAP lines only)"],
@@ -481,5 +482,7 @@ def _extras(step: str, doc_type: str, u: UnitSpec, stem: str, data: dict, req_md
                 schema_md(doc_type), "## Examples", "", examples_md(doc_type)]
     else:
         out += ["## Commands", "", f"- `uv run lesson-builder check {_q(_rel(u.dir))} -l {_q(stem)}` "
-                "(read-only; report its errors in audit.md)", ""]
+                "(read-only; report its errors in audit.md)",
+                f"- `uv run lesson-builder figs {_q(_rel(u.dir))} -l {_q(stem)}` first, so the figure sheet is "
+                "current (it writes only under `_temp/figures/`)", ""]
     return out

@@ -1,0 +1,21 @@
+title: A failing build must leave the last good outputs alone
+plan: build-gate
+simulates: >-
+  The teacher already has a good student copy and key in output/. A later edit breaks the document and build is
+  run again.
+today: gap
+observed: >-
+  The DOCX files are rewritten from the broken YAML and the PDFs replaced, so the good copies are lost even
+  though the exit code is 1.
+setup:
+  sentinel: true
+stage: build
+expect:
+  outcome: blocked
+  mention: [item 1]
+fix:
+  - old: |-
+      prompt: 'Find $x$ in the triangle. x = ___'
+    new: |-
+      prompt: 'Find $x$ in the triangle.'
+      fill: [['$x =$', '5']]

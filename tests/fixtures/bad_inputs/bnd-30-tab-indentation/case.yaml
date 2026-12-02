@@ -1,0 +1,15 @@
+title: A TAB used to indent one line
+plan: bounds-presence
+simulates: A model's editor or paste turns eight spaces into a tab.
+today: gap
+observed: A YAML parser traceback ("found character '\t' that cannot start any token").
+stage: check
+expect:
+  outcome: error
+  mention: [line]
+  match: '(?i)tab'
+  max_lines: 8
+fix:
+  # the TAB is written as the YAML escape \t in this double-quoted string
+  - old: "\tprompt: 'Find $x$.'"
+    new: "        prompt: 'Find $x$.'"

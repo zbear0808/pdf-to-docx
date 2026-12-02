@@ -1,0 +1,15 @@
+title: Control character in a fill-box label
+plan: escape-lint
+simulates: A double-quoted label inside a fill list.
+today: gap
+observed: check says 0 errors. The label prints "𝐴𝐵 𝑒𝑞" (newline plus eq).
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)fill|label'
+fix:
+  - old: |-
+      [["$AB \neq$", '$AC$']]
+    new: |-
+      [['$AB \neq$', '$AC$']]

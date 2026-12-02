@@ -1,0 +1,16 @@
+title: kind warm-up (the kinds are warmup, together, partner, notes, cyu, exit, plain)
+plan: bounds-presence
+simulates: A model hyphenates, or invents a kind such as main or practice.
+today: gap
+observed: A traceback ending in "Input should be 'warmup', 'together', ...".
+stage: check
+expect:
+  outcome: error
+  mention: [warm-up]
+  match: 'warmup'
+  max_lines: 8
+fix:
+  - old: |-
+      kind: warm-up
+    new: |-
+      kind: warmup

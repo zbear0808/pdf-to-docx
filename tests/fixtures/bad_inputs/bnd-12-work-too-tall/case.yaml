@@ -1,0 +1,16 @@
+title: work 30 (inches of answer space)
+plan: bounds-presence
+simulates: A model confuses inches with lines or points.
+today: gap
+observed: >-
+  check says 0 errors. build writes a 4-page document and reports "page 3 is blank"; the cause (work: 30) is
+  never named.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, work]
+fix:
+  - old: |-
+      work: 30
+    new: |-
+      work: 1.0

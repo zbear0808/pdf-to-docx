@@ -1,0 +1,20 @@
+title: Two items with the same id
+plan: bounds-presence
+simulates: A model copies an item and keeps its id.
+today: gap
+observed: >-
+  check ends with a bare "ValueError: duplicate item id 'q1'" and no other output.
+stage: check
+expect:
+  outcome: error
+  mention: [q1]
+  max_lines: 8
+fix:
+  - old: |-
+      id: q1
+      points: 2
+      prompt: 'Second.'
+    new: |-
+      id: q2
+      points: 2
+      prompt: 'Second.'

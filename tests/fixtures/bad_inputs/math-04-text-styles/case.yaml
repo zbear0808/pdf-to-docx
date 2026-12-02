@@ -1,0 +1,16 @@
+title: \mathrm, \vec and \operatorname are unknown to the converter
+plan: math-dry-run
+simulates: Standard LaTeX for units, vectors and named operators.
+today: gap
+observed: check says 0 errors. build dies with "unknown latex command \mathrm" and no item number.
+stage: render
+expect:
+  outcome: renders
+  contains: ['cm', 'lcm', '12']
+fix:
+  - old: |-
+      prompt: 'The rope is $5\mathrm{ cm}$ long and $\vec{AB}$ is a vector. Find $\operatorname{lcm}(4, 6)$.'
+      answer: '$\operatorname{lcm}(4, 6) = 12$'
+    new: |-
+      prompt: 'The rope is $5\text{ cm}$ long and $\overrightarrow{AB}$ is a vector. Find $\text{lcm}(4, 6)$.'
+      answer: '$\text{lcm}(4, 6) = 12$'

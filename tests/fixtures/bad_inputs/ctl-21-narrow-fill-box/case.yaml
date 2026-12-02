@@ -1,0 +1,14 @@
+title: A fill box narrower than 0.9 in
+plan: control
+simulates: A model squeezes the box to save room.
+today: ok
+observed: Already caught.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, box_w]
+fix:
+  - old: |-
+      box_w: 0.5
+    new: |-
+      box_w: 1.3

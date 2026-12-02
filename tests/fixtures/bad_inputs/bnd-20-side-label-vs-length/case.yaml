@@ -1,0 +1,17 @@
+title: Side labels 3, 4, 5 on a triangle drawn 6, 4, 7.2
+plan: bounds-presence
+simulates: >-
+  A model picks coordinates and labels separately and never calls assert_lengths. The skills say given lengths
+  must look like their values.
+today: gap
+observed: figs says 0 errors, 0 warnings.
+stage: figs
+expect:
+  outcome: warn
+  mention: [bad_a]
+  match: '(?i)length'
+fix_figure:
+  - old: |-
+      P((0, 0), (6, 0), (0, 4))
+    new: |-
+      P((0, 0), (3, 0), (0, 4))

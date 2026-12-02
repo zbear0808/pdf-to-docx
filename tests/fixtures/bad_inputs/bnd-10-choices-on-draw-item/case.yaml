@@ -1,0 +1,16 @@
+title: choices on an item that also has a draw box
+plan: bounds-presence
+simulates: A model combines two layouts; render.py _draw prints neither the choices nor the figure.
+today: gap
+observed: check says 0 errors. The choices are missing from the student copy.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, choices]
+fix:
+  - old: |-
+      answer: 'The square fits.'
+      draw:
+        height: 2.0
+    new: |-
+      answer: 'The square fits.'

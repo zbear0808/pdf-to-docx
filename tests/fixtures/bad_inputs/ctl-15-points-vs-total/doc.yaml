@@ -1,0 +1,16 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+total_points: 99
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Find $x$.'
+        answer: '5'
+      - points: 2
+        prompt: 'Find $y$.'
+        answer: '6'

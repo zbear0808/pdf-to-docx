@@ -50,7 +50,7 @@ Don't swap in a fancier synonym ("pivotal" to "vital"). Rewrite the sentence so 
 - Bold only for the one word a student must not miss (NOT, units), never for decoration.
 - Bullets only for real lists or answer choices.
 - No exclamation points or cheer ("You've got this!") on student materials.
-- Name lines go in the document header only. No blank `____` answer lines in problems; give blank space with `work:` (inches) or labeled boxes with `fill:` / `frame:` in the YAML.
+- Name lines go in the document header only. No blank `____` answer lines in problems (`lesson-write-step` §1 has the box rules).
 
 ## Teacher notes and plans
 

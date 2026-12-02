@@ -1,0 +1,18 @@
+title: Control character in the key-only answer text
+plan: escape-lint
+simulates: >-
+  The student text is single-quoted correctly but the answer is double-quoted. A lint that only scans student
+  text would miss it, and the damage shows only on the key.
+today: gap
+observed: >-
+  check says 0 errors. build dies while writing the key with "XMLSyntaxError: PCDATA invalid Char value 7" (the BEL
+  that \angle became) and no item number.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, answer]
+fix:
+  - old: |-
+      "Base angles of an isosceles triangle are equal, so $\angle B = \angle C$ in $\triangle ABC$."
+    new: |-
+      'Base angles of an isosceles triangle are equal, so $\angle B = \angle C$ in $\triangle ABC$.'

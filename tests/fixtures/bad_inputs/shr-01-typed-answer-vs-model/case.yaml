@@ -1,0 +1,17 @@
+title: A typed answer that contradicts the item's own model (scale is 3/2, the key says 2)
+plan: shrink-surface
+simulates: >-
+  The item has a checked model, but the model types a constant instead of {value:rectangles.scale}, and gets it
+  wrong.
+today: gap
+observed: check says 0 errors. The key prints 2 beside a problem whose scale factor is 3/2.
+stage: check
+expect:
+  outcome: warn
+  mention: [item 1]
+  match: '(?i)model|scale'
+fix:
+  - old: |-
+      fill: [['Scale factor:', '$2$']]
+    new: |-
+      fill: [['Scale factor:', '${value:rectangles.scale}$']]

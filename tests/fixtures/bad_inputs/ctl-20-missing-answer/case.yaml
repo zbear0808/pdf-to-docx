@@ -1,0 +1,15 @@
+title: An item with no answer
+plan: control
+simulates: A model writes the question and skips the key.
+today: ok
+observed: Already caught.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, no answer]
+fix:
+  - old: |-
+      prompt: 'Find $x$.'
+    new: |-
+      prompt: 'Find $x$.'
+      answer: '5'

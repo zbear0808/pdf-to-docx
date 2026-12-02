@@ -1,0 +1,16 @@
+title: \Rightarrow, \therefore, \dots and \cdots are rejected
+plan: math-dry-run
+simulates: Reasoning arrows and sequence dots written the usual LaTeX way.
+today: gap
+observed: check says 0 errors. build dies on the first unknown command with no item number.
+stage: render
+expect:
+  outcome: renders
+  contains: ['⇒', '∴']
+fix:
+  - old: |-
+      prompt: 'If $x = 2$ then $x^2 = 4$, so $x = 2 \Rightarrow x^2 = 4$. Write the sequence $1, 2, 3, \dots, 10$ and the sum $a_1 + a_2 + \cdots + a_n$.'
+      answer: '$\therefore$ the sum has $n$ terms.'
+    new: |-
+      prompt: 'If $x = 2$ then $x^2 = 4$, so $x = 2 ⇒ x^2 = 4$. Write the sequence $1, 2, 3, \ldots, 10$ and the sum $a_1 + a_2 + \ldots + a_n$.'
+      answer: '$∴$ the sum has $n$ terms.'

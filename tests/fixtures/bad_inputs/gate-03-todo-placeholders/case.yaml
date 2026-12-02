@@ -1,0 +1,17 @@
+title: A scaffold with its TODO placeholders left in
+plan: build-gate
+simulates: >-
+  A weaker model replaces some of the scaffold and stops when check says 0 errors. TODO is only a WARN.
+today: gap
+observed: check says "0 errors, 2 warnings". build publishes a document that prints the word TODO.
+stage: build
+expect:
+  outcome: blocked
+  mention: [TODO]
+fix:
+  - old: |-
+      prompt: 'TODO prompt.'
+      answer: TODO
+    new: |-
+      prompt: 'Find $x$ when $x + 2 = 7$.'
+      answer: '5'

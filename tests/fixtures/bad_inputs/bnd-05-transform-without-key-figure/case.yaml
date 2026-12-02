@@ -1,0 +1,22 @@
+title: A transformation task whose figure has no answer layer
+plan: bounds-presence
+simulates: >-
+  The key-figure rule looks for the verbs draw, sketch, construct, mark, shade, plot and graph. Reflect, rotate,
+  translate and dilate are the verbs of this course.
+today: gap
+observed: >-
+  check says 0 errors. The key shows the same bare figure as the student copy, with the answer only in words.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, key figure]
+fix_figure:
+  - old: |-
+      from lesson_builder.figures import Figure, P, figure
+    new: |-
+      from lesson_builder.figures import Figure, P, figure, rotate
+  - old: |-
+      return f
+    new: |-
+      f.poly(rotate([A, B, C], 90, A), layer="answer")
+      return f

@@ -1,0 +1,8 @@
+title: Ordinary punctuation, fractions, quotes, colons and commas in plain text
+plan: control
+simulates: Markup and escape lints must not fire on everyday prose.
+today: ok
+stage: all
+expect:
+  outcome: clean
+  contains: ['3/4', '1,200', '5:30']

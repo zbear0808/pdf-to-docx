@@ -1,0 +1,17 @@
+title: A unit typed inside math with a space ($5 cm$)
+plan: math-dry-run
+simulates: Math mode drops spaces, so the unit runs into the number or the next word.
+today: gap
+observed: >-
+  check gives only a WARN, and its advice is wrong: "looks like money, not math; write '3 dollars'". The
+  student copy prints "5𝑐𝑚" in italics.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)\\text|unit'
+fix:
+  - old: |-
+      prompt: 'The rope is $5 cm$ long and the ribbon is $12 cm$ long. Find the total length.'
+    new: |-
+      prompt: 'The rope is $5\text{ cm}$ long and the ribbon is $12\text{ cm}$ long. Find the total length.'

@@ -5,7 +5,7 @@ description: The teacher's rules for how Franklin HS room 105 math lessons and a
 
 # Lesson style
 
-These rules come from the teacher. Apply them while planning and writing; the audit checks them. Step skills (`lesson-plan-step`, `lesson-write-step`, `lesson-audit-step`) say how to do each step; this file says what a finished lesson looks like.
+These rules come from the teacher. Apply them while planning and writing; the audit checks them. Step skills (`lesson-plan-step`, `lesson-write-step`, `lesson-audit-step`) say how to do each step; this file says what a finished lesson looks like. If another skill disagrees with this file on what a lesson or assessment looks like, this file wins (`lesson-orchestrator`, "Where rules live").
 
 ## 1. Lesson shape (30 minutes)
 
@@ -20,7 +20,7 @@ These rules come from the teacher. Apply them while planning and writing; the au
 
 - 30 minutes per lesson: `budget.minutes: 30` in `unit.yaml`. The plan's timing table ends at 30 or less, and item `minutes:` add up to 30 or less (`check` enforces both). Whole-class talk is at most about 10 minutes.
 - No closing check: no exit ticket, cool-down, check-your-understanding, or reflection. No extension problems. Early finishers start the homework, and the page doesn't say so. A cut item is just cut; it doesn't move into the plan as an extension.
-- The QuickNotes and the in-class practice usually share a page. The exact page doesn't matter much, but the QuickNotes must not share a page with a problem they answer, so they often go on the back page with the in-class practice under them.
+- The QuickNotes and the in-class practice usually share a page. The exact page doesn't matter much, but the QuickNotes must not share a page with a warm-up, Together, or partner problem whose answer they state. The in-class practice is meant to use the notes, so it can sit under them; that's why the QuickNotes often go on the back page with the in-class practice below.
 - YAML header: `numbering: auto`, `headings: warmup`, `numbering_after_notes: continue` (the in-class practice keeps counting, Problem 5, 6).
 
 Per-item minutes, estimated before writing:
@@ -82,7 +82,7 @@ Less is more when first making lessons, so cut down on repetitive problems. A fi
 
 ## 6. Labels
 
-Extra labels for sections aren't good. Student pages print only a plain **Warm-up** heading; problems 1, 2, 3 then run down the page with no Together, With a partner, or In-class practice heading and no subtitle.
+Extra labels for sections aren't good. Student pages print only a plain **Warm-up** heading; problems 1, 2, 3 then run down the page with no Together, With a partner, or In-class practice heading and no subtitle. The one exception: the practice set may have one **SBA review** heading (§5).
 - No section `title:` or `sub:`, and no added layers (Activity 1, Synthesis, Launch / Explore / Summarize, "Part 1:", Cool-down, Reflection, Check your understanding).
 - A reading box the task needs (for example the ADA ramp rules) carries its name as the bold first line of the box.
 - The plan's timing table still names the parts, so the teacher knows the flow.
@@ -98,7 +98,7 @@ Follow `authentic-writer`. On student pages:
 - Handout at most 3 pages; one double-sided sheet (2 pages) when it fits. Practice at most 2 pages.
 - The key has the same pages and positions as the student copy (doc camera). Red appears only on keys. Answers on keys print bold and red (the builder does this).
 - Nothing is split from its figure, and no page is left mostly empty by a stale page break.
-- No answer is visible on the student page that asks for it: not on a figure, in a bank, in the QuickNotes, or in another item on the same page.
+- No answer is visible on the student page that asks for it: not on a figure, in a bank, in the QuickNotes, or in another item on the same page. (This is the home of the rule; other skills point here.)
 - Black-and-white images only; figure labels at least 8 pt at print size.
 
 ## 9. Multilingual learners (Period 4)
@@ -111,5 +111,5 @@ The same ideas carry over to progress checks, tests, retakes, reviews, and works
 - **Less is more:** cut an item that makes the same move as another item for the same target at the same demand. Every target keeps at least one item per form. A cut item's points come off `total_points`, and in a set of forms the parallel item is cut in every form.
 - **Scaffold what isn't being measured:** give computed values, labels, and earlier-unit facts when they aren't the target, so a wrong answer means the target skill is missing. Never scaffold the target step itself.
 - **No section headings:** keep `target:` on each section for score reporting; the targets print in the Teacher Notes blueprint. Summary notes and other reference sheets may keep one short heading per lesson.
-- **Directions:** only what changes the answer. "Show your work." goes once in `directions` when work is scored. No all-caps warnings.
-- **Exam integrity:** forms (A, B, Retake) mirror each other with new letters, numbers, contexts, and MC positions. Reviews and notes reuse nothing from the tests. No item copies a lesson or practice item. `lesson-plan-step` and `lesson-audit-step` give the procedure.
+- **Directions:** only what changes the answer. "Show your work." goes once in `directions` when work is scored. No all-caps warnings; a needed NOT or EXCEPT is bold. A "Be sure to include:" line is fine on a constructed response scored on more than one element (`item-rules` §3).
+- **Exam integrity:** forms (A, B, Retake) mirror each other with new letters, numbers, contexts, and MC positions. Reviews and notes reuse nothing from the tests. No item copies a lesson or practice item. Never copy an item from a real exam students take into review, practice, or retake material. The version table that records this is `lesson-plan-step` §6; the audit's reading pass is `lesson-audit-step` §3.

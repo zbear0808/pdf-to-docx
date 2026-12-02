@@ -1,0 +1,14 @@
+title: A figure shrunk until its labels print under 7 pt
+plan: control
+simulates: A model sets fig_w small to make room.
+today: ok
+observed: Already caught.
+stage: figs
+expect:
+  outcome: error
+  mention: [item 1, pt]
+fix:
+  - old: |-
+      fig_w: 0.5
+    new: |-
+      fig_w: 1.2

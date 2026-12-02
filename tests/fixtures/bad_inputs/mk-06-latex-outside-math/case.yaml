@@ -1,0 +1,16 @@
+title: LaTeX text commands outside math (\textbf, \vspace)
+plan: math-dry-run
+simulates: A model formats a prompt as if it were a TeX file.
+today: gap
+observed: check says 0 errors. Nothing outside $...$ is parsed, so the commands print as text.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '\\textbf|\\vspace|outside'
+fix:
+  - old: |-
+      prompt: 'Find the area. \textbf{Show your work.} \vspace{1in}'
+    new: |-
+      prompt: 'Find the area. **Show your work.**'
+      work: 1.0

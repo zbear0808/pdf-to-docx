@@ -1,0 +1,16 @@
+title: Control character in teacher-only guide_notes
+plan: escape-lint
+simulates: >-
+  The teacher notes are double-quoted. No student text is affected, so only a lint that scans every string in
+  the document will find it.
+today: gap
+observed: check says 0 errors. The Teacher Notes print a TAB and "riangle" where the symbol should be.
+stage: check
+expect:
+  outcome: error
+  mention: [guide_notes]
+fix:
+  - old: |-
+      "**Scoring notes.** Credit $\triangle ABC$ named in any vertex order."
+    new: |-
+      '**Scoring notes.** Credit $\triangle ABC$ named in any vertex order.'

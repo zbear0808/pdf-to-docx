@@ -1,0 +1,15 @@
+title: choices written as one string instead of a list
+plan: bounds-presence
+simulates: A model formats the choices the way a printed test does.
+today: gap
+observed: A traceback ending in "Input should be a valid list".
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, choices]
+  max_lines: 8
+fix:
+  - old: |-
+      choices: 'A) 3  B) 7  C) 5  D) 4'
+    new: |-
+      choices: ['3', '7', '5', '4']

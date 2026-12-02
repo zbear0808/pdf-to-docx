@@ -1,0 +1,22 @@
+title: A crash while rendering the practice set leaves a new handout beside old practice files
+plan: build-gate
+simulates: >-
+  Only the practice set has the unsupported command (\hspace, which math-07 pins as never supported; \leq would
+  not do, because math-01 makes it render). The handout and key are rendered first and written; the render
+  then stops on the practice set.
+doc_type: lesson
+today: gap
+observed: >-
+  build crashes with a traceback. The handout and key DOCX files were already replaced, so output/ now mixes new
+  and old files.
+setup:
+  sentinel: true
+stage: build
+expect:
+  outcome: blocked
+  mention: ['\hspace']
+fix:
+  - old: |-
+      prompt: 'Compute $x = 5 \hspace{1cm} y = 6$.'
+    new: |-
+      prompt: 'Compute $x = 5 \quad y = 6$.'

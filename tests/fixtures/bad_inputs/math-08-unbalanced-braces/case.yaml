@@ -1,0 +1,16 @@
+title: A closing brace is missing inside math
+plan: math-dry-run
+simulates: A truncated or mistyped fraction.
+today: gap
+observed: >-
+  check says 0 errors. build dies with "ValueError: unbalanced braces" and no item number.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)brace'
+fix:
+  - old: |-
+      prompt: 'Simplify $\frac{1}{2$.'
+    new: |-
+      prompt: 'Simplify $\frac{1}{2}$.'

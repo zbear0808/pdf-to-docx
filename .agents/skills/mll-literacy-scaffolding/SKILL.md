@@ -9,7 +9,7 @@ The goal is access to the same math. Lower the language barrier and keep the cog
 
 This fits the lesson's scaffolding plan (`lesson-style` §3): language supports and given values remove routine load, so MLLs spend their effort on the lesson's core idea like everyone else. Supports go heaviest on warm-ups and routine steps; on the core step, stems start the sentence and never supply the reasoning.
 
-Readings are in `C:\Users\zubair\Documents\canvas-extractor\export\edtep-575-a&b-su-26_-language-&-literacy-(l&l)\files\` unless noted:
+Readings are in `~/Documents/github/canvas-extractor/export/edtep-575-a&b-su-26_-language-&-literacy-(l&l)/files/` unless noted:
 
 - Moschkovich (2013): `02-jmoschkovich-math-final_bound-with-appendix-(7).pdf`
 - Roberts et al. (2022): `[23300582---mathematics-teacher_-learning-and-teaching-pk-12]-three-ways-to-enhance-tasks-for-multilingual-learners.pdf`

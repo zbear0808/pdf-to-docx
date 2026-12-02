@@ -1,0 +1,16 @@
+title: fig_w 9 (the page is 7.3 in wide)
+plan: bounds-presence
+simulates: A model thinks in the wrong units or adds a zero.
+today: gap
+observed: >-
+  check says 0 errors. The figure runs off the page and the prompt is squeezed into a narrow column. build then
+  reports "4 pages; budget 2" and "page 3 is blank" without naming fig_w.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, fig_w]
+fix:
+  - old: |-
+      fig_w: 9
+    new: |-
+      fig_w: 1.2

@@ -1,0 +1,16 @@
+title: A rubric with two levels (the house rule is 3 to 6)
+plan: bounds-presence
+simulates: A rule that lives only in item-rules.md and the cheat sheet.
+today: gap
+observed: check says 0 errors.
+stage: check
+expect:
+  outcome: warn
+  mention: [item 1, rubric]
+fix:
+  - old: |-
+      - {level: 0, desc: 'No valid reason.'}
+    new: |-
+      - {level: 2, desc: 'Names AA but gives only one angle pair.'}
+      - {level: 1, desc: 'States that the triangles look alike.'}
+      - {level: 0, desc: 'No valid reason.'}

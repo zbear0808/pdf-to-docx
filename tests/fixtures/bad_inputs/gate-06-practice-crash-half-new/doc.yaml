@@ -1,0 +1,20 @@
+id: bad
+title: 'Bad input probe'
+notes_title: 'Topic'
+framing: >-
+  One question for the class.
+sections:
+  - kind: partner
+    items:
+      - n: 1
+        minutes: 10
+        prompt: 'Find $x$.'
+        answer: '5'
+practice:
+  title: 'Practice'
+  rows:
+    - cells:
+        - n: 1
+          prompt: 'Compute $x = 5 \hspace{1cm} y = 6$.'
+          answer: '$x + y = 11$'
+  selected: auto

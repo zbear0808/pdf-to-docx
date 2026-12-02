@@ -1,0 +1,5 @@
+title: The answers of two items are swapped (perimeter 20 and area 25)
+plan: limit
+simulates: A model pastes each answer under the wrong prompt.
+today: limit
+observed: Nothing ties an answer to its prompt except the author.

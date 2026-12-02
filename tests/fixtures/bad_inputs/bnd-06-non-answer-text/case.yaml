@@ -1,0 +1,15 @@
+title: An answer that is not an answer ('TBD')
+plan: bounds-presence
+simulates: >-
+  A model satisfies "every item has an answer" with a placeholder: TBD, see above, see key, ?, N/A.
+today: gap
+observed: check says 0 errors.
+stage: check
+expect:
+  outcome: warn
+  mention: [item 1, answer]
+fix:
+  - old: |-
+      answer: 'TBD'
+    new: |-
+      answer: '20'

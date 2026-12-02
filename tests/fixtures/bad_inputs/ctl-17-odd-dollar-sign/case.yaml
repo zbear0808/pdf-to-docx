@@ -1,0 +1,14 @@
+title: A single $ left in a prompt
+plan: control
+simulates: A model writes one price with a dollar sign.
+today: ok
+observed: Already caught (an odd count of $ is an ERROR; an even count is only a WARN, see math-11).
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, odd]
+fix:
+  - old: |-
+      prompt: 'A snack costs $3. How much do 2 snacks cost?'
+    new: |-
+      prompt: 'A snack costs 3 dollars. How much do 2 snacks cost?'

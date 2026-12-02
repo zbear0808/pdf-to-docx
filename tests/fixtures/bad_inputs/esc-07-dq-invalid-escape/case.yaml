@@ -1,0 +1,18 @@
+title: Double-quoted YAML with an escape YAML does not know (\circ)
+plan: escape-lint
+simulates: The same habit, but this time YAML refuses the string instead of corrupting it.
+today: gap
+observed: >-
+  Loud but unfriendly: the CLI prints a Python traceback. The useful part (line 12, column 53, "found unknown
+  escape character 'c'") is buried and the single-quote fix is never mentioned.
+stage: check
+expect:
+  outcome: error
+  mention: [line]
+  match: '(?i)single quote'
+  max_lines: 8
+fix:
+  - old: |-
+      "Find $x$ when $m\angle B = 40^\circ$."
+    new: |-
+      'Find $x$ when $m\angle B = 40^\circ$.'

@@ -1,0 +1,17 @@
+title: An unquoted prompt that contains a colon and a space
+plan: bounds-presence
+simulates: >-
+  A plain scalar with "x: y" in it.
+today: gap
+observed: A YAML parser traceback ("mapping values are not allowed here").
+stage: check
+expect:
+  outcome: error
+  mention: [line]
+  match: '(?i)quote'
+  max_lines: 8
+fix:
+  - old: |-
+      prompt: Find x: the value that works.
+    new: |-
+      prompt: 'Find x: the value that works.'

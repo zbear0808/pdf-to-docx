@@ -1,0 +1,5 @@
+title: Two choices are both correct (0.5 and 1/2)
+plan: limit
+simulates: An MC item with two defensible answers.
+today: limit
+observed: The duplicate-choice check compares text, so it cannot see that two different strings have the same value.

@@ -35,7 +35,7 @@ Load: `lesson-style` (what the finished document looks like), this skill and `re
 - Every item, part, and box gets an answer, including warm-ups (sample answers), Together problems, and "circle one" items. The builder prints key answers bold and red.
 - **Drawing tasks** (draw, sketch, construct, mark, shade, plot): the key shows a labeled answer figure on the `answer` layer of `figures/<stem>.py`, with its geometry asserted in code. A text description isn't enough. When drawings vary, give the steps fixed letters ("call the image of B point D").
 - **Layout:** the key keeps the student layout. QuickNotes print on both copies.
-- **No answer visible on its own page:** none on the student page that asks for it, whether in a figure, a bank, the QuickNotes, or another item on that page.
+- **No answer visible on its own page** (`lesson-style` §8).
 - **Assessments:**
   - MC: `key: C` with a one-line reason, and `distractors: {A: '<the real error>', ...}`. Select-all: `select_all: true`, with a scoring rule where a blank or "choose everything" earns 0.
   - Constructed response: a model answer, where each point comes from, acceptable alternatives, and "credit any valid method". AP Stats uses `scoring: epi`.

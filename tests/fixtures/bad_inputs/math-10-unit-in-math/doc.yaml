@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'The rope is $5 cm$ long and the ribbon is $12 cm$ long. Find the total length.'
+        answer: '17 cm'

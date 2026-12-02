@@ -1,0 +1,14 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Which value equals one half?'
+        choices: ['$0.5$', '$\frac{1}{2}$', '$0.25$', '$2$']
+        key: A
+        answer: '$0.5$ equals one half.'

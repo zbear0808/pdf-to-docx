@@ -1,0 +1,17 @@
+title: Double-quoted \frac becomes a form feed and the build dies on an illegal XML character
+plan: escape-lint
+simulates: A weaker model double-quotes a string that holds \frac.
+today: gap
+observed: >-
+  check says 0 errors. build crashes with "XMLSyntaxError: PCDATA invalid Char value 12" and no item
+  number.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)control char|escape|single quote'
+fix:
+  - old: |-
+      "Is $\frac{1}{2}$ equal to $\frac{2}{4}$?"
+    new: |-
+      'Is $\frac{1}{2}$ equal to $\frac{2}{4}$?'

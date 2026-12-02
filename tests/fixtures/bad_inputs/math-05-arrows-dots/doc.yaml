@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'If $x = 2$ then $x^2 = 4$, so $x = 2 \Rightarrow x^2 = 4$. Write the sequence $1, 2, 3, \dots, 10$ and the sum $a_1 + a_2 + \cdots + a_n$.'
+        answer: '$\therefore$ the sum has $n$ terms.'

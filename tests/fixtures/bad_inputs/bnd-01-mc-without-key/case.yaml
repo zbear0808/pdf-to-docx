@@ -1,0 +1,17 @@
+title: A multiple-choice item with no key letter
+plan: bounds-presence
+simulates: A model writes the choices and a sentence of explanation but never says which letter is right.
+today: gap
+observed: >-
+  check says 0 errors. The key prints "Seven is the largest." with no letter, and the key-position checks
+  (a letter on more than half the items, three in a row, integrity across forms) cannot see the item.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, key]
+fix:
+  - old: |-
+      answer: 'Seven is the largest.'
+    new: |-
+      key: B
+      answer: 'Seven is the largest.'

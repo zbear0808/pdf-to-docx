@@ -1,0 +1,23 @@
+title: build with blocking spec errors still writes the documents into output/
+plan: build-gate
+simulates: >-
+  A weaker model runs build, sees "N errors" at the bottom of a long log, and hands the DOCX files in output/
+  to the teacher anyway.
+today: gap
+observed: >-
+  With 3 spec errors the student copy and the key are written (DOCX and PDF) under their normal names. The exit
+  code is 1, but nothing marks the files as bad.
+stage: build
+expect:
+  outcome: blocked
+  mention: [item 1]
+fix:
+  - old: |-
+      prompt: 'Find $x$ in the triangle. x = ___'
+    new: |-
+      prompt: 'Find $x$ in the triangle.'
+      fill: [['$x =$', '5']]
+  - old: |-
+      choices: ['4', '7', '9', 'all of the above']
+    new: |-
+      choices: ['4', '7', '9', '15']

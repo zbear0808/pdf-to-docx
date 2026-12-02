@@ -1,0 +1,17 @@
+title: Dollar amounts written with $ signs
+plan: math-dry-run
+simulates: A model writes money the normal way. Every $ opens or closes math.
+today: gap
+observed: >-
+  check gives a WARN only ("looks like money"). The student copy prints "5𝑎𝑛𝑑𝑎𝑠𝑛𝑎𝑐𝑘𝑐𝑜𝑠𝑡𝑠3" in math italics.
+  With an odd number of $ signs it is an ERROR, with an even number only a WARN.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)dollar|money'
+fix:
+  - old: |-
+      prompt: 'A ticket costs $5 and a snack costs $3. What is the total cost?'
+    new: |-
+      prompt: 'A ticket costs 5 dollars and a snack costs 3 dollars. What is the total cost?'

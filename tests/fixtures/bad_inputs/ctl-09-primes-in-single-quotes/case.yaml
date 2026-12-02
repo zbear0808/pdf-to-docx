@@ -1,0 +1,7 @@
+title: Primes written as '' inside single quotes (the documented way)
+plan: control
+simulates: Quote and escape lints must accept the apostrophe rule from the cheat sheet.
+today: ok
+stage: all
+expect:
+  outcome: clean

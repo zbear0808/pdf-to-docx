@@ -1,0 +1,17 @@
+title: A code listing with two asterisks (Period 6 AP CS A)
+plan: math-dry-run
+simulates: >-
+  A code segment written in a block scalar. There is no code-block support, and a pair of asterisks becomes
+  italics.
+today: gap
+observed: >-
+  check says 0 errors. The listing prints in a proportional font, "a * b * c" loses its asterisks, and the
+  "(2 pts)" lands after the whole listing. There is no correct way to write this item today, so the case has no
+  fix.
+stage: check
+expect:
+  any_of:
+    - outcome: error
+      mention: [item 1, '*']
+    - outcome: renders
+      contains: ['a * b * c']

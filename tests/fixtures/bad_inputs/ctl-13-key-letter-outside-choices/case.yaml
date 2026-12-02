@@ -1,0 +1,14 @@
+title: The key letter is not one of the choices
+plan: control
+simulates: A model keys E on a four-choice item.
+today: ok
+observed: Already caught.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, outside]
+fix:
+  - old: |-
+      key: E
+    new: |-
+      key: B

@@ -297,7 +297,9 @@ def render_handout(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures,
         right = lesson.header_right
     elif lesson.doc_type == "assessment":
         total = lesson.total_points or lesson.points
-        right = "Name ______________  Per ___" + (f"  Score ___ / {total:g}" if total else "")
+        # a decimal total ("/ 10.5") would wrap the header onto two lines on the student copy only
+        name = "Name ______________" if not total or float(total).is_integer() else "Name ___________"
+        right = name + "  Per ___" + (f"  Score ___ / {total:g}" if total else "")
     else:
         right = NAME_LINE
     h.header(lesson.title, label, right=right)

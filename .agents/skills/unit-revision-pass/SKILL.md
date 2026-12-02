@@ -13,7 +13,7 @@ You are the orchestrator (`lesson-orchestrator`). A pass applies one teacher req
 - **Protect what exists. Never delete earlier versions.**
   - In place: snapshot every affected document to `<unit>/archive/<YYYY-MM-DD> <reason>/` (`lessons/`, `figures/`, `specs/`, and the built `output/` folders and packets).
   - New copy: copy the unit's sources to `units/<course>/<unit>-<suffix>/` (`lessons/`, `assessments/`, `figures/`, `assets/`, `unit.yaml`, `figures.py`, `_temp/specs/`). Edit its `unit.yaml` (a title note, and the lesson list if it's a subset). Check that `lesson-builder check <copy> --no-outputs` matches the original before any edits.
-  - Unit 4 isn't tracked in git, so a snapshot is the only undo.
+  - Git covers only the unit sources added with `git add -f`; `_temp/` and `output/` are never tracked. Snapshot before changing anything in place.
 - **Update the skills first** if the request is a new rule (it usually goes in `lesson-style`; warm-up ideas go in `warmup-design`). The subagents follow the skills, and the instruction file points to them.
 
 ## 2. One instruction file
@@ -21,7 +21,7 @@ You are the orchestrator (`lesson-orchestrator`). A pass applies one teacher req
 Write `units/<course>/_temp_<pass>_instructions.md`. Its sections:
 1. **The teacher's request**, quoted, and the decisions they picked.
 2. **Mode:** what may change and what must not (for example "Don't delete anything", "only what's printed vs. blank changes").
-3. **Load these skills first (required):** name each one, with the sections that matter: `lesson-style`, the step skill (`lesson-write-step` for an edit-and-build pass), `warmup-design` if warm-ups change, `mll-literacy-scaffolding`, `authentic-writer`, and the api cheat sheet. For assessments, add `lesson-plan-step` §4.
+3. **Load these skills first (required):** name each one, with the sections that matter: `lesson-style`, the step skill (`lesson-write-step` for an edit-and-build pass), `warmup-design` if warm-ups change, `mll-literacy-scaffolding`, `authentic-writer`, and the api cheat sheet. For assessments, add `lesson-plan-step` §4b and §6.
 4. **Steps:** plan the change in `requirements.md` first, then edit, then the plan and notes, then build and look.
 5. **Logs:** a dated section in `changes.md`, and a dated note in `guide_notes`.
 6. **Files:** only the assigned documents' files. Never edit `src/`, `.agents/`, `unit.yaml`, `archive/`, other documents, or a DOCX.

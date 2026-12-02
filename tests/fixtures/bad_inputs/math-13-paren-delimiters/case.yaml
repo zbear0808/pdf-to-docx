@@ -1,0 +1,18 @@
+title: Math written between \( and \)
+plan: math-dry-run
+simulates: A model uses the other LaTeX math delimiters.
+today: gap
+observed: >-
+  check says 0 errors. Nothing is parsed as math: the backslashes and brackets print as plain text.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '\\\(|delimiter'
+fix:
+  - old: |-
+      prompt: 'Simplify \(\frac{x^2}{x}\).'
+      answer: '\(x\)'
+    new: |-
+      prompt: 'Simplify $\frac{x^2}{x}$.'
+      answer: '$x$'

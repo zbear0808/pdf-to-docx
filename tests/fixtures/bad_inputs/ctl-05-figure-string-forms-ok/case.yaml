@@ -1,0 +1,14 @@
+title: Figure string forms that are legal Python (raw, doubled backslash, intended \n, invalid-escape-only)
+plan: control
+simulates: >-
+  A figure-source lint must accept every string form that does not hold a control character. The finished units
+  use a raw string (52 times), a doubled backslash in a normal string (9) and one intended "\n". The last form,
+  "$30^\circ$", never appears in them (Python keeps the invalid escape and only warns), but a weaker model may
+  write it, and flagging it would be a false alarm.
+today: ok
+observed: >-
+  Passes today. Python reports a SyntaxWarning for the invalid escape \c; a future Python may turn that into a
+  SyntaxError, which would then break any figure file that has one.
+stage: figs
+expect:
+  outcome: clean

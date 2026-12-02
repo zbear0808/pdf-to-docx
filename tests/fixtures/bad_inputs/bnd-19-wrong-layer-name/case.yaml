@@ -1,0 +1,18 @@
+title: layer="key" (the layers are "given" and "answer")
+plan: bounds-presence
+simulates: A model guesses the layer name from the word "key".
+today: gap
+observed: >-
+  f.poly(layer="key") crashes figs with a bare "KeyError: 'key'" inside a long traceback. (Some methods, such as
+  f.dots, raise a better ValueError that lists the layers; the exception still escapes the CLI.)
+stage: figs
+expect:
+  outcome: error
+  mention: [layer]
+  match: '(?i)given.*answer|answer.*given'
+  max_lines: 8
+fix_figure:
+  - old: |-
+      layer="key"
+    new: |-
+      layer="answer"

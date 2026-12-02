@@ -58,8 +58,8 @@ When orchestrating page subagents:
 - **Never poll or sleep**: Stop calling tools and end your turn; the platform notifies you as each subagent completes.
 - Without subagents, just finish page `k` before starting page `k+1`.
 - Once every page output exists, assemble and compile (build files go to `_temp/build`; run from the workspace root):
-  ```powershell
+  ```bash
   uv run python scripts/pdf_to_latex/compile_pages.py _temp/specs/ -o output/document.tex --doc-class {CLASS} --assets-dir _temp/assets
   latexmk -pdf -interaction=nonstopmode -output-directory=_temp/build output/document.tex
-  Copy-Item _temp/build/document.pdf output/
+  cp _temp/build/document.pdf output/
   ```

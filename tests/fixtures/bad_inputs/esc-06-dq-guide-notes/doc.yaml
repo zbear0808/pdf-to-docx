@@ -1,0 +1,13 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Name the triangle.'
+        answer: '$\triangle ABC$'
+guide_notes: "**Scoring notes.** Credit $\triangle ABC$ named in any vertex order."

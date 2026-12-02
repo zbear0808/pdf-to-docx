@@ -1,0 +1,7 @@
+title: The key is arithmetically wrong (3x + 5 = 20 gives x = 5, not 4)
+plan: limit
+simulates: A weaker model slips on a calculation in the answer.
+today: limit
+observed: >-
+  No check can see this today: answers are free text. It becomes catchable only for item types where the answer is
+  computed from data (see the shrink-surface plan, answer_expr and model).

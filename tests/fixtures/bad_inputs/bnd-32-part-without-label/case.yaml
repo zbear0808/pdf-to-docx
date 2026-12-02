@@ -1,0 +1,17 @@
+title: A part with no label
+plan: bounds-presence
+simulates: >-
+  A model writes the part prompt and forgets "label: a.".
+today: gap
+observed: A traceback ending in "Field required" at sections.0.items.0.parts.0.label.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, label]
+  max_lines: 8
+fix:
+  - old: |-
+      - prompt: 'What is the scale factor?'
+    new: |-
+      - label: a.
+        prompt: 'What is the scale factor?'

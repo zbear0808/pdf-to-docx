@@ -1,0 +1,19 @@
+title: Double-quoted YAML turns \triangle, \times and \neq into TAB and newline characters
+plan: escape-lint
+simulates: >-
+  A weaker model double-quotes a string that holds LaTeX (a JSON habit). YAML reads \t and \n as escapes,
+  so the symbols are replaced by control characters.
+today: gap
+observed: >-
+  check says 0 errors (plus a wrong "looks like money" WARN on the times expression). build exits 0 and the
+  PDF prints "𝑟𝑖𝑎𝑛𝑔𝑙𝑒𝐴𝐵𝐶 ... 3 𝑖𝑚𝑒𝑠4 ... 𝑥 𝑒𝑞5".
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)control char|escape|single quote'
+fix:
+  - old: |-
+      "Name $\triangle ABC$, find $3 \times 4$, and say whether $x \neq 5$."
+    new: |-
+      'Name $\triangle ABC$, find $3 \times 4$, and say whether $x \neq 5$.'

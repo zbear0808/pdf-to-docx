@@ -7,16 +7,17 @@ description: The read-only Audit step for one lesson, assessment, or set of form
 
 You are a step subagent. Read `_temp/specs/<stem>/brief_audit.md` first. You never edit lesson, assessment, figure, or source files. The only file you write is `audit.md`.
 
-Load: `lesson-style` (the rules to check), this skill, `.agents/skills/lesson-write-step/references/item-rules.md`, the `mll-literacy-scaffolding` checklist, and `authentic-writer`.
+Load the skills your brief lists: `lesson-style` (the rules to check), this skill, `.agents/skills/lesson-write-step/references/item-rules.md`, the `mll-literacy-scaffolding` checklist (Period 4), `authentic-writer`, and `warmup-design` (lessons, to check the warm-up style).
 
 ## 1. Run the scripts (read-only)
 
+- `uv run lesson-builder figs <unit> -l <stem>` first, so the figure sheet you read in §2 is current. It writes only under `_temp/figures/`.
 - `uv run lesson-builder check <unit> -l <stem>` (add `--no-outputs` only if nothing is built).
 - `uv run lesson-builder retain <unit> -l <stem> --verify-only`.
 - Forms: `uv run lesson-builder integrity <unit> --set "<set>*"`. For reviews and notes, add `--vs "<review or notes>"`.
 - `uv run lesson-builder status <unit>` shows whether the outputs are stale.
 - Copy every ERROR and WARN line into `audit.md` as printed. `check` already measures label positions (0.5 pt), cut-off key text, and actual-size figure widths, so don't re-measure them.
-- Don't run `build`, `figs`, or `retain` without `--verify-only`.
+- Don't run `build`. Run `retain` only with `--verify-only`.
 
 ## 2. Look at every page
 
@@ -37,13 +38,13 @@ Load: `lesson-style` (the rules to check), this skill, `.agents/skills/lesson-wr
 - The warm-up matches its chosen style (`warmup-design`).
 - Shape: warm-up, Together, partner, QuickNotes, then 1-2 in-class practice problems. There is no closing check or extension, and the plan is 30 minutes or less.
 - No repeated problems: within the lesson, the practice set, or copies of another lesson's items.
-- Only the Warm-up heading prints. There are no added labels and no extra wording (hints, pep, boilerplate).
+- Only the Warm-up heading prints (a practice set may have one SBA review heading). There are no added labels and no extra wording (hints, pep, boilerplate).
 
 **Keys**
 - Every item, part, and box has a correct answer. Check the math yourself: the checker finds missing answers, not wrong ones.
 - Drawing tasks have labeled answer figures.
 - The key keeps the student layout. Red appears only on the key, and key answers are bold and red.
-- No answer is visible on the student page that asks for it: in a figure, a bank, the QuickNotes, or another item on that page.
+- No answer is visible on the student page that asks for it (`lesson-style` §8).
 
 **Figures**
 - Labels, numbers, and marks are readable at print size and don't touch lines or each other.
@@ -55,7 +56,8 @@ Load: `lesson-style` (the rules to check), this skill, `.agents/skills/lesson-wr
 - Nothing is split across a page break, and no heading is stranded.
 - There is room to write: about 0-0.3 in for a choice or one number, 0.6-1.0 in for multi-step work, 1.0-1.5 in for a proof or drawing, and more for open in-class practice.
 - No page is mostly empty while another is crammed. The page count is within budget.
-- Fill-in boxes are labeled and at least 0.9 in wide, with no `___`.
+- The QuickNotes don't share a page with a warm-up, Together, or partner problem whose answer they state (`lesson-style` §1). The in-class practice under them is fine.
+- Fill-in boxes are labeled and at least 0.9 in wide, with no `___` (`lesson-write-step` §1).
 
 **Items and MLL access** (`item-rules`)
 - Each MC item has one defensible answer, distractors from real errors, parallel choices, and no "all/none of the above".
@@ -66,7 +68,7 @@ Load: `lesson-style` (the rules to check), this skill, `.agents/skills/lesson-wr
 **Assessments and forms**
 - Every item matches a blueprint target, the targets are covered, and points add up.
 - Non-target steps are scaffolded, the target step isn't, and no section headings print.
-- Integrity reading pass:
+- Integrity reading pass (rules: `lesson-style` §10; the plan's version table: `requirements.md` §6):
   - repeated contexts or motion types across forms;
   - a figure whose shape gives the answer away;
   - difficulty drift between forms;

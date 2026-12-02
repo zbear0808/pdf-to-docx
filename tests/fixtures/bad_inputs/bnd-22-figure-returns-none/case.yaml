@@ -1,0 +1,19 @@
+title: A figure function that never returns the figure
+plan: bounds-presence
+simulates: A model forgets the last line.
+today: gap
+observed: >-
+  The message is good ("@figure('bad_a') returned NoneType, not Figure") but it arrives as a Python traceback
+  from inside the library, not as a line that names the figure file.
+stage: figs
+expect:
+  outcome: error
+  mention: [bad_a]
+  match: '(?i)return'
+  max_lines: 8
+fix_figure:
+  - old: |-
+      f.label_poly([A, B, C], "ABC")
+    new: |-
+      f.label_poly([A, B, C], "ABC")
+      return f

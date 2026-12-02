@@ -1,0 +1,18 @@
+title: Multiplication typed with asterisks
+plan: math-dry-run
+simulates: >-
+  A model writes 3 * 4 * 5. The renderer treats a pair of asterisks as italics markup and swallows them.
+today: gap
+observed: check says 0 errors, no warning. The student copy prints "Evaluate 3 4 5." with the 4 in italics.
+stage: check
+expect:
+  any_of:
+    - outcome: error
+      mention: [item 1, '*']
+    - outcome: renders
+      contains: ['3 * 4 * 5']
+fix:
+  - old: |-
+      prompt: 'Evaluate 3 * 4 * 5.'
+    new: |-
+      prompt: 'Evaluate $3 \times 4 \times 5$.'

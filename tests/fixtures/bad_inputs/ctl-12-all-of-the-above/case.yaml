@@ -1,0 +1,14 @@
+title: '"All of the above" as a choice'
+plan: control
+simulates: A model writes the classic multiple-choice filler.
+today: ok
+observed: Already caught. check reports an ERROR that names the item and the choice.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, all of the above]
+fix:
+  - old: |-
+      choices: ['4', '7', '9', 'all of the above']
+    new: |-
+      choices: ['4', '7', '9', '15']

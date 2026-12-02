@@ -1,0 +1,18 @@
+title: type short and demand medium (type is sr, cr or performance; demand is mem, pwoc, pwc or dm)
+plan: bounds-presence
+simulates: A model uses plain-English values for the blueprint fields.
+today: gap
+observed: A traceback with two validation errors, located by index.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, short]
+  match: 'sr'
+  max_lines: 8
+fix:
+  - old: |-
+      type: short
+      demand: medium
+    new: |-
+      type: cr
+      demand: pwc

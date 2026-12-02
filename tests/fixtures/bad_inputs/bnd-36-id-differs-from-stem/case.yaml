@@ -1,0 +1,19 @@
+title: The id inside the file does not match the file name
+plan: bounds-presence
+simulates: >-
+  A model copies Test A to make Test B, edits the content and leaves the old id (or changes the id and not the
+  file). The skills say id is the file stem.
+today: gap
+observed: >-
+  check says 0 errors. Outputs are named from id, figure files and retained figure bundles from the file stem, so
+  the two halves of a document no longer share a name.
+stage: check
+expect:
+  outcome: warn
+  mention: [id]
+  match: '(?i)stem|file name|filename'
+fix:
+  - old: |-
+      id: 'Unit 3 Test B'
+    new: |-
+      id: bad

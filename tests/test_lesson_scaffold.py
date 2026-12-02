@@ -47,7 +47,8 @@ def test_scaffold_lesson(tmp_path):
     assert [s.kind for s in l.sections] == ["warmup", "together", "partner", "notes", "apply"] and l.headings == "warmup"
     assert "TODO" in l.raw and "| 27-30 |" in l.plan and "Problem 1" in l.sections[2].items[0].prompt
     req = (dest / "_temp/specs/4.1/requirements.md").read_text(encoding="utf-8")
-    for h in ("## 1. Intake", "## 2. Targets", "## 3. Blueprint", "## 4. Figure plan"):
+    for h in ("## 1. Intake", "## 2. Targets", "Core idea:", "## 3. Evidence", "## 4. Blueprint",
+              "### Known/new map", "### Cuts", "### Page plan", "### Practice set", "## 5. Figure plan"):
         assert h in req
     assert "Version table" not in req
     # never overwrites; force does
@@ -73,7 +74,8 @@ def test_scaffold_assessment_forms(tmp_path):
     assert by["Unit 4 Test B"].parallel_to == "Unit 4 Test A" and by["Unit 4 Test A"].parallel_to is None
     assert all(s.numbering == "auto" and s.total_points == s.points for s in specs)
     req = (dest / "_temp/specs/Unit 4 Test/requirements.md").read_text(encoding="utf-8")
-    assert "## 5. Version table" in req and "| item | A | B | Retake |" in req
+    assert "## 6. Version table" in req and "| item | A | B | Retake |" in req
+    assert "Known/new map" not in req and "Core idea" not in req
     assert planned_figures(req) == [f"{s}_example" for s in stems]
     assert all((dest / "_temp/specs" / s / "changes.md").exists() for s in stems)
 
@@ -128,7 +130,8 @@ def test_brief_sections_per_step(tmp_path):
     plan, figs, write, audit = (texts[k] for k in ("plan", "figures", "write", "audit"))
     assert "## Source text" in plan and "source line 399" in plan and "source line 400" not in plan
     assert "truncated at 400 of 450 lines" in plan and "Lesson 4.1 Handout_pages/` (1 file;" in plan
-    assert "`lesson-plan-step`" in plan and "`lesson-style`" in plan and "`mll-literacy-scaffolding`" in plan and "sections 2-4" in plan
+    assert "`lesson-plan-step`" in plan and "`lesson-style`" in plan and "`mll-literacy-scaffolding`" in plan and "sections 2-5" in plan
+    assert "`warmup-design`" in audit and "lesson-builder figs" in audit
     assert "## Figure names" in figs and "`4.1_example`" in figs and "**Draw**" in figs
     assert "lesson-builder figs" in figs and "figures/4.1.py`" in figs
     assert "## Schema (lesson)" in write and "- `notes_title`" in write and "- `total_points`" not in write
@@ -148,7 +151,7 @@ def test_brief_assessment_form(tmp_path):
     a.write_text(a.read_text(encoding="utf-8") + "source: 'Lesson 4.1 Handout'\n", encoding="utf-8")
     assert load_lesson(a).source == "Lesson 4.1 Handout"
     plan = brief(dest, "Unit 4 Test A", "plan").read_text(encoding="utf-8")
-    assert "_temp/specs/Unit 4 Test/requirements.md" in plan and "sections 2-5" in plan
+    assert "_temp/specs/Unit 4 Test/requirements.md" in plan and "sections 2-6" in plan
     assert "Lesson 4.1 Handout.md` (inline below)" in plan and "Exam integrity" in plan
     assert "mll-literacy-scaffolding" not in plan   # Period 5 is not the MLL period
     b = brief(dest, "Unit 4 Test B", "write").read_text(encoding="utf-8")

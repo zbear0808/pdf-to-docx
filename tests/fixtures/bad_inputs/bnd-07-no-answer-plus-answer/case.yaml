@@ -1,0 +1,15 @@
+title: no_answer true together with an answer
+plan: bounds-presence
+simulates: A model sets both, so the intent is unclear (hardening plan A2).
+today: gap
+observed: check says 0 errors. The key prints the answer anyway.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, no_answer]
+fix:
+  - old: |-
+      no_answer: true
+      answer: 'Answers vary.'
+    new: |-
+      no_answer: true

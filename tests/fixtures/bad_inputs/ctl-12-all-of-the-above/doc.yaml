@@ -1,0 +1,14 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Which is a prime number?'
+        choices: ['4', '7', '9', 'all of the above']
+        key: B
+        answer: '7 has exactly two factors.'

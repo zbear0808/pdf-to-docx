@@ -1,0 +1,14 @@
+title: An exponent or subscript with nothing after it
+plan: math-dry-run
+simulates: A half-written exponent, such as x^ at the end of a math span.
+today: gap
+observed: check says 0 errors. build dies with a bare IndexError ("string index out of range").
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+fix:
+  - old: |-
+      prompt: 'Simplify $x^$ and $y_$.'
+    new: |-
+      prompt: 'Simplify $x^2$ and $y_1$.'

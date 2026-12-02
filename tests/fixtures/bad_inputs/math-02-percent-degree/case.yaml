@@ -1,0 +1,20 @@
+title: \% and \degree are standard LaTeX but unknown to the converter
+plan: math-dry-run
+simulates: A model writes a percent sign or a degree sign the way every LaTeX guide does.
+today: gap
+observed: check says 0 errors. build dies with "unknown latex command \%" and no item number.
+stage: render
+expect:
+  outcome: renders
+  contains: ['%', '°']
+fix:
+  - old: |-
+      prompt: 'A scale factor of $150\%$ makes the image larger. Is that true?'
+      answer: 'Yes, $150\%$ is more than $100\%$.'
+    new: |-
+      prompt: 'A scale factor of 150% makes the image larger. Is that true?'
+      answer: 'Yes, 150% is more than 100%.'
+  - old: |-
+      $\sin 30\degree$
+    new: |-
+      $\sin 30^\circ$

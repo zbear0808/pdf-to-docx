@@ -1,6 +1,6 @@
 # lesson-builder API cheat sheet
 
-Checked against `src/lesson_builder/` (Nov 9). If this sheet and the code disagree, the code wins. Field reference: `templates/unit/lessons/example.yaml`, `templates/unit/assessments/example.yaml`.
+Checked against `src/lesson_builder/` (Nov 25). If this sheet and the code disagree, the code wins. Field reference: `templates/unit/lessons/example.yaml`, `templates/unit/assessments/example.yaml`.
 
 ## 1. Commands (repo root, `uv run lesson-builder ...`)
 
@@ -10,7 +10,7 @@ Checked against `src/lesson_builder/` (Nov 9). If this sheet and the code disagr
 | `scaffold UNIT STEM [--type lesson\|assessment\|reference] [--forms A,B,Retake] [--title T] [--force]` | skeleton YAML (loads and builds; open spots say TODO), `figures/<stem>.py`, `_temp/specs/<stem>/requirements.md` + `changes.md`; adds the file to `unit.yaml` if no glob covers it. With `--forms`: one `<STEM> <form>.yaml` each (set/form/parallel_to filled), one shared `requirements.md` |
 | `brief UNIT STEM --step plan\|figures\|write\|audit` | writes `_temp/specs/<stem>/brief_<step>.md`: inputs, files the step owns, schema subset, examples, done condition, reply format |
 | `ingest SRC... -o OUT [--no-render]` | DOCX/PDF to Markdown with math, `_media/`, `_pages/` |
-| `figs UNIT [-l STEM]... [--no-sheet] [--force]` | figures only (seconds): lint, print size, `_temp/figures/<stem>_sheet.png` |
+| `figs UNIT [-l STEM]... [--no-sheet] [--force]` | figures only (seconds): lint, print size, `_temp/figures/<stem>_sheet.png` (only `figs` writes the sheet; `build` doesn't) |
 | `build UNIT [-l STEM]... [--strict] [--force-figures] [--no-packets] [--no-fit] [--no-retain]` | figures, DOCX, PDF, fit, checks, page-fill report, **retain + verify**, renders, diff; packets only without `-l` |
 | `check UNIT [-l STEM]... [--no-outputs]` | spec checks (incl. answer cues) + PDF checks of existing output: pages, key answers, student/key label positions (0.5 pt), key text Word cut off, actual-size figure widths (0.3 mm) |
 | `resolve UNIT [-l STEM]...` | resolved document + exact model facts in `_temp/specs/<stem>/resolved.json`; no figures or Word |
@@ -32,7 +32,7 @@ Checked against `src/lesson_builder/` (Nov 9). If this sheet and the code disagr
 ## 2. Unit layout
 
 ```text
-unit.yaml                 course, unit, unit_title, period, budget{minutes:40, handout_pages:3, practice_pages:2},
+unit.yaml                 course, unit, unit_title, period, budget{minutes:30, handout_pages:3, practice_pages:2},
                           lessons: [3.1.yaml, ...], assessments: [assessments/*.yaml], targets: [...], figures: figures.py
 lessons/<id>.yaml         one per lesson
 assessments/<stem>.yaml   one per form (A, B, Retake); doc_type assessment | reference
@@ -186,4 +186,4 @@ Supported: `\overline{}` `\overleftrightarrow{}` `\overrightarrow{}` `\text{}` `
 - `np.cross` on 2-D vectors raises in numpy 2.5: use `cross2(u, v)`. `rotate(B, 180, about=M)` is (1,2): take `[0]`.
 - A figure function must return a `Figure`. No answer layer means no `_key.png`; the key shows the student image.
 - The figure cache watches the figure file, its `_*.py` siblings, the library, and `assets/`. `figs --force` only after editing something else a figure reads.
-- Writes ≤ ~150 lines per call; edit tool, not PowerShell `-replace`; scratch scripts in `_temp/build/`, not `python -c`.
+- Writes ≤ ~150 lines per call; edit tool, not `sed -i` or a regex replace; scratch scripts in `_temp/build/`, not `python -c`.

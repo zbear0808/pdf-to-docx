@@ -76,8 +76,8 @@ This guarantees that all transient files are automatically matched by gitignore 
    uv run python scripts/pdf_to_docx/inspect_pdf.py path/to/document.pdf
    ```
 2. Create standardized subfolders:
-   ```powershell
-   New-Item -ItemType Directory -Force output, _temp/renders, _temp/assets, _temp/specs, _temp/build | Out-Null
+   ```bash
+   mkdir -p output _temp/renders _temp/assets _temp/specs _temp/build
    ```
 3. Render all pages to high-resolution PNG images (`200 DPI`) into `_temp/renders` (files are named `page_1.png`, `page_2.png`, ...; without `-o` they go to `./rendered_pages/<stem>/`):
    ```bash

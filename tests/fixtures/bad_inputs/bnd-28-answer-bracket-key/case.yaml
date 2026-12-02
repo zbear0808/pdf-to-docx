@@ -1,0 +1,19 @@
+title: 'answer: [B] reason (YAML reads [B] as a list)'
+plan: bounds-presence
+simulates: >-
+  The cheat sheet warns about this one: the key letter is written in brackets in front of the reason.
+today: gap
+observed: >-
+  A YAML parser traceback. Nothing says to use key: B and quote the reason.
+stage: check
+expect:
+  outcome: error
+  mention: [line]
+  match: '(?i)quote|key'
+  max_lines: 8
+fix:
+  - old: |-
+      answer: [B] Seven is the largest.
+    new: |-
+      key: B
+      answer: 'Seven is the largest.'

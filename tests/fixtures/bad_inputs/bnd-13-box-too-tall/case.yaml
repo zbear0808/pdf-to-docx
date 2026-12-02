@@ -1,0 +1,14 @@
+title: box 12 (a write-in box taller than the page)
+plan: bounds-presence
+simulates: Same mistake with the write-in box.
+today: gap
+observed: check says 0 errors.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, box]
+fix:
+  - old: |-
+      box: 12
+    new: |-
+      box: 1.2

@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Add $\frac12 + \frac13$ and simplify $\sqrt2 \cdot \sqrt8$.'
+        answer: '$\frac56$ and $4$.'

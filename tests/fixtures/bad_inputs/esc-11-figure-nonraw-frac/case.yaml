@@ -1,0 +1,17 @@
+title: Non-raw Python string with \frac in a figure label (form feed)
+plan: escape-lint
+simulates: The same mistake with a character matplotlib cannot parse.
+today: gap
+observed: >-
+  figs crashes with a matplotlib ParseException that prints "$rac{1}{2}x$" (the form feed is invisible) and
+  names no file or line of the figure code.
+stage: figs
+expect:
+  outcome: error
+  mention: [bad.py]
+  match: '(?i)control char|escape|raw string'
+fix_figure:
+  - old: |-
+      "$\frac{1}{2}x$"
+    new: |-
+      r"$\frac{1}{2}x$"

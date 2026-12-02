@@ -10,16 +10,16 @@ description: Locates, extracts, and compiles relevant quiz questions, exam probl
 # Purpose
 Locate, extract, and compile source materials (past quizzes, unit assessments, homework problems, CodeHS exercises, lesson notes, diagrams, and answer keys) needed to construct authentic worksheets, exams, retakes, or lesson plans without hallucination.
 
-Serves the **Plan** step: the Plan subagent loads this skill (see `lesson-orchestrator`). Without subagents, run the steps in sequence with the same files.
+The Plan step loads this skill only when a source is missing (`brief` lists it that way). Without subagents, run the steps in sequence with the same files.
 
 ---
 
 ## 1. Subject Content Hubs & Search Directories
 
-When searching for curriculum materials, problem banks, or past assessments, consult these specific subject repositories:
+When searching for curriculum materials, problem banks, or past assessments, consult these specific subject repositories. Two of them are not on this Mac (marked below): ask the teacher to copy the files you need into the unit's `input/` instead of guessing at their contents.
 
 ### A. High School Geometry (Franklin HS / SPS Curriculum)
-- **Primary Root:** `C:\Users\zubair\OneDrive - Seattle School District No. 1\Gatti, Julianne O's files - 00 Geometry`
+- **Primary Root (not on this Mac):** the teacher's OneDrive folder `Gatti, Julianne O's files - 00 Geometry` (Seattle School District No. 1).
 - **Unit Subfolders:** e.g., `Unit 1\`, `Beginning of the Year\`, and subsequent unit directories.
 - **Key Subdirectories & Assets:**
   - `Assessments\`: Contains official district assessments, mid-unit exams, and progress checks in `.docx` and `.pdf`:
@@ -29,7 +29,7 @@ When searching for curriculum materials, problem banks, or past assessments, con
 - **Best For:** Geometry problem stems, parallel Form A / Form B retakes, progress check items, and geometric diagrams (congruence marks, angle arcs, coordinate grids).
 
 ### B. AP Statistics: Lessons & Concept Handouts (Math Medic)
-- **Primary Root:** `C:\Users\zubair\Documents\GitHub\mathmedic-extractor\export\mathmedic\ap-statistics`
+- **Primary Root:** `~/Documents/github/mathmedic-extractor/export/mathmedic/ap-statistics`
 - **Unit Subfolders:** Organized from `Unit_01_Analyzing_Data` through `Unit_10_Two-Variable_Data`.
 - **Key Subdirectories per Unit:**
   - `lessons/`: Raw student lesson worksheets and activity-based learning tasks (`.docx` / `.pdf`).
@@ -39,7 +39,7 @@ When searching for curriculum materials, problem banks, or past assessments, con
 - **Best For:** Activity-based learning contexts, student-friendly lesson explanations, QuickNotes formula summaries, and data displays.
 
 ### C. AP Statistics: Official Released Exams & Question Banks (Stats Archive)
-- **Primary Root:** `C:\Users\zubair\Documents\GitHub\stats-archive`
+- **Primary Root (not on this Mac):** the `stats-archive` repository (it was at `Documents\GitHub\stats-archive` on the Windows machine).
 - **Key Subdirectories & Assets:**
   - `02_Free_Response_Questions_by_Year/`: Official College Board FRQs organized by year from `1997` through `2024`.
     - Each year directory contains:
@@ -117,11 +117,6 @@ Always record the provenance of extracted course material at the top of the comp
 
 ## 5. Retake & Variant Problem Generation Guidelines (Exam Integrity)
 
-> [!IMPORTANT]
-> **STRICT EXAM INTEGRITY RULE: NO VERBATIM COPYING FROM ACTUAL EXAMS:**
-> When source documents include an **actual exam** given to students (e.g. Unit Tests, Mid-Unit Exams, Semester Finals):
-> - **Never copy questions exactly or verbatim** into review packets, practice tests, or retakes.
-> - **Mirror the Cognitive Skill**: Keep the targeted standard, cognitive demand level, and question archetype identical.
-> - **Vary Parameters & Scenarios**: Substantially change numerical constants, coordinate values, geometric orientations, variable names, and contextual story problems so students cannot simply memorize answers.
-> - **Form A / Form B Consistency**: In Geometry, study both Form A and Form B in the `Assessments` folder to learn the intended variation scheme (e.g., swapping a translation vector or rotation angle) before generating parallel items. Record the scheme so the Plan step can build the version table in `_temp/specs/<stem>/requirements.md` (`lesson-plan-step` §4 describes that table).
-> - **Preserve Verified Keys**: Every adapted problem must include a verified step-by-step solution.
+The no-copying rule for real exams is in `lesson-style` §10, and the version table is in `lesson-plan-step` §6. This skill's part:
+- **Form A / Form B scheme:** in Geometry, study both Form A and Form B in the `Assessments` folder to learn the intended variation scheme (e.g., swapping a translation vector or rotation angle). Record the scheme in `extracted_content.md` so the Plan step can build the version table.
+- **Verified keys:** every extracted problem carries its verified answer; record where it came from.

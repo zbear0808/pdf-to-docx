@@ -1,0 +1,9 @@
+title: Every LaTeX command the cheat sheet says the converter supports
+plan: control
+simulates: >-
+  The documented subset. Widening the converter or adding a dry run must never reject any of it.
+today: ok
+stage: all
+expect:
+  outcome: clean
+  contains: ['≅', '≠', '≈', '≤', '≥', '∞', 'θ', 'π', '°']

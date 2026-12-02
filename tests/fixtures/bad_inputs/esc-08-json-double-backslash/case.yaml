@@ -1,0 +1,17 @@
+title: Doubled backslashes inside single quotes (JSON-style escaping)
+plan: escape-lint
+simulates: A weaker model escapes backslashes the way JSON and Python strings do.
+today: gap
+observed: >-
+  check says 0 errors. build dies with "ValueError: unknown latex command \\ in 'Name \\triangle ABC'..." and
+  no item number.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)backslash'
+fix:
+  - old: |-
+      'Name $\\triangle ABC$ and give its perimeter.'
+    new: |-
+      'Name $\triangle ABC$ and give its perimeter.'

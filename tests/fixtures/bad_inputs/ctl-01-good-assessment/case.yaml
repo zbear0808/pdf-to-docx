@@ -1,0 +1,9 @@
+title: A well-formed assessment with every common item type
+plan: control
+simulates: >-
+  What a model should produce: multiple choice with key and distractors, fill boxes, a sentence frame, parts
+  with a rubric, a figure with an answer layer. Every new lint must leave it alone.
+today: ok
+stage: all
+expect:
+  outcome: clean

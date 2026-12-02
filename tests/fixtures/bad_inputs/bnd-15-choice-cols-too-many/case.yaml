@@ -1,0 +1,14 @@
+title: choice_cols 7 on a four-choice item
+plan: bounds-presence
+simulates: A model sets a column count that does not match the choices.
+today: gap
+observed: check says 0 errors. The choices print in seven cramped columns.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, choice_cols]
+fix:
+  - old: |-
+      choice_cols: 7
+    new: |-
+      choice_cols: 2

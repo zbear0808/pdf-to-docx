@@ -1,0 +1,17 @@
+title: An arrow table inside a practice cell
+plan: bounds-presence
+simulates: Same rule, with table.
+doc_type: lesson
+today: gap
+observed: check says 0 errors. The table never prints and the key shows nothing for it.
+stage: check
+expect:
+  outcome: error
+  mention: [practice item 1, table]
+fix:
+  - old: |-
+      table:
+        header: ['Vertex', '$A$', '$B$']
+        answers: ['$D$', '$E$']
+    new: |-
+      fill: [['$A$ lands on', '$D$'], ['$B$ lands on', '$E$']]

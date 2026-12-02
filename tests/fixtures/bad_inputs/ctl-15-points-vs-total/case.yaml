@@ -1,0 +1,14 @@
+title: total_points does not equal the sum of the item points
+plan: control
+simulates: A model changes an item's points and forgets the header.
+today: ok
+observed: Already caught.
+stage: check
+expect:
+  outcome: error
+  mention: [total_points]
+fix:
+  - old: |-
+      total_points: 99
+    new: |-
+      total_points: 4

@@ -74,9 +74,9 @@ Run the autonomous CLI pipeline. `convert` has **no** `--workspace-dir` option (
 
 So copy the source into the workspace `input/` folder first, and expect the side files there:
 
-```powershell
-New-Item -ItemType Directory -Force input, output, _temp/specs, _temp/build | Out-Null
-Copy-Item "path/to/worksheet.pdf" input/
+```bash
+mkdir -p input output _temp/specs _temp/build
+cp "path/to/worksheet.pdf" input/
 
 # PDF -> 2-column Word document in output/ (spec/plan JSON + .ws_worksheet/ land in input/)
 uv run worksheet-packer convert input/worksheet.pdf --columns 2 --format docx -o output/optimized_worksheet.docx
@@ -84,7 +84,7 @@ uv run worksheet-packer convert input/worksheet.pdf --columns 2 --format docx -o
 # PDF -> LaTeX in output/ (do not use --format pdf; compile separately so logs go to _temp/build)
 uv run worksheet-packer convert input/worksheet.pdf --columns 2 --format latex -o output/optimized_worksheet.tex
 pdflatex -interaction=nonstopmode -output-directory=_temp/build output/optimized_worksheet.tex   # run from the folder you ran convert in, so image paths resolve
-Copy-Item _temp/build/optimized_worksheet.pdf output/
+cp _temp/build/optimized_worksheet.pdf output/
 ```
 
 When you need the spec and plan in `_temp/specs/` and media in `_temp/assets/`, use the step-by-step `parse` / `pack` / `render` commands in Workflow 2 Phase B instead; they take explicit paths.
@@ -102,24 +102,24 @@ When an existing `.docx` worksheet needs to be compacted or reformatted:
 3. Uses Gemini multimodal vision to understand question boundaries, choices, and diagrams.
 4. Packs and outputs a new compacted `.docx` (or `.tex`) into `output/`. Copy the source into `input/` first, since the spec/plan JSON and `.ws_<stem>/` are written next to it:
 
-```powershell
-Copy-Item "path/to/messy_worksheet.docx" input/
+```bash
+cp "path/to/messy_worksheet.docx" input/
 uv run worksheet-packer convert input/messy_worksheet.docx --columns 2 --format docx -o output/optimized_worksheet.docx
 ```
 
 ### Phase B: Visual-Inspection First Workflow
 If the agent needs to inspect or critique the existing Word document before deciding on layout changes:
 1. Prepare directories:
-   ```powershell
-   New-Item -ItemType Directory -Force output, _temp/renders, _temp/assets, _temp/specs, _temp/build | Out-Null
+   ```bash
+   mkdir -p output _temp/renders _temp/assets _temp/specs _temp/build
    ```
 2. Render all pages of the Word doc to PNGs (`page_{k}.png`) in `_temp/renders/orig`:
-   ```powershell
+   ```bash
    uv run worksheet-packer render-docx-pages "path/to/messy_worksheet.docx" -o _temp/renders/orig
    ```
 3. Inspect the rendered page images with multimodal vision to check question density.
 4. Parse and generate the editable `WorksheetSpec` JSON (`--workspace-dir` puts media in `_temp/assets/media/` and parser renders in `_temp/assets/rendered_pages/`):
-   ```powershell
+   ```bash
    uv run worksheet-packer parse "path/to/messy_worksheet.docx" -o _temp/specs/spec.json --columns 2 --workspace-dir _temp/assets
    ```
 5. Customize section ordering or hints in `_temp/specs/spec.json`:

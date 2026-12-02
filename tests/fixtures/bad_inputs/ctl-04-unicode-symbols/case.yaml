@@ -1,0 +1,8 @@
+title: Unicode math symbols typed directly (they come out of the ingest step)
+plan: control
+simulates: A model copies the symbols from the ingest Markdown instead of translating them to LaTeX.
+today: ok
+stage: all
+expect:
+  outcome: clean
+  contains: ['∠', '≅', '∥']

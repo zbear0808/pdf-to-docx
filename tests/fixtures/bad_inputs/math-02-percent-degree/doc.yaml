@@ -1,0 +1,15 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'A scale factor of $150\%$ makes the image larger. Is that true?'
+        answer: 'Yes, $150\%$ is more than $100\%$.'
+      - points: 2
+        prompt: 'Find the value of $\sin 30\degree$.'
+        answer: '$\frac{1}{2}$'

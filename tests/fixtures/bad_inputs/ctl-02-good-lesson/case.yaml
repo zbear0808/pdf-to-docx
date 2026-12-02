@@ -1,0 +1,8 @@
+title: A well-formed lesson with every section kind, QuickNotes and a practice set
+plan: control
+simulates: What a model should produce for a lesson. Every new lint must leave it alone.
+doc_type: lesson
+today: ok
+stage: all
+expect:
+  outcome: clean

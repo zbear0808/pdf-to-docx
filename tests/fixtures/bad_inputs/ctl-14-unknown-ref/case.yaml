@@ -1,0 +1,14 @@
+title: A {ref:id} that points at no item
+plan: control
+simulates: A model refers to an item id that does not exist.
+today: ok
+observed: Already caught.
+stage: check
+expect:
+  outcome: error
+  mention: [nothing]
+fix:
+  - old: |-
+      prompt: 'Use the value you found in {ref:nothing} to find $y$.'
+    new: |-
+      prompt: 'Find $y$.'

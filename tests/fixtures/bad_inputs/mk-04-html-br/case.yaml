@@ -1,0 +1,15 @@
+title: HTML <br> pasted from the ingest output
+plan: math-dry-run
+simulates: >-
+  `lesson-builder ingest` writes table cells as Markdown with <br> between lines, and a model copies the text.
+today: gap
+observed: check says 0 errors. The student copy prints the characters <br>.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, '<br>']
+fix:
+  - old: |-
+      prompt: 'Find $x$.<br>Then find $y$.'
+    new: |-
+      prompt: ['Find $x$.', 'Then find $y$.']

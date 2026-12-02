@@ -77,8 +77,8 @@ This guarantees that all transient files are automatically matched by gitignore 
    uv run python scripts/pdf_to_latex/inspect_pdf.py path/to/document.pdf
    ```
 2. Create standardized subfolders:
-   ```powershell
-   New-Item -ItemType Directory -Force output, _temp/renders, _temp/assets, _temp/specs, _temp/build | Out-Null
+   ```bash
+   mkdir -p output _temp/renders _temp/assets _temp/specs _temp/build
    ```
 3. Render all pages to high-resolution PNG images (`200 DPI`) into `_temp/renders` (named `page_1.png`, `page_2.png`, ...; without `-o` they go to `./rendered_pages/<stem>/`):
    ```bash
@@ -134,10 +134,10 @@ uv run python -m pdf_to_latex merge-latex _temp/specs/ -o output/document.tex --
 ### Phase 4: Local Compilation or Remote Export
 
 1. If a local LaTeX engine is installed, compile with build files routed to `_temp/build` (AGENTS.md §3.5), then copy the PDF into `output/`. Run from the workspace root so `\includegraphics` paths like `_temp/assets/...` resolve:
-   ```powershell
+   ```bash
    latexmk -pdf -interaction=nonstopmode -output-directory=_temp/build output/document.tex
    # or: pdflatex -interaction=nonstopmode -output-directory=_temp/build output/document.tex   (run twice for cross-references)
-   Copy-Item _temp/build/document.pdf output/
+   cp _temp/build/document.pdf output/
    ```
    Do not use the `--pdf` flag of `compile_pages.py` / `merge-latex`, `compile_latex.py`, or `pdf_to_latex compile-pdf` for deliverables: they run the engine in the `.tex` folder with no output directory, so `.aux/.log/.fls` land in `output/`, and the cwd-relative image paths that `parse-page` stores (`_temp/assets/p{k}_img{n}.png`) no longer resolve. Avoid them.
 2. If compiling remotely (e.g. Overleaf):

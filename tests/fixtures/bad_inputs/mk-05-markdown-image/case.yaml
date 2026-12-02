@@ -1,0 +1,17 @@
+title: Markdown image syntax pasted from the ingest output
+plan: math-dry-run
+simulates: The ingest Markdown refers to figures as ![](file.png); a model copies the line into the prompt.
+today: gap
+observed: >-
+  check gives one WARN, and it is the wrong one ("exclamation point"). The student copy prints the Markdown
+  text.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)image|!\['
+fix:
+  - old: |-
+      prompt: 'Find the length of $AB$. ![triangle](assets/fig1.png)'
+    new: |-
+      prompt: 'Find the length of $AB$.'

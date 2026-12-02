@@ -7,8 +7,9 @@ The teacher's Drive is reached with `gdup` (project: `~/Documents/github/gdrive-
 ```text
 My Drive/Geometry/
   Unit 2 Congruent triangles/            <- units/geometry/unit-2-congruent-triangles/output/*
-    Faded scaffolding/                    <- a copy's output (older name for the default level)
+    Faded scaffolding/                    <- unit-2-congruent-triangles-faded/output/* (history copy; "faded" = today's default level)
   Unit 3 Similarity/
+    Faded scaffolding/                    <- unit-3-similarity-faded/output/* (history copy)
   Unit 4 Right triangles and trig/
 My Drive/Geometry v2/
   Unit 3 Similarity/                      <- units/geometry/unit-3-similarity-v2/output/*

@@ -1,0 +1,17 @@
+title: Double-quoted LaTeX inside a choices list
+plan: escape-lint
+simulates: The same JSON habit, in a flow list of answer choices.
+today: gap
+observed: >-
+  check says 0 errors. \angle becomes a BEL character, \triangle and \times a TAB, \neq a newline. build
+  dies with "XMLSyntaxError: PCDATA invalid Char value 7" (BEL is not legal in XML) and no item number.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '(?i)control char|escape|single quote'
+fix:
+  - old: |-
+      ["$\angle ABC$", "$\triangle ABC$", "$\neq$", "$\times$"]
+    new: |-
+      ['$\angle ABC$', '$\triangle ABC$', '$\neq$', '$\times$']

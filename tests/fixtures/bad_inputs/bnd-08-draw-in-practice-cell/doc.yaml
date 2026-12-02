@@ -1,0 +1,21 @@
+id: bad
+title: 'Bad input probe'
+notes_title: 'Topic'
+framing: >-
+  One question for the class.
+numbering: auto
+sections:
+  - kind: partner
+    items:
+      - minutes: 10
+        prompt: 'Find $x$.'
+        answer: '5'
+practice:
+  title: 'Practice'
+  rows:
+    - cells:
+        - prompt: 'Show a triangle with a right angle in the box.'
+          draw:
+            height: 2.0
+          answer: 'Any right triangle.'
+  selected: auto

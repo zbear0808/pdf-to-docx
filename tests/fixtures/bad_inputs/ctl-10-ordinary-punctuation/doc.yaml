@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Maria walks 3/4 of a mile (about 1,200 steps) in 15 minutes, starting at 5:30 p.m. Is "fast" a fair word? Explain; use words and numbers.'
+        answer: 'Answers vary: 3/4 mile in 15 minutes is 3 miles per hour.'

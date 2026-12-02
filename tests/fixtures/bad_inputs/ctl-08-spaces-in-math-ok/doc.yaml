@@ -1,0 +1,12 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'The rope is $5\text{ cm}$ long, $x = 5$, and $3x + 2 = 17$. The tape is $\text{5 cm}$ long.'
+        answer: 'Total: $10\text{ cm}$.'

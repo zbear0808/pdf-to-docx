@@ -1,0 +1,15 @@
+title: A figure name that is neither registered nor a file
+plan: control
+simulates: A model refers to a figure it never wrote.
+today: ok
+observed: Already caught by check (but see gate-02 for what build does with it).
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, missing_fig]
+fix:
+  - old: |-
+      prompt: 'Find the length.'
+      figure: missing_fig
+    new: |-
+      prompt: 'Find the length.'

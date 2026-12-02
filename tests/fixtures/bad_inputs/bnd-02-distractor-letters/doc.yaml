@@ -1,0 +1,17 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Which value is the largest?'
+        choices: ['3', '7', '5', '4']
+        key: B
+        answer: 'Seven is the largest.'
+        distractors:
+          B: 'chose the right answer'
+          E: 'chose a letter that does not exist'

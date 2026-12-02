@@ -1,0 +1,16 @@
+title: A WARN that means the printed document is corrupt must stop the build
+plan: build-gate
+simulates: >-
+  The "looks like money" message is a WARN, so build exits 0 and publishes a prompt that prints
+  "5andasnackcosts3" in math italics.
+today: gap
+observed: build exits 0 and writes the student copy and key.
+stage: build
+expect:
+  outcome: blocked
+  mention: [item 1]
+fix:
+  - old: |-
+      prompt: 'A ticket costs $5 and a snack costs $3. What is the total cost?'
+    new: |-
+      prompt: 'A ticket costs 5 dollars and a snack costs 3 dollars. What is the total cost?'

@@ -1,0 +1,18 @@
+title: Display math with $$ ... $$
+plan: math-dry-run
+simulates: A model uses the display-math delimiters.
+today: gap
+observed: >-
+  check says 0 errors. add_rich reads the inner $...$ as math and leaves a stray $ before it. The text after it
+  starts with a $, so add_rich treats "$. (2 pts)" as a math token (part[1:-1]): the spaces vanish and the closing
+  parenthesis is cut off, giving "(2pts".
+stage: check
+expect:
+  outcome: error
+  mention: [item 1]
+  match: '\$\$|display'
+fix:
+  - old: |-
+      prompt: 'Simplify $$\frac{x^2}{x}$$.'
+    new: |-
+      prompt: 'Simplify $\frac{x^2}{x}$.'

@@ -1,0 +1,14 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - prompt: 'Look at the polygons.'
+        parts:
+          - prompt: 'What is the scale factor?'
+            points: 2
+            answer: '2'

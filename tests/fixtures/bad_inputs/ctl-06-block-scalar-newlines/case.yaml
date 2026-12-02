@@ -1,0 +1,8 @@
+title: A multi-line prompt in a | block scalar (real newlines are legitimate)
+plan: control
+simulates: A control-character lint must not reject newlines that YAML itself produced.
+today: ok
+stage: all
+expect:
+  outcome: clean
+  contains: ['rectangle']

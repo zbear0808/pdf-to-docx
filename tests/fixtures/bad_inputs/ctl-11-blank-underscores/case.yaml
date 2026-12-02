@@ -1,0 +1,16 @@
+title: Underscore blank typed into a prompt
+plan: control
+simulates: A weaker model writes "x = ___" instead of using a fill box.
+today: ok
+observed: Already caught. check reports an ERROR that names the item.
+stage: check
+expect:
+  outcome: error
+  mention: [item 1, ___]
+fix:
+  - old: |-
+      prompt: 'Find $x$ in the triangle. x = ___'
+      answer: '5'
+    new: |-
+      prompt: 'Find $x$ in the triangle.'
+      fill: [['$x =$', '5']]

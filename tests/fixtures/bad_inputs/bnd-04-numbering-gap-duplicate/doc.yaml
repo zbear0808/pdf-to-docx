@@ -1,0 +1,24 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - n: 1
+        points: 2
+        prompt: 'First.'
+        answer: 'a'
+      - n: 2
+        points: 2
+        prompt: 'Second.'
+        answer: 'b'
+      - n: 2
+        points: 2
+        prompt: 'Third.'
+        answer: 'c'
+      - n: 5
+        points: 2
+        prompt: 'Fourth.'
+        answer: 'd'

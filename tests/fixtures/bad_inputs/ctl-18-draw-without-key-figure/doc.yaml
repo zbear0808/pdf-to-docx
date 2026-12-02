@@ -1,0 +1,14 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+sections:
+  - kind: plain
+    items:
+      - points: 2
+        prompt: 'Draw the altitude from $A$ to side $BC$.'
+        figure: bad_a
+        fig: medium
+        answer: 'The altitude meets $BC$ at a right angle.'

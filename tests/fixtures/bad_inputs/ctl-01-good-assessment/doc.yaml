@@ -1,0 +1,68 @@
+id: bad
+doc_type: assessment
+title: 'Bad input probe'
+directions: Show your work.
+numbering: auto
+max_pages: 2
+total_points: 12
+targets:
+  - id: LT1
+    understand: 'Students will understand that the legs set the hypotenuse.'
+    able_to: 'Students will be able to find a side of a right triangle.'
+sections:
+  - kind: plain
+    target: LT1
+    items:
+      - points: 2
+        target: LT1
+        type: sr
+        demand: mem
+        prompt: 'Which value is the largest?'
+        choices: ['3', '7', '5', '4']
+        key: B
+        answer: 'Seven is the largest.'
+        distractors:
+          A: 'chose the first value'
+          C: 'chose the middle value'
+          D: 'chose the last value'
+      - points: 2
+        target: LT1
+        type: cr
+        demand: pwoc
+        prompt: 'Find the perimeter of triangle $ABC$.'
+        figure: bad_a
+        fig: medium
+        fill: [['Perimeter:', '12']]
+      - points: 2
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'Fill in each box.'
+        frame:
+          - ['Triangle $ABC$ has a right angle at', '$A$', '.']
+      - target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'Look at triangle $ABC$.'
+        parts:
+          - label: a.
+            points: 2
+            prompt: 'Find $BC$.'
+            fill: [['$BC =$', '5']]
+          - label: b.
+            points: 2
+            prompt: 'Explain how you know.'
+            work: 1.0
+            answer: 'The legs are 3 and 4, so $BC = \sqrt{3^2 + 4^2} = 5$.'
+            rubric:
+              - {level: 2, desc: 'Uses the legs 3 and 4 and finds 5.'}
+              - {level: 1, desc: 'Sets up the right relationship but slips on the arithmetic.'}
+              - {level: 0, desc: 'No valid method.'}
+      - points: 2
+        target: LT1
+        type: cr
+        demand: pwoc
+        prompt: 'Mark the midpoint of side $BC$ and label it $M$.'
+        figure: bad_b
+        fig: medium
+        answer: 'The midpoint $M$ is 2.5 units from both $B$ and $C$.'

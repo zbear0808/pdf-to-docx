@@ -1,0 +1,16 @@
+title: A draw box inside a practice cell (practice cells ignore draw, table and columns)
+plan: bounds-presence
+simulates: A rule that lives only in the cheat sheet ("Cells ignore draw, table, columns").
+doc_type: lesson
+today: gap
+observed: check says 0 errors. The practice set prints the prompt and no box (hardening plan A2).
+stage: check
+expect:
+  outcome: error
+  mention: [practice item 1, draw]
+fix:
+  - old: |-
+      draw:
+        height: 2.0
+    new: |-
+      box: 2.0

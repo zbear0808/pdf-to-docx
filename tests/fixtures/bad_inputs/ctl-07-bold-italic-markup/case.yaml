@@ -1,0 +1,9 @@
+title: Intended **bold** and *italic* markup
+plan: control
+simulates: Asterisk handling may become stricter; deliberate markup must keep working.
+today: ok
+stage: all
+expect:
+  outcome: clean
+  contains: ['all', 'no']
+  forbids: ['**', '*no*']

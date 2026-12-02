@@ -287,7 +287,7 @@ class LessonSpec(_M):
                 yield from r.cells
 
 class Budget(_M):
-    minutes: int = 40
+    minutes: int = 30
     handout_pages: int = 3
     practice_pages: int = 2
 

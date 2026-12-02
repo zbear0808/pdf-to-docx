@@ -154,20 +154,34 @@ def requirements_md(unit: UnitSpec, stem: str, doc_type: str, forms: Optional[li
            "- Keep / change (teacher): TODO\n"]
     if forms:
         out.append(f"- Forms: {', '.join(forms)}\n")
-    unit_word = "minutes" if doc_type == "lesson" else "points"
+    lesson = doc_type == "lesson"
     out += ["\n## 2. Targets\n\n",
             "| id | understand that... | able to... | standard |\n|---|---|---|---|\n",
             "| LT1 | TODO | TODO | TODO |\n",
-            "\n## 3. Blueprint\n\n",
-            f"| n | target | type (SR/CR/performance) | demand | {unit_word} | figure name |\n",
-            "|---|---|---|---|---|---|\n",
-            "\n## 4. Figure plan\n\n",
+            "\nEssential question: TODO\n"]
+    if lesson:
+        out.append("\nCore idea: students see that TODO\n")
+    out += ["\n## 3. Evidence\n\n", "TODO: which items show each target\n",
+            "\n## 4. Blueprint\n\n"]
+    if lesson:
+        out += ["| n | target | type (SR/CR/performance) | demand | minutes | figure name | source |\n",
+                "|---|---|---|---|---|---|---|\n",
+                "\nWarm-up style: TODO (A / B / C, `warmup-design`)\n",
+                "\n### Known/new map\n\n", "- Q1: core = TODO | known: printed = TODO, left open = TODO | "
+                "new: open = TODO\n",
+                "\n### Cuts\n\n", "- TODO source item -> kept / merged / cut | reason\n",
+                "\n### Page plan\n\n", "TODO\n",
+                "\n### Practice set\n\n", "TODO\n"]
+    else:
+        out += ["| n | target | type (SR/CR/performance) | demand | points | figure name |\n",
+                "|---|---|---|---|---|---|\n"]
+    out += ["\n## 5. Figure plan\n\n",
             "| name | shows | coordinates or measurements | asserts | answer layer |\n|---|---|---|---|---|\n"]
     for s in ([f"{stem} {f}" for f in forms] if forms else [stem]):
         out.append(f"| {s}_example | TODO | TODO | TODO | TODO |\n")
     if doc_type == "assessment":
         cols = forms or ["A"]
-        out += ["\n## 5. Version table\n\n",
+        out += ["\n## 6. Version table\n\n",
                 "| item | " + " | ".join(cols) + " |\n", "|---|" + "---|" * len(cols) + "\n",
                 "\nMC answer positions per form: TODO\n",
                 "\nDo not reuse (documents from earlier waves): TODO\n"]

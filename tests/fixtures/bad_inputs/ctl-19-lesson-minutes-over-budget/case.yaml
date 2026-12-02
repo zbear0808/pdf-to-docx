@@ -1,0 +1,15 @@
+title: Item minutes add up to more than the 40-minute period
+plan: control
+simulates: A lesson that runs long.
+doc_type: lesson
+today: ok
+observed: Already caught.
+stage: check
+expect:
+  outcome: error
+  mention: [minutes]
+fix:
+  - old: |-
+      minutes: 30
+    new: |-
+      minutes: 20
