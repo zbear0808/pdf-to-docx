@@ -238,3 +238,15 @@ Pilot 2 lessons (6.1, 6.2), teacher review, adjust the rule, then the rest of Un
   - Output: `units/ap-statistics/unit-6-confidence-intervals-for-proportions/output/Assessments/6.1 Homework*.pdf` and `6.2 Homework*.pdf`, one page each.
   - Rule: `lesson-style` §5b.
   - Builder gaps fixed in `src/`: `\hat`/`\bar`/`\tilde` accents, and "construct … confidence interval" no longer reads as a drawing task.
+- **Units 6-7 homework (Dec 3): done.**
+  - 6.1-6.5 and 7.1-7.10 are built with keys.
+  - All are 1 page, except 6.4 and 7.10 (one double-sided sheet).
+  - The wave brief is `units/ap-statistics/_temp/homework_brief.md`.
+  - More builder fixes: hat/bar with sub- or superscripts, `\ne`, `\mu \sigma \sum \chi` and other statistics symbols, `check` errors on math that won't render, and "95 percent confidence interval" no longer reads as a drawing task.
+  - Open builder gaps: a figure always prints after MC choices; a part with label '' prints a leading space.
+- **QA round 5 (Dec 3):** 141 items. Latest verdicts overall: 541 ok, 254 fix, 8 incorrect (quarantined).
+  - Three of the eight are regressions from the hardening, to fix next:
+    - frq-2005B-Q6: the page-10 data table was dropped;
+    - frq-2019-Q1: part (b)'s task was moved into the (c) intro;
+    - frq-2019P-Q3: MC explanations were filed as FRQ scoring.
+  - Both repos committed: stats-archive 3c0b579; pdf-to-docx 85ce54a, 862713a.
