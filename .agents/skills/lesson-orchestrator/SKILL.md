@@ -105,6 +105,8 @@ Always say "load and follow this repo's skills" by name. Pass teacher decisions 
 | 2 | `unit-2-congruent-triangles/` | old: 40 minutes, exit tickets in 2.1, 2.5, 2.6 (no new-structure copy yet) | `-faded/` (2.8 and 2.9 only, default scaffolding) |
 | 3 | `unit-3-similarity-v2/` | new: 30 minutes, in-class practice, default scaffolding | `unit-3-similarity/`, `-faded/` |
 | 4 | `unit-4-right-triangle-trig-v2/` | new | `unit-4-right-triangle-trig/` |
+| AP Stats 6 | `ap-statistics/unit-6-confidence-intervals-for-proportions/` | homework only (`lesson-style` §5b); 6.1-6.2 pilot done, 6.3-6.5 Dec 3 | |
+| AP Stats 7 | `ap-statistics/unit-7-hypothesis-tests-for-proportions/` | homework only (`lesson-style` §5b), 7.1-7.10 Dec 3; wave brief `units/ap-statistics/_temp/homework_brief.md` | |
 
 Update this table whenever you make a copy or the teacher retires one. "Faded" was the older name for the default scaffolding level.
 

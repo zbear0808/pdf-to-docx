@@ -11,7 +11,11 @@ from .numbering import spec_groups, unresolved
 from .spec import Item, LessonSpec, Part, UnitSpec, as_list
 from .voice import prose, voice_issues
 
-DRAW = re.compile(r"(?:^|[.:]\s+|\b(?:then|and)\s+)(draw|sketch|construct|mark|shade|plot|graph)\b", re.I)
+DRAW = re.compile(
+    r"(?:^|[.:]\s+|\b(?:then|and)\s+)(draw|sketch|construct|mark|shade|plot|graph)\b"
+    r"(?!\s+(?:and\s+interpret\s+)?(?:an?\s+)?(?:\d+(?:\.\d+)?\s*(?:%|percent)\s+)?(?:confidence|prediction)\s+interval)",  # statistics, not drawing
+    re.I,
+)
 IMG = re.compile(r"\.(png|jpe?g|gif|bmp|svg)$", re.I)
 PROBLEM = re.compile(r"\bProblems?\s+(\d+)(?:\s*-\s*(\d+))?")
 NOTA = re.compile(r"\b(all|none) of the (above|choices|these)\b|\b(both|neither) \(?[A-D]\)? (and|nor|or) \(?[A-D]\)?"
@@ -406,6 +410,12 @@ def _dollar_issues(t: str, label: str) -> list[str]:
         c = m.group(1)
         if re.match(r"\d[\d.,]*\s+[A-Za-z]{2,}\b", c) or re.fullmatch(r"\d[\d.,]*\s*,?\s+", c):
             out.append(f"WARN  {label}: {m.group(0)!r} looks like money, not math; write '3 dollars'")
+        try:  # the build would crash on it later: say so here, with the place
+            from .docbuilder import latex_to_omml_inner
+
+            latex_to_omml_inner(c, 22)
+        except Exception as e:  # noqa: BLE001
+            out.append(f"ERROR {label}: math {m.group(0)!r} won't render: {e}")
     return out
 
 

@@ -80,6 +80,18 @@ Less is more when first making lessons, so cut down on repetitive problems. A fi
 - Keep each distinct skill at least once and the hardest, most interesting item.
 - Every practice set gets a full practice key; `selected` names only items that exist.
 
+### 5b. AP Statistics homework (Period 5, Math Medic lessons)
+
+Math Medic handouts are used as written. The homework is a separate assessment-type document, `units/ap-statistics/<unit>/assessments/<N.M> Homework.yaml`, built from the AP item bank (`~/Documents/github/stats-archive/bank/`, `bank/README.md`). These rules replace the 5-7 problem rule above for these documents. Goal: the minimum work that shows a student understands the lesson. No busywork.
+- **One item per learning target** of the lesson (`bank/taxonomy.yaml`, e.g. 6.1-a, 6.1-b), plus **at most one review item** on an earlier lesson's target, when it earns its spot. About 15 minutes.
+- **1 page.** Use 2 pages (one sheet, double-sided, `max_pages: 2`) only when the items need more room to write. Never more.
+- **Released AP items are used word for word.** Cut a multi-part FRQ down to the part(s) that hit the target. When the part needs earlier parts' results, print those results as givens (a one-line "Given:" sentence), so the student does only the target step. The same goes for any routine step that isn't the target (summary statistics, calculator output, checked conditions).
+- **Picking items:** start from `bank/index/by_lesson/<N.M>.md`. Prefer `primary` parts with solution `ok`, College Board sets (forms A, B, P, MC) over third-party (`X`), and items not used in another homework. Never use anything in `bank/quarantine/`. Read the item's QA verdict (`bank/_temp/qa/verdicts*/<id>.yaml`, latest round) and avoid items with open text/figure problems.
+- **No repeats:** no item that copies or re-numbers a Math Medic handout item (the handout is the `do_not_reuse` list), and no two items that make the same move.
+- **Figures:** copy the bank figure PNG into the unit's `assets/<stem>/` and reference it from there. Never point at the bank path.
+- **Key:** the full worked answer from the bank solution (checked against the official scoring guideline), one short "Full credit needs:" line from the scoring guideline, and the Chief Reader common error when there is one. Cite the source on the key only (e.g. "2019 FRQ Q1(b)").
+- Student page: plain numbering, no section headings (§6). An optional review item may sit under one **Review** heading.
+
 ## 6. Labels
 
 Extra labels for sections aren't good. Student pages print only a plain **Warm-up** heading; problems 1, 2, 3 then run down the page with no Together, With a partner, or In-class practice heading and no subtitle. The one exception: the practice set may have one **SBA review** heading (§5).

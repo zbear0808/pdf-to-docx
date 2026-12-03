@@ -1,7 +1,7 @@
 title: A LaTeX layout command the converter will never support (\hspace)
 plan: math-dry-run
 simulates: A model spaces out an equation the way it would in a TeX file.
-today: gap
+today: ok
 observed: >-
   check says 0 errors. build dies with "ValueError: unknown latex command \hspace in 'Compute x = 5
   \\hspace{1cm}...'". The text is shown but the item is not named.

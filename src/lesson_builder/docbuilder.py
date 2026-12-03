@@ -22,12 +22,16 @@ M_NS = 'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" ' \
 # ----------------------------------------------------------------------------- math (LaTeX subset -> OMML)
 SYMBOLS = {
     r"\triangle": "Δ", r"\angle": "∠", r"\cong": "≅", r"\to": "→", r"\parallel": "∥", r"\perp": "⊥",
-    r"\circ": "°", r"\leftrightarrow": "↔", r"\ldots": "…", r"\cdot": "·", r"\neq": "≠", r"\approx": "≈",
+    r"\circ": "°", r"\leftrightarrow": "↔", r"\ldots": "…", r"\cdot": "·", r"\neq": "≠", r"\ne": "≠", r"\approx": "≈",
     r"\ell": "ℓ", r"\quad": "  ", r"\,": " ", r"\ ": " ", r"\times": "×", r"\pm": "±", r"\le": "≤",
     r"\ge": "≥", r"\square": "□", r"\sim": "∼", r"\div": "÷", r"\infty": "∞", r"\theta": "θ", r"\pi": "π",
     r"\sin": "sin ", r"\cos": "cos ", r"\tan": "tan ", r"\left": "", r"\right": "", r"\colon": ":", r"\prime": "′",
     r"\alpha": "α", r"\beta": "β", r"\gamma": "γ", r"\delta": "δ", r"\phi": "φ", r"\varphi": "φ",
     r"\Delta": "Δ", r"\lt": "<", r"\gt": ">",
+    # statistics
+    r"\mu": "μ", r"\sigma": "σ", r"\Sigma": "Σ", r"\sum": "∑", r"\chi": "χ", r"\rho": "ρ", r"\lambda": "λ",
+    r"\epsilon": "ε", r"\varepsilon": "ε", r"\leq": "≤", r"\geq": "≥", r"\cdots": "⋯", r"\%": "%", r"\$": "$",
+    r"\mid": "∣", r"\cup": "∪", r"\cap": "∩", r"\in": "∈", r"\ll": "≪", r"\gg": "≫", r"\neg": "¬",
 }
 FUNCTIONS = {r"\sin", r"\cos", r"\tan", r"\arcsin", r"\arccos", r"\arctan", r"\log", r"\ln"}
 
@@ -84,6 +88,19 @@ def _read_group(s, i):
     raise ValueError(f"unbalanced braces in {s!r}")
 
 
+def _base_xml(buf, out, size, flush):
+    """The base of a sub/superscript: the last plain character, or the accent/bar just emitted
+    (\\hat{p}_1 puts the 1 under p-hat, not beside it)."""
+    if buf:
+        base = buf.pop()
+        flush()
+        return _mrun(base, size)
+    flush()
+    if out and out[-1].startswith(("<m:acc>", "<m:bar>", "<m:groupChr>")):
+        return out.pop()
+    return ""
+
+
 def latex_to_omml_inner(s, size, bar=False):
     """bar=True inside \\overline / arrows: primes stay plain glyphs (a superscript under a bar sits too high)."""
     out, buf = [], []
@@ -112,6 +129,20 @@ def latex_to_omml_inner(s, size, bar=False):
                     chr_ = "↔" if cmd == r"\overleftrightarrow" else "→"
                     out.append(f'<m:groupChr><m:groupChrPr><m:chr m:val="{chr_}"/><m:pos m:val="top"/>'
                                f'<m:vertJc m:val="bot"/></m:groupChrPr><m:e>{body}</m:e></m:groupChr>')
+            elif cmd in (r"\hat", r"\bar", r"\tilde", r"\widehat", r"\widetilde"):
+                # accents: p-hat, x-bar, p-tilde (AP Statistics notation)
+                j = _skip_sp(s, i)
+                if j < len(s) and s[j] == "{":
+                    inner, i = _read_group(s, j)
+                else:
+                    inner, i = s[j], j + 1
+                flush()
+                body = latex_to_omml_inner(inner, size, bar=True)
+                if cmd == r"\bar":
+                    out.append(f'<m:bar><m:barPr><m:pos m:val="top"/></m:barPr><m:e>{body}</m:e></m:bar>')
+                else:
+                    chr_ = "\u0302" if cmd in (r"\hat", r"\widehat") else "\u0303"
+                    out.append(f'<m:acc><m:accPr><m:chr m:val="{chr_}"/></m:accPr><m:e>{body}</m:e></m:acc>')
             elif cmd == r"\text":
                 inner, i = _read_group(s, i)
                 flush()
@@ -182,9 +213,8 @@ def latex_to_omml_inner(s, size, bar=False):
             if inner.strip() in (r"\circ", "°"):
                 buf.append("°")
             else:
-                base = buf.pop() if buf else ""
-                flush()
-                out.append(f'<m:sSup><m:e>{_mrun(base, size) if base else ""}</m:e>'
+                base = _base_xml(buf, out, size, flush)
+                out.append(f'<m:sSup><m:e>{base}</m:e>'
                            f'<m:sup>{latex_to_omml_inner(inner, size)}</m:sup></m:sSup>')
         elif ch == "_":
             i += 1
@@ -192,9 +222,8 @@ def latex_to_omml_inner(s, size, bar=False):
                 inner, i = _read_group(s, i)
             else:
                 inner, i = s[i], i + 1
-            base = buf.pop() if buf else ""
-            flush()
-            out.append(f'<m:sSub><m:e>{_mrun(base, size) if base else ""}</m:e>'
+            base = _base_xml(buf, out, size, flush)
+            out.append(f'<m:sSub><m:e>{base}</m:e>'
                        f'<m:sub>{latex_to_omml_inner(inner, size)}</m:sub></m:sSub>')
         elif ch == "'":
             # A' -> superscript prime on the letter (Word's own form); a bare ′ shrinks to a slash in fractions

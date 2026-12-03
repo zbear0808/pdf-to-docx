@@ -1,7 +1,7 @@
 title: \leq, \geq and \ne are the usual LaTeX spellings but the converter only knows \le, \ge and \neq
 plan: math-dry-run
 simulates: Any model writes the standard LaTeX names.
-today: gap
+today: ok
 observed: >-
   check says 0 errors. build dies with "ValueError: unknown latex command \leq in '2x + 3 \\leq 11'" and no
   item number. The converter's own unit test expects that ValueError.

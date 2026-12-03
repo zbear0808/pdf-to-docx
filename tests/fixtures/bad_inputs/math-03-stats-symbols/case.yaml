@@ -1,7 +1,7 @@
 title: AP Statistics symbols (\bar, \hat, \mu, \sigma, \sum) are rejected by the converter
 plan: math-dry-run
 simulates: Period 5 content needs these in almost every item.
-today: gap
+today: ok
 observed: check says 0 errors. build dies on the first unknown command with no item number.
 stage: render
 expect:

@@ -102,15 +102,15 @@ should stop a build is an `ERROR` line that names the item and the token, and th
 | `esc-10-figure-nonraw-theta` | figs | gap | Non-raw Python string in a figure label ("$\theta$" holds a TAB) |
 | `esc-11-figure-nonraw-frac` | figs | gap | Non-raw Python string with \frac in a figure label (form feed) |
 | **math-dry-run** | | | |
-| `math-01-inequalities` | render | gap | \leq, \geq and \ne are the usual LaTeX spellings but the converter only knows \le, \ge and \neq |
+| `math-01-inequalities` | render | ok | \leq, \geq and \ne are the usual LaTeX spellings but the converter only knows \le, \ge and \neq |
 | `math-02-percent-degree` | render | gap | \% and \degree are standard LaTeX but unknown to the converter |
-| `math-03-stats-symbols` | render | gap | AP Statistics symbols (\bar, \hat, \mu, \sigma, \sum) are rejected by the converter |
+| `math-03-stats-symbols` | render | ok | AP Statistics symbols (\bar, \hat, \mu, \sigma, \sum) are rejected by the converter |
 | `math-04-text-styles` | render | gap | \mathrm, \vec and \operatorname are unknown to the converter |
 | `math-05-arrows-dots` | render | gap | \Rightarrow, \therefore, \dots and \cdots are rejected |
 | `math-06-unbraced-args` | render | gap | Valid LaTeX without braces (\frac12, \sqrt2) crashes the converter |
-| `math-07-unknown-command` | check | gap | A LaTeX layout command the converter will never support (\hspace) |
-| `math-08-unbalanced-braces` | check | gap | A closing brace is missing inside math |
-| `math-09-trailing-caret` | check | gap | An exponent or subscript with nothing after it |
+| `math-07-unknown-command` | check | ok | A LaTeX layout command the converter will never support (\hspace) |
+| `math-08-unbalanced-braces` | check | ok | A closing brace is missing inside math |
+| `math-09-trailing-caret` | check | ok | An exponent or subscript with nothing after it |
 | `math-10-unit-in-math` | check | gap | A unit typed inside math with a space ($5 cm$) |
 | `math-11-money-dollar-signs` | check | gap | Dollar amounts written with $ signs |
 | `math-12-display-math` | check | gap | Display math with $$ ... $$ |

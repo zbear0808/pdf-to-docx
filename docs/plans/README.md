@@ -7,6 +7,7 @@ The teacher-facing plan is `docs/workflow_hardening_plan.md`. These files turn i
 | `phase1.md` | Stop the loops, cut build time, strict checks, first patterns, telemetry | Before the next unit (about 1 week) |
 | `phase2.md` | Formatting, converter, layout automation, full pattern library, unit defaults, label checks | Built during and piloted on the next unit |
 | `phase3.md` | Page estimate, Word pool, incremental builds, new item types, model checks, wave automation | After Phase 2 data |
+| `ap-stats-item-bank-and-homework.md` | AP Stats item bank in the stats-archive repo (Haiku/Sonnet via Bedrock script: extract, tag, solve) and minimal homework for Units 6-10 | Dec 2026 |
 
 Unit 4 baseline that every phase compares against:
 
