@@ -1,0 +1,90 @@
+# Lesson 6.2 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/6.2 Homework/bank/.
+# Plan: _temp/specs/6.2 Homework/requirements.md.
+id: '6.2 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 6.2 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2010-Q3 (a), mc-2007MC-Q30, mc-2018P-Q33'
+targets:
+  - id: 6.2-a
+    understand: 'the confidence level describes the method in repeated sampling, not one interval'
+    able_to: 'interpret a confidence level in context'
+    standard: 'AP CED UNC-3'
+  - id: 6.2-b
+    understand: 'the margin of error grows with the confidence level and shrinks as the sample size grows'
+    able_to: 'describe how the margin of error is affected by the confidence level and the sample size'
+    standard: 'AP CED UNC-3'
+  - id: 6.1-b
+    able_to: 'interpret a confidence interval in context'
+    standard: 'AP CED UNC-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 6.2-a
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2010 AP Statistics FRQ Q3(a), bank frq-2010-Q3'
+        prompt:
+          - 'A humane society wanted to estimate with 95 percent confidence the proportion of households in its county that own at least one dog.'
+          - 'Interpret the 95 percent confidence level in this context.'
+        work: 1.6
+        answer:
+          - 'If we took many, many random samples of households from this county and built a 95% confidence interval from each, about 95% of those intervals would capture the true proportion of all county households that own at least one dog.'
+          - 'Full credit needs: repeated sampling, 95% of the intervals capture the population proportion, and context (two of three is P). Common error: interpreting one interval ("95% confident the interval contains p") scores I.'
+          - 'Source: 2010 AP Statistics FRQ Q3(a).'
+
+      - target: 6.2-b
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2007 AP Statistics released MC Q30, bank mc-2007MC-Q30'
+        prompt: 'A researcher has conducted a survey using a simple random sample of 50 registered voters to create a confidence interval to estimate the proportion of registered voters favoring the election of a certain candidate for mayor. Assume that the sample proportion does not change. Which of the following best describes the anticipated effect on the width of the confidence interval if the researcher were to survey a random sample of 200, rather than 50, registered voters?'
+        choices:
+          - 'The width of the new interval would be about one-fourth the width of the original interval.'
+          - 'The width of the new interval would be about one-half the width of the original interval.'
+          - 'The width of the new interval would be about the same width as the original interval.'
+          - 'The width of the new interval would be about twice the width of the original interval.'
+          - 'The width of the new interval would be about four times the width of the original interval.'
+        key: B
+        answer:
+          - 'Larger n, narrower interval. The width follows the SD of $\hat{p}$, $\sqrt{p(1-p)/n}$ (Lesson 5.3), so 4 times the sample size divides it by $\sqrt{4} = 2$. Common error: (A), no square root. Source: 2007 AP Statistics released exam MC Q30.'
+        distractors:
+          A: 'forgot the square root: 4 times n, so one-fourth the width'
+          C: 'thinks the sample size doesn’t change the margin of error'
+          D: 'right amount, wrong direction'
+          E: 'wrong direction and no square root'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 6.1-b
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2018 AP Statistics Practice Exam MC Q33, bank mc-2018P-Q33'
+        prompt: 'A recent survey estimated that 19 percent of all people living in a certain region regularly use sunscreen when going outdoors. The margin of error for the estimate was 1 percentage point. Based on the estimate and the margin of error, which of the following is an appropriate conclusion?'
+        choices:
+          - 'Approximately 1% of all the people living in the region were surveyed.'
+          - 'Between 18% and 20% of all the people living in the region were surveyed.'
+          - 'All possible samples of the same size will result in between 18% and 20% of those surveyed indicating they regularly use sunscreen.'
+          - 'The probability is 0.01 that a person living in the region will use sunscreen when going outdoors.'
+          - 'It is plausible that the percent of all people living in the region who regularly use sunscreen is 18.5%.'
+        key: E
+        answer:
+          - '19% ± 1 point gives an interval from 18% to 20% for the percent of all people in the region. 18.5% is inside it, so it is a plausible value. Source: 2018 AP Statistics Practice Exam MC Q33.'
+        distractors:
+          A: 'reads the margin of error as the fraction of the population surveyed'
+          B: 'reads the interval as the fraction of the population surveyed'
+          C: 'thinks every sample proportion lands inside this one interval'
+          D: 'reads the margin of error as a probability for one person'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 6.2 target, plus one optional review item (6.1-b). Item 1 is 2010 FRQ Q3 cut to part (a); no givens needed. Item 2 asks how much the width changes, one step past the handout's direction-only question; the square-root effect comes from Lesson 5.3. The review (6.1-b) is plausible values from an estimate and a margin of error. It replaced 2007 MC Q34, whose choices start "In repeated sampling, 95% of ..." and would cue item 1 on the same page.
+
+  **Scoring notes.** Item 1 uses the College Board E/P/I criteria (the "Full credit needs:" line is E). Credit any valid wording. Score the statistics, not grammar or spelling.

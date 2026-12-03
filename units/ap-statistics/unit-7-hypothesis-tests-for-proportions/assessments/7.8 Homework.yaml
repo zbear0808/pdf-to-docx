@@ -1,0 +1,107 @@
+# Lesson 7.8 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/7.8 Homework/bank/;
+# the tables are the bank's crops, copied to assets/7.8 Homework/. Plan: _temp/specs/7.8 Homework/requirements.md.
+id: '7.8 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.8 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): mc-2015MC-Q32, mc-2019P-Q39, mc-2015MC-Q38'
+targets:
+  - id: 7.8-a
+    understand: 'expected counts are what we would see if H0 were true: (row total)(column total)/(grand total)'
+    able_to: 'calculate expected counts for a two-way table'
+    standard: 'AP CED VAR-8'
+  - id: 7.8-b
+    understand: 'the chi-square statistic adds (O − E)²/E over every cell, so big gaps between observed and expected counts make it large'
+    able_to: 'calculate a test statistic and a p-value for a chi-square test for homogeneity'
+    standard: 'AP CED VAR-8, DAT-3'
+  - id: 7.6-a
+    able_to: 'describe a Type I and a Type II error in context and the consequences of each'
+    standard: 'AP CED UNC-5'
+
+sections:
+  - kind: plain
+    items:
+      - target: 7.8-a
+        type: sr
+        demand: pwoc
+        minutes: 1
+        source: '2015 AP Statistics released MC Q32, bank mc-2015MC-Q32'
+        prompt:
+          - 'A survey conducted by a national news network asked a random sample of U.S. adults whether they get most of their information about current events from newspapers, television, the internet, or some other source. The results, shown in the table below, are reported by age group of the respondents.'
+          - 'If primary news source is independent of age group, which of the following expressions is equal to the expected number of respondents who are aged 35 to 54, inclusive, and get most of their information about current events from the internet?'
+        figure: 'assets/7.8 Homework/2015MC_Q32-fig1.png'
+        layout: stacked
+        fig_w: 4.6
+        choices:
+          - '$\frac{(99)(65)}{295}$'
+          - '$\frac{(99)(150)}{295}$'
+          - '$\frac{(20)(65)}{99}$'
+          - '$\frac{(20)(99)}{295}$'
+          - '$\frac{(20)(65)}{295}$'
+        choice_cols: 5
+        key: A
+        answer:
+          - 'Expected = (row total)(column total)/(grand total) = (99)(65)/295 ≈ 21.8. Common error: putting the observed count 20 in the formula, as in (C)-(E). Source: 2015 AP Statistics released exam MC Q32.'
+        distractors:
+          B: 'used the Television column total (150) instead of Internet (65)'
+          C: 'observed count times column total over the row total'
+          D: 'used the observed count (20) instead of the column total'
+          E: 'used the observed count (20) instead of the row total'
+
+      - target: 7.8-b
+        type: sr
+        demand: pwc
+        minutes: 3
+        source: '2019 AP Statistics Practice Exam MC Q39, bank mc-2019P-Q39'
+        prompt:
+          - 'A polling agency conducted a survey about social media in which each person in random samples of 1,000 men and 1,000 women was asked what factor he or she considers to be the most important when deciding whether to connect on social media with another person. The responses are shown in the table.'
+          - 'What is the contribution to the chi-square test statistic for men who selected business networking as the most important factor?'
+        figure: 'assets/7.8 Homework/2019P_Q39-fig1.png'
+        layout: stacked
+        fig_w: 4.6
+        choices: ['0.5', '5', '7.5', '30', '45']
+        choice_cols: 5
+        key: C
+        work: 0.6
+        answer:
+          - 'Expected = (1,000)(45 + 15)/2,000 = 30, so the contribution is $(45 - 30)^2/30 = 225/30 = 7.5$.'
+          - 'Common error: dividing by the observed count (5) or not squaring (0.5). Source: 2019 AP Statistics Practice Exam MC Q39.'
+        distractors:
+          A: 'did not square: (45 − 30)/30'
+          B: 'divided by the observed count: 225/45'
+          D: 'stopped at the expected count'
+          E: 'the observed count'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 7.6-a
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2015 AP Statistics released MC Q38, bank mc-2015MC-Q38'
+        prompt:
+          - 'An airline with a poor on-time record decides to offer its employees a bonus if, in an upcoming month, the airline’s proportion of on-time flights exceeds the overall industry rate of 0.79. A random sample of flights will be selected and used as a basis for choosing between $H_0: p = 0.79$ and $H_a: p > 0.79$.'
+          - 'Which of the following describes a consequence of making a Type I error in this situation?'
+        choices:
+          - 'The airline employees receive a reward that they do in fact deserve.'
+          - 'The airline employees receive a reward that they do not in fact deserve.'
+          - 'The airline employees do not receive a reward that they do in fact deserve.'
+          - 'The airline employees do not receive a reward that they do not in fact deserve.'
+          - 'A Type I error cannot be committed in this situation.'
+        key: B
+        answer:
+          - 'A Type I error rejects a true $H_0$: the true on-time rate is 0.79, but the sample convinces the airline it is higher, so the employees get a bonus they don’t deserve. Common error: (C), a Type II error. Source: 2015 AP Statistics released exam MC Q38.'
+        distractors:
+          A: 'a correct decision (reject a false H0)'
+          C: 'a Type II error'
+          D: 'a correct decision (fail to reject a true H0)'
+          E: 'thinks a one-sided test rules out a Type I error'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 7.8 target, plus one optional review item (7.6-a). Item 1 (2015 MC Q32) is a 3 × 4 table, bigger than the handout's 2 × 2, so students use row total × column total / grand total. Item 2 (2019 Practice MC Q39) has two random samples and one categorical variable, the homogeneity design the lesson uses; students find one expected count and that cell's $(O - E)^2/E$. The p-value step of 7.8-b isn't asked here: it comes back in the full tests in the 7.9 and 7.10 homework. The tables are the bank's crops of the printed tables. In the review the hypotheses print on one line instead of two.
+
+  **Scoring notes.** All multiple choice. Item 2 work space is for the expected count and the contribution; credit any valid method.

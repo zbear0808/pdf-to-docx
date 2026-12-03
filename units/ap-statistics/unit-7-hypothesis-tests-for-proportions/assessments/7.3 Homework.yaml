@@ -1,0 +1,69 @@
+# Lesson 7.3 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/7.3 Homework/bank/.
+# Plan: _temp/specs/7.3 Homework/requirements.md.
+id: '7.3 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.3 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2025-Q4, mc-2014P-Q28'
+targets:
+  - id: 7.3-a
+    understand: 'a significance test is one argument: hypotheses, conditions, p-value, and a conclusion in context'
+    able_to: 'use the 5C method to perform a hypothesis test for p'
+    standard: 'AP CED DAT-3'
+  - id: 6.1-b
+    able_to: 'interpret a confidence interval in context'
+    standard: 'AP CED UNC-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 7.3-a
+        type: cr
+        demand: pwc
+        minutes: 12
+        scoring: epi
+        source: '2025 AP Statistics FRQ Q4, bank frq-2025-Q4'
+        prompt:
+          - 'A software application (app) lets users enter questions to receive answers in the form of images, texts, or videos. Research indicates that 22 percent of high school students in Country W use the app to help them with their homework at least once per week. Karen is an AP Statistics student in Country W at a high school that has more than 2,000 students. She believes the proportion of all students at her school who use the app to help them with their homework at least once per week is greater than the proportion for her country. To investigate her belief, she took a simple random sample of 130 students from her school and found that 38 of the sampled students use the app to help them with their homework at least once per week.'
+          - 'Is there convincing statistical evidence, at a 0.05 significance level, to support Karen’s belief? Justify your answer with the appropriate inference procedure.'
+        work: 5.0
+        answer:
+          - 'Classify: categorical variable (uses the app weekly or not), one random sample, observational study (sample survey).'
+          - 'Choose: one-sample $z$-test for a population proportion, $\alpha = 0.05$. $H_0: p = 0.22$, $H_a: p > 0.22$, where $p$ = the true proportion of all students at Karen’s school who use the app for homework at least once per week.'
+          - 'Check: Random: a simple random sample of 130 students. 10%: 130 < 10% of the more than 2,000 students at the school. Large Counts: $130(0.22) = 28.6 \ge 10$ and $130(0.78) = 101.4 \ge 10$.'
+          - 'Calculate: $\hat{p} = 38/130 \approx 0.292$. $z = \dfrac{0.292 - 0.22}{\sqrt{0.22(0.78)/130}} \approx 1.99$, p-value $= P(z > 1.99) \approx 0.023$.'
+          - 'Conclude: Because 0.023 < 0.05, we reject $H_0$. There is convincing statistical evidence that the proportion of all students at Karen’s school who use the app for homework at least once per week is greater than 0.22.'
+          - 'Full credit needs: (1) test named as a z-test for a proportion, $H_0$, $H_a$, and $p$ with population, students and app use; (2) random sample AND 130 < 10% of 2,000, both expected counts ≥ 10 using 0.22, $z = 1.99$, p-value 0.023; (3) p-value vs α, decision, and a conclusion in context that isn’t definitive.'
+          - 'Common errors (Chief Reader): "one-sample z-test" with no "proportion"; $\hat{p}$ in the SD ($z = 1.81$); "random: check" with no mention of the sample; 130 > 30 instead of large counts; "proves" Karen is right. Source: 2025 FRQ Q4.'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 6.1-b
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2014 AP Statistics Practice Exam MC Q28, bank mc-2014P-Q28'
+        prompt: 'A newspaper poll found that 52 percent of the respondents in a large random sample of likely voters in a district intend to vote for candidate Smith rather than the opponent. A 95 percent confidence interval for the population proportion was computed to be $0.52 \pm 0.04$. Based on the confidence interval, which of the following should the newspaper report to its readers?'
+        choices:
+          - 'Smith will win because a majority of voters are in favor of Smith.'
+          - 'There is a 95% chance that Smith will win.'
+          - 'The poll predicts Smith will win, but there is a 5% chance that the prediction is incorrect due to sampling error.'
+          - 'With 95% confidence, there is convincing evidence that Smith will win.'
+          - 'No prediction about who will win can be made with 95% confidence.'
+        key: E
+        answer:
+          - 'The interval is 0.48 to 0.56. It contains 0.50 and values below it, so a majority for Smith is not established. Source: 2014 Practice Exam MC Q28.'
+        distractors:
+          A: 'reads the sample result as the population result'
+          B: 'treats the confidence level as a probability that Smith wins'
+          C: 'reads 5% as the chance the prediction is wrong'
+          D: 'ignores that the interval includes 0.50 and values below it'
+
+guide_notes: |
+  **Source decisions.** Released College Board item, word for word (teacher: "it's ok to use word for word problems."). Lesson 7.3 has one target, the full test, so item 1 is 2025 FRQ Q4 whole with nothing printed. The key follows the Math Medic 5C steps (Choose, Check, Calculate, Conclude; Classify is a categorical variable from one random sample). 2021 FRQ Q4(a) would work too, but it is left for 7.6 Homework. The optional review (6.1-b) is plausible values from an interval, the other half of the handout's CI/test link.
+
+  **Scoring notes.** Item 1 is scored in three sections, each E/P/I (2025 guideline): 4 = three E; 3 = two E and one P; 2 = two E, or one E and one or two P, or three P; 1 = one E, or two P. Credit the confidence interval approach (one-sided 95% bound or two-sided 90% interval (0.227, 0.358)). Score the statistics, not grammar or spelling.

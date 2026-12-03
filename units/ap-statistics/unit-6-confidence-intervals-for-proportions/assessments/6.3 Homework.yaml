@@ -1,0 +1,97 @@
+# Lesson 6.3 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/6.3 Homework/bank/.
+# Plan: _temp/specs/6.3 Homework/requirements.md.
+id: '6.3 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 6.3 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): mc-2007MC-Q21, frq-2016-Q5 (a), mc-2015P-Q26'
+targets:
+  - id: 6.3-a
+    understand: 'the interval formula only works when the Random, 10%, and Large Counts conditions hold'
+    able_to: 'check conditions for constructing a confidence interval for a population proportion, p'
+    standard: 'AP CED UNC-4'
+  - id: 6.3-b
+    understand: 'a confidence interval for p is p̂ ± (critical value)(standard error)'
+    able_to: 'calculate and interpret a confidence interval for p'
+    standard: 'AP CED UNC-4'
+  - id: 6.2-a
+    able_to: 'interpret a confidence level in context'
+    standard: 'AP CED UNC-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 6.3-a
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2007 AP Statistics released MC Q21, bank mc-2007MC-Q21'
+        prompt: 'A city is interested in building a waste management facility in a certain area. One hundred randomly selected residents from this area were asked, “Do you support the city’s decision to build a waste management facility in your area?” Of the 100 residents interviewed, 54 said no, 4 said yes, and 42 had no opinion. A large sample $z$-confidence interval, $\hat{p} \pm z^* \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$, was constructed from these data to estimate the proportion of this area’s residents who support building a waste management facility in their area. Which of the following statements is correct for this confidence interval?'
+        choices:
+          - 'This confidence interval is valid because a sample size of more than 30 was used.'
+          - 'This confidence interval is valid because each area resident was asked the same question.'
+          - 'This confidence interval is valid because no conditions are required for constructing a large sample confidence interval for a proportion.'
+          - 'This confidence interval is not valid because the quantity $n\hat{p}$ is too small.'
+          - 'This confidence interval is not valid because “no opinion” was included as a response category for the question.'
+        key: D
+        answer:
+          - '$n\hat{p} = 4 < 10$: Large Counts fails, so the interval isn’t valid. Common error: (A), n ≥ 30 isn’t a condition for proportions. Source: 2007 released MC Q21.'
+        distractors:
+          A: 'uses the n ≥ 30 rule instead of Large Counts'
+          B: 'same wording is not a condition for inference'
+          C: 'thinks a large-sample interval has no conditions'
+          E: 'blames the third category; the problem is only 4 successes'
+
+      - target: 6.3-b
+        type: cr
+        demand: pwc
+        minutes: 5
+        scoring: epi
+        source: '2016 AP Statistics FRQ Q5(a), bank frq-2016-Q5'
+        prompt:
+          - 'A polling agency showed the following two statements to a random sample of 1,048 adults in the United States.'
+          - '*Environment statement:* Protection of the environment should be given priority over economic growth.'
+          - '*Economy statement:* Economic growth should be given priority over protection of the environment.'
+          - 'The order in which the statements were shown was randomly selected for each person in the sample. After reading the statements, each person was asked to choose the statement that was most consistent with his or her opinion. The results are shown in the table.'
+        figure: 'assets/6.3 Homework/2016_Q5-fig1.png'
+        layout: stacked
+        fig_w: 5.2
+        parts:
+          - label: ''
+            prompt: 'Assume the conditions for inference have been met. Construct and interpret a 95% confidence interval for the proportion of all adults in the United States who would have chosen the *economy statement*.'
+            work: 1.8
+            answer:
+              - '$0.37 \pm 1.96\sqrt{\frac{0.37(0.63)}{1,048}} = 0.37 \pm 0.029$, or (0.341, 0.399). We are 95% confident that the interval from 0.341 to 0.399 captures the proportion of all U.S. adults who would have chosen the economy statement.'
+              - 'Full credit needs: procedure (name or formula) and interval; interpretation with a proportion, all U.S. adults (not the sample), 95% confidence, context. Common error: "a 95% chance p is in the interval" (I). Source: 2016 FRQ Q5(a).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 6.2-a
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2015 AP Statistics Practice Exam MC Q26, bank mc-2015P-Q26'
+        prompt: 'A school administrator is interested in estimating the proportion of students in the district who participate in community service activities. From a random sample of 100 students in the district, the administrator will construct a 99 percent confidence interval for the proportion of all district students who participate in community service activities. Which of the following statements must be true?'
+        choices:
+          - 'The population proportion will be in the confidence interval.'
+          - 'The probability that the confidence interval will include the population proportion is 0.99.'
+          - 'The probability that the confidence interval will include the sample proportion is 0.99.'
+          - 'The population proportion and the sample proportion will be equal.'
+          - 'The probability that the population proportion and the sample proportion will be equal is 0.99.'
+        key: B
+        answer:
+          - 'Before sampling, 99% of intervals made this way capture p (after, say "99% confident"). Common error: (A), a guarantee. Source: 2015 Practice Exam MC Q26.'
+        distractors:
+          A: 'treats 99% confidence as a guarantee'
+          C: 'the interval is centered at p̂, so it always includes it'
+          D: 'sample and population proportions are rarely equal'
+          E: 'mixes the confidence level with p̂ = p'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 6.3 target, plus one optional review item (6.2-a). Item 1 (2007 MC Q21) is a condition that fails (only 4 successes), the case the handout's CYU doesn't show. Item 2 is 2016 FRQ Q5 cut to part (a); the released wording already gives the conditions, so the work is the formula, the interval and the interpretation. Item 1's stem prints the interval formula; it's also in the 6.3 QuickNotes, so it was kept. The review separates the confidence level (the method, before sampling) from item 2's interval interpretation.
+
+  **Scoring notes.** Item 2 uses the College Board E/P/I criteria (2016: section 1 is the procedure and the interval, section 2 the interpretation; the "Full credit needs:" line lists both). Credit any valid method, including calculator output with the procedure named. Score the statistics, not grammar or spelling.

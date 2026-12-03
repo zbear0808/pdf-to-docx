@@ -1,0 +1,49 @@
+# Lesson 7.9 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# no review item (the full test needs the room). Items copied from the AP item bank into _temp/specs/7.9 Homework/bank/;
+# the table is the bank's crop, copied to assets/7.9 Homework/. Plan: _temp/specs/7.9 Homework/requirements.md.
+id: '7.9 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.9 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2016-Q2 (a)'
+targets:
+  - id: 7.9-a
+    understand: 'a chi-square test for homogeneity compares the distribution of one categorical variable across two or more populations or treatments'
+    able_to: 'use the 5C method to perform a chi-square test for homogeneity'
+    standard: 'AP CED DAT-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 7.9-a
+        type: cr
+        demand: pwc
+        minutes: 10
+        scoring: epi
+        source: '2016 AP Statistics FRQ Q2(a), bank frq-2016-Q2'
+        prompt:
+          - 'Product advertisers studied the effects of television ads on children’s choices for two new snacks. The advertisers used two 30-second television ads in an experiment. One ad was for a new sugary snack called Choco-Zuties, and the other ad was for a new healthy snack called Apple-Zuties.'
+          - 'For the experiment, 75 children were randomly assigned to one of three groups, A, B, or C. Each child individually watched a 30-minute television program that was interrupted for 5 minutes of advertising. The advertising was the same for each group with the following exceptions.'
+          - '- The advertising for group A included the Choco-Zuties ad but not the Apple-Zuties ad.'
+          - '- The advertising for group B included the Apple-Zuties ad but not the Choco-Zuties ad.'
+          - '- The advertising for group C included neither the Choco-Zuties ad nor the Apple-Zuties ad.'
+          - 'After the program, the children were offered a choice between the two snacks. The table below summarizes their choices.'
+          - 'Given: If $H_0$ is true, the expected counts for each group are 18.67 (Choco-Zuties) and 6.33 (Apple-Zuties).'
+          - 'Do the data provide convincing statistical evidence that there is an association between type of ad and children’s choice of snack among all children similar to those who participated in the experiment?'
+        figure: 'assets/7.9 Homework/2016_Q2-fig1.png'
+        layout: stacked
+        fig_w: 4.4
+        work: 5.0
+        answer:
+          - '$H_0$: The proportion of children who would choose each snack is the same for all three types of ad. $H_a$: The proportions differ for at least one type of ad. Chi-square test for homogeneity, $\alpha = 0.05$. Random: children were randomly assigned to groups. Large Counts: all expected counts (18.67, 6.33) are at least 5.'
+          - '$χ^2 = Σ(O - E)^2/E \approx 0.292 + 0.860 + 1.720 + 5.070 + 0.595 + 1.754 = 10.29$, df = (3 − 1)(2 − 1) = 2, p-value ≈ 0.006.'
+          - 'Because 0.006 < 0.05, reject $H_0$. There is convincing evidence that the proportion of children who choose each snack differs by type of ad (ad type and snack choice are associated) for children like these. Biggest contribution: group B Apple-Zuties (12 observed vs 6.33 expected).'
+          - 'Full credit needs: (1) hypotheses in context, the test named, and the expected counts reported and compared with 5; (2) $χ^2$, df and p-value; (3) a conclusion about $H_a$ in context, linked to the p-value. Common error: "SRS" as the Random condition, or a conclusion about the sample. Source: 2016 AP Statistics FRQ Q2(a).'
+
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item for the Lesson 7.9 target (the whole 5C test), and no review item: the full test needs the page. Item 1 is 2016 FRQ Q2 cut to part (a); part (b) (the effect of each ad) is cut. One printed "Given:" line gives the expected counts (the 7.8 skill), so the time goes to the test itself. The design is an experiment with three groups, a homogeneity test; the prompt says "association", and the 2016 guideline accepts a test of independence and association hypotheses too.
+
+  **Scoring notes.** Item 1 uses the 2016 guideline's sections, each E/P/I: (1) hypotheses + test + conditions (expected counts reported, not rounded to integers; random assignment stated in the stem, so it needn't be repeated; "SRS" or "independent groups" as a condition loses the component); (2) $χ^2$, df, p-value (a critical value of 5.99 is fine); (3) conclusion about $H_a$ in context, linked to the p-value. The CLASSIFY and follow-up steps of the 5C method aren't scored by the guideline. Credit any valid wording. Score the statistics, not grammar or spelling.

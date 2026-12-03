@@ -1,0 +1,85 @@
+# Lesson 7.2 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/7.2 Homework/bank/.
+# Plan: _temp/specs/7.2 Homework/requirements.md.
+id: '7.2 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.2 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2006B-Q6 (b), frq-2005-Q4, mc-2002MC-Q24'
+targets:
+  - id: 7.2-a
+    understand: 'the conditions make the normal model for $\hat{p}$ trustworthy, and Large Counts uses the null value'
+    able_to: 'check the Random, 10%, and Large Counts conditions for a hypothesis test for p'
+    standard: 'AP CED VAR-6'
+  - id: 7.2-b
+    understand: 'the test statistic counts standard deviations from the null value, with the SD computed from the null value'
+    able_to: 'calculate a test statistic and p-value for a hypothesis test for p'
+    standard: 'AP CED DAT-3'
+  - id: 7.1-b
+    able_to: 'interpret a p-value and make a conclusion for a hypothesis test for p'
+    standard: 'AP CED DAT-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 7.2-a
+        type: cr
+        demand: pwc
+        minutes: 2
+        scoring: epi
+        source: '2006 AP Statistics Form B FRQ Q6(b), bank frq-2006B-Q6; hypotheses from part (a) of the scoring guideline'
+        prompt:
+          - 'Sunshine Farms wants to know whether there is a difference in consumer preference for two new juice products—Citrus Fresh and Tropical Taste. In an initial blind taste test, 8 randomly selected consumers were given unmarked samples of the two juices. The product that each consumer tasted first was randomly decided by the flip of a coin. After tasting the two juices, each consumer was asked to choose which juice he or she preferred, and the results were recorded.'
+          - 'Given: Let $p$ represent the population proportion of consumers who prefer Citrus Fresh. The hypotheses are $H_0: p = 0.5$ and $H_a: p \neq 0.5$.'
+          - 'One might consider using a one-proportion $z$-test to test the hypotheses above. Explain why this would **not** be a reasonable procedure for this sample.'
+        work: 1.0
+        answer:
+          - 'The Large Counts condition fails: $np_0 = n(1 - p_0) = 8(0.5) = 4$, which is less than 10. The sampling distribution of $\hat{p}$ is not approximately normal, so the normal model would give an untrustworthy p-value.'
+          - 'Full credit needs: the sample is too small, shown with $np_0$ and $n(1-p_0)$ (or the counts) below 10 (5 was accepted). Common error: proposing a two-sample test of Citrus Fresh vs Tropical Taste (scored I). Source: 2006 Form B FRQ Q6(b).'
+
+      - target: 7.2-b
+        type: cr
+        demand: pwc
+        minutes: 5
+        scoring: epi
+        source: '2005 AP Statistics FRQ Q4, bank frq-2005-Q4; hypotheses and conditions from scoring guideline parts (a)-(b)'
+        prompt:
+          - 'Some boxes of a certain brand of breakfast cereal include a voucher for a free video rental inside the box. The company that makes the cereal claims that a voucher can be found in 20 percent of the boxes. However, based on their experiences eating this cereal at home, a group of students believes that the proportion of boxes with vouchers is less than 0.2. This group of students purchased 65 boxes of the cereal to investigate the company’s claim. The students found a total of 11 vouchers for free video rentals in the 65 boxes.'
+          - 'Given: Let $p$ be the proportion of all boxes of this cereal that contain a voucher. The hypotheses are $H_0: p = 0.2$ and $H_a: p < 0.2$, and the conditions for a one-sample $z$-test for a proportion are met.'
+          - 'Suppose it is reasonable to assume that the 65 boxes purchased by the students are a random sample of all boxes of this cereal. Based on this sample, is there support for the students’ belief that the proportion of boxes with vouchers is less than 0.2? Provide statistical evidence to support your answer.'
+        work: 2.4
+        answer:
+          - '$\hat{p} = 11/65 \approx 0.169$. $z = \dfrac{0.169 - 0.2}{\sqrt{0.2(0.8)/65}} \approx -0.62$, and the p-value is $P(z < -0.62) \approx 0.268$.'
+          - 'Because 0.268 > 0.05, we fail to reject $H_0$. There is not convincing evidence that the proportion of all boxes of this cereal with vouchers is less than 0.2.'
+          - 'Full credit needs: $z = -0.62$ with the lower-tail p-value, and a conclusion in context linked to the p-value. Common errors: $\hat{p}$ in the SD ($z = -0.67$); a two-sided (0.535) or upper-tail (0.734) p-value (scored I); "the proportion is 0.2". Source: 2005 FRQ Q4.'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 7.1-b
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2002 AP Statistics released MC Q24, bank mc-2002MC-Q24'
+        prompt: 'A consulting statistician reported the results from a learning experiment to a psychologist. The report stated that on one particular phase of the experiment a statistical test result yielded a $p$-value of 0.24. Based on this $p$-value, which of the following conclusions should the psychologist make?'
+        choices:
+          - 'The test was statistically significant because a $p$-value of 0.24 is greater than a significance level of 0.05.'
+          - 'The test was statistically significant because $p = 1 - 0.24 = 0.76$ and this is greater than a significance level of 0.05.'
+          - 'The test was not statistically significant because 2 times $0.24 = 0.48$ and that is less than 0.5.'
+          - 'The test was not statistically significant because, if the null hypothesis is true, one could expect to get a test statistic at least as extreme as that observed 24% of the time.'
+          - 'The test was not statistically significant because, if the null hypothesis is true, one could expect to get a test statistic at least as extreme as that observed 76% of the time.'
+        key: D
+        answer:
+          - '0.24 > 0.05, so not significant; (D) states what the p-value means. Source: 2002 released MC Q24.'
+        distractors:
+          A: 'reversed the rule: significant needs a p-value below α'
+          B: 'subtracted the p-value from 1'
+          C: 'doubled the p-value for no reason'
+          E: 'right meaning, but used 1 − 0.24'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 7.2 target, plus one optional review item (7.1-b). Item 1 is 2006 Form B FRQ Q6 cut to part (b), the one released one-proportion item where a condition fails; part (a)'s hypotheses print as a Given line, and "in part (a)" reads "above". It scores Large Counts only; the full Random / 10% / Large Counts check is in the 7.3 homework. Item 2 is 2005 FRQ Q4 with one Given line (parameter, hypotheses, conditions met, from the scoring guideline), so the work is the test statistic, the p-value and the conclusion. The review is the p-value interpretation from the 7.1 QuickNotes.
+
+  **Scoring notes.** Items 1 and 2 use the College Board E/P/I criteria (the "Full credit needs:" line is E). Credit any valid method, including the exact binomial p-value (0.33) on item 2. Score the statistics, not grammar or spelling.

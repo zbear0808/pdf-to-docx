@@ -1,0 +1,72 @@
+# Lesson 7.5 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/7.5 Homework/bank/.
+# Plan: _temp/specs/7.5 Homework/requirements.md.
+id: '7.5 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.5 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2012-Q4, mc-2019P-Q38'
+targets:
+  - id: 7.5-a
+    understand: 'a test for p1 − p2 follows the same 5C steps as a test for p, with the pooled proportion in the standard error'
+    able_to: 'use the 5C method to perform a hypothesis test for a difference in population proportions, p1 − p2'
+    standard: 'AP CED DAT-3'
+  - id: 6.5-a
+    able_to: 'use the 5C method to construct and interpret a confidence interval for p1 − p2'
+    standard: 'AP CED UNC-4'
+
+sections:
+  - kind: plain
+    items:
+      - target: 7.5-a
+        type: cr
+        demand: pwc
+        minutes: 12
+        scoring: epi
+        source: '2012 AP Statistics FRQ Q4, bank frq-2012-Q4'
+        prompt:
+          - 'A survey organization conducted telephone interviews in December 2008 in which 1,009 randomly selected adults in the United States responded to the following question.'
+          - '*At the present time, do you think television commercials are an effective way to promote a new product?*'
+          - 'Of the 1,009 adults surveyed, 676 responded “yes.” In December 2007, 622 of 1,020 randomly selected adults in the United States had responded “yes” to the same question. Do the data provide convincing evidence that the proportion of adults in the United States who would respond “yes” to the question changed from December 2007 to December 2008?'
+        work: 5.0
+        answer:
+          - 'Choose: two-sample z-test for $p_{07} - p_{08}$, $\alpha = 0.05$. $p_{07}$, $p_{08}$ = true proportions of all U.S. adults who would answer “yes” in Dec 2007 and Dec 2008. $H_0: p_{07} - p_{08} = 0$, $H_a: p_{07} - p_{08} \neq 0$.'
+          - '$\hat{p}_{07} = 622/1020 \approx 0.610$ and $\hat{p}_{08} = 676/1009 \approx 0.670$.'
+          - 'Check: Random: independent random samples (different years). 10%: 1,020 and 1,009 are less than 10% of all U.S. adults. Large Counts: 622, 398, 676, 333 are all at least 10.'
+          - 'Calculate: $\hat{p}_c = 1298/2029 \approx 0.640$.'
+          - '$z = \dfrac{(\hat{p}_{07} - \hat{p}_{08}) - 0}{\sqrt{\hat{p}_c(1 - \hat{p}_c)(1/n_{07} + 1/n_{08})}} = \dfrac{(0.610 - 0.670) - 0}{\sqrt{0.640(0.360)(1/1020 + 1/1009)}} \approx -2.82$.'
+          - 'p-value $= 2P(Z \le -2.82) \approx 0.0048$.'
+          - 'Conclude: Assuming $H_0$ is true, there is a 0.0048 probability of getting a difference of −0.060 or more extreme in either direction purely by chance. Because 0.0048 < 0.05, we reject $H_0$. We have convincing statistical evidence that the proportion of all U.S. adults who would answer “yes” changed from December 2007 to December 2008.'
+          - 'Full credit needs (4 steps, each E/P/I): parameters + hypotheses with “≠”; test named + random + large counts; z and a two-sided p-value; a decision linked to the p-value, in context. Any standard $\alpha$ works. Common errors: a one-sided p-value (0.0024), a conclusion with no link to the p-value or no context. Classify (Math Medic, not AP-scored): year and yes/no answer, both categorical; observational study. Source: 2012 AP Statistics FRQ Q4.'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 6.5-a
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2019 AP Statistics Practice Exam MC Q38, bank mc-2019P-Q38'
+        prompt: 'A polling organization surveyed 2,002 randomly selected adults who are not scientists and 3,748 randomly selected adults who are scientists. Each adult was asked the question “Do you think that genetically modified foods are safe to eat?” Of those who are not scientists, 37 percent responded yes, and of those who are scientists, 88 percent responded yes. Which of the following is the standard error used to construct a confidence interval for the difference between the proportions of all adults who are not scientists and all adults who are scientists who would answer yes to the question?'
+        choices:
+          - '$\sqrt{\dfrac{(0.37)(0.63)}{2,002}+\dfrac{(0.88)(0.12)}{3,748}}$'
+          - '$\sqrt{\dfrac{(0.37)(0.63)}{2,002}-\dfrac{(0.88)(0.12)}{3,748}}$'
+          - '$\sqrt{\dfrac{(0.37)(0.63)}{2,002}}+\sqrt{\dfrac{(0.88)(0.12)}{3,748}}$'
+          - '$\sqrt{\dfrac{(0.70)(0.30)}{2,002}}+\sqrt{\dfrac{(0.70)(0.30)}{3,748}}$'
+          - '$\dfrac{(0.37)(0.63)}{\sqrt{2,002}}+\dfrac{(0.88)(0.12)}{\sqrt{3,748}}$'
+        choice_cols: 2
+        key: A
+        answer:
+          - 'For an interval, each sample keeps its own $\hat{p}$ and the variances add under one square root: SE ≈ 0.0120. (Today’s test pools the two samples because $H_0$ says $p_1 = p_2$.) Source: 2019 AP Statistics Practice Exam MC Q38.'
+        distractors:
+          B: 'subtracted the variances because it is a difference'
+          C: 'added the standard deviations instead of the variances'
+          D: 'used a pooled proportion (about 0.70), as in a test, and added the SDs'
+          E: 'put the square root on n only'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). The Lesson 7.5 target is the whole 5C test, so 2012 FRQ Q4 is used whole with no Given lines. It is a new case for the lesson: both handout problems were one-sided, and this one is two-sided ("changed"), so the p-value is 2 × the tail area. The stem gives no $\alpha$; the key uses 0.05 and credits any standard level (the p-value is below 0.01 too). The optional review (6.5-a) is the standard error for an interval, which keeps each sample's own $\hat{p}$; choice D is the pooled-style mistake, the contrast with today's test.
+
+  **Scoring notes.** Item 1 is scored in four steps with the College Board E/P/I criteria (hypotheses; procedure and conditions; mechanics; conclusion). The Math Medic Classify step is not on the AP rubric. Credit any valid method, including the 2-PropZTest output with the inputs shown. Score the statistics, not grammar or spelling.

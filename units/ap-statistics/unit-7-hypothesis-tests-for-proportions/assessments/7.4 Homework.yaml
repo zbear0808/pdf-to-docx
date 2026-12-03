@@ -1,0 +1,79 @@
+# Lesson 7.4 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/7.4 Homework/bank/.
+# Plan: _temp/specs/7.4 Homework/requirements.md.
+id: '7.4 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.4 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2007-Q5 (b, d), mc-2012P-Q28'
+targets:
+  - id: 7.4-a
+    understand: 'the hypotheses are about the difference in the two population proportions, defined in context'
+    able_to: 'write hypotheses for a hypothesis test for a difference in population proportions, p1 − p2'
+    standard: 'AP CED VAR-6'
+  - id: 7.4-b
+    understand: 'the p-value is the probability of a difference at least as extreme as the one observed, assuming H0 is true'
+    able_to: 'interpret a p-value and make a conclusion for a hypothesis test for p1 − p2'
+    standard: 'AP CED DAT-3'
+  - id: 7.3-a
+    able_to: 'use the 5C method to perform a hypothesis test for p (two-sided p-value = 2 × tail area)'
+    standard: 'AP CED DAT-3'
+
+sections:
+  - kind: plain
+    items:
+      - minutes: 7
+        source: '2007 AP Statistics FRQ Q5(b) and (d), bank frq-2007-Q5'
+        prompt: 'Researchers want to determine whether drivers are significantly more distracted while driving when using a cell phone than when talking to a passenger in the car. In a study involving 48 people, 24 people were randomly assigned to drive in a driving simulator while using a cell phone. The remaining 24 were assigned to drive in the driving simulator while talking to a passenger in the simulator. Part of the driving simulation for both groups involved asking drivers to exit the freeway at a particular exit. In the study, 7 of the 24 cell phone users missed the exit, while 2 of the 24 talking to a passenger missed the exit.'
+        parts:
+          - label: '(a)'
+            target: 7.4-a
+            type: cr
+            demand: pwc
+            scoring: epi
+            prompt: 'State the null and alternative hypotheses of interest to the researchers.'
+            work: 1.2
+            answer:
+              - '$p_{\text{cell}}$ = true proportion of all drivers who would miss the exit while using a cell phone; $p_{\text{pass}}$ = true proportion who would miss it while talking to a passenger. $H_0: p_{\text{cell}} - p_{\text{pass}} = 0$, $H_a: p_{\text{cell}} - p_{\text{pass}} > 0$.'
+              - 'Full credit needs: both parameters as population proportions (in context or with clear subscripts) and a one-sided ">" alternative. Common error: hypotheses about the sample proportions (scores I), or a two-sided $H_a$. Source: 2007 AP Statistics FRQ Q5(b).'
+          - label: '(b)'
+            target: 7.4-b
+            type: cr
+            demand: pwc
+            scoring: epi
+            prompt: 'Using an advanced statistical method for small samples to test the hypotheses in part (a), the researchers report a $p$-value of 0.0683. Interpret, in everyday language, what this $p$-value measures in the context of this study and state what conclusion should be made based on this $p$-value.'
+            work: 2.3
+            answer:
+              - 'Assuming $H_0$ is true (cell phones and passengers are equally distracting), there is a 0.0683 probability of getting a difference in sample proportions (cell − passenger) of $7/24 - 2/24 \approx 0.208$ or greater purely by chance. Because 0.0683 > 0.05, we fail to reject $H_0$. We do not have convincing statistical evidence that drivers using a cell phone are more likely to miss the exit than drivers talking to a passenger.'
+              - 'Full credit needs: the interpretation (assuming $H_0$, the chance of a difference this large or larger), a conclusion linked to the p-value, and context; only one of the two, with context, is P. Any $\alpha$ works if the decision matches it (at 0.10, reject). Common error: "the probability that $H_0$ is true", or "accepting" $H_0$. Source: 2007 AP Statistics FRQ Q5(d).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 7.3-a
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2012 AP Statistics Practice Exam MC Q28, bank mc-2012P-Q28'
+        prompt: 'An experimenter conducted a two-tailed hypothesis test on a set of data and obtained a $p$-value of 0.44. If the experimenter had conducted a one-tailed test on the same set of data, which of the following is true about the possible $p$-value(s) that the experimenter could have obtained?'
+        choices:
+          - 'The only possible $p$-value is 0.22.'
+          - 'The only possible $p$-value is 0.44.'
+          - 'The only possible $p$-value is 0.88.'
+          - 'The possible $p$-values are 0.22 and 0.78.'
+          - 'The possible $p$-values are 0.22 and 0.88.'
+        key: D
+        answer:
+          - 'Two-tailed p-value = 2 × the tail area, so the tail on the side of the data is 0.44/2 = 0.22. A one-tailed test in that direction gives 0.22; in the other direction it gives 1 − 0.22 = 0.78. Source: 2012 AP Statistics Practice Exam MC Q28.'
+        distractors:
+          A: 'right tail area, but forgot the alternative could point the other way'
+          B: 'thinks one- and two-tailed p-values are the same'
+          C: 'doubled instead of halved'
+          E: 'halved for one direction, doubled for the other'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One stem, 2007 FRQ Q5, covers both Lesson 7.4 targets: part (b) (hypotheses, 7.4-a) and part (d) (interpret the p-value and conclude, 7.4-b), relabeled (a) and (b). The only wording change is "the hypotheses in part (b)" to "part (a)". Parts (a) (experiment or observational) and (c) (conditions) are cut: not 7.4 targets. No Given line is needed: the stem gives the counts and the p-value. The handout CYU was two-sided and rejected; this one is one-sided and fails to reject, a new case. The optional review is the two-sided p-value from the 7.3 QuickNotes (area × 2), since 7.4 adds the "≠" alternative.
+
+  **Scoring notes.** Parts (a) and (b) use the College Board E/P/I criteria (the "Full credit needs:" line is E). Credit any valid wording. Score the statistics, not grammar or spelling.

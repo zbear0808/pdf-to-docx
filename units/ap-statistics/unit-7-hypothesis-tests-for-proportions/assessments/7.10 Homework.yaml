@@ -1,0 +1,104 @@
+# Lesson 7.10 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Two pages (one sheet): the full test needs the front page.
+# Items copied from the AP item bank into _temp/specs/7.10 Homework/bank/; the tables are the bank's crops,
+# copied to assets/7.10 Homework/. Plan: _temp/specs/7.10 Homework/requirements.md.
+id: '7.10 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.10 homework'
+numbering: auto
+max_pages: 2
+source: 'AP item bank (stats-archive/bank): frq-1999-Q2, frq-2021-Q5 (c), mc-2018P-Q39'
+targets:
+  - id: 7.10-a
+    understand: 'a chi-square test for independence uses one random sample and two categorical variables'
+    able_to: 'use the 5C method to perform a chi-square test for independence'
+    standard: 'AP CED DAT-3'
+  - id: 7.10-b
+    understand: 'homogeneity compares one variable across two or more samples or groups; independence looks at two variables in one sample'
+    able_to: 'distinguish between the two types of chi-square tests'
+    standard: 'AP CED VAR-8'
+  - id: 7.7-a
+    able_to: 'interpret the power of a hypothesis test'
+    standard: 'AP CED UNC-5'
+
+sections:
+  - kind: plain
+    items:
+      - target: 7.10-a
+        type: cr
+        demand: pwc
+        minutes: 10
+        scoring: epi
+        source: '1999 AP Statistics FRQ Q2, bank frq-1999-Q2'
+        prompt:
+          - 'The Colorado Rocky Mountain Rescue Service wishes to study the behavior of lost hikers. If more were known about the direction in which lost hikers tend to walk, then more effective search strategies could be devised. Two hundred hikers selected at random from those applying for hiking permits are asked whether they would head uphill, downhill, or remain in the same place if they became lost while hiking. Each hiker in the sample was also classified according to whether he or she was an experienced or novice hiker. The resulting data are summarized in the following table.'
+          - 'Given: If $H_0$ is true, the expected counts are 18, 48, and 54 for novice hikers and 12, 32, and 36 for experienced hikers (uphill, downhill, remain in same place).'
+          - 'Do these data provide convincing evidence of an association between the level of hiking expertise and the direction the hiker would head if lost?'
+          - 'Give appropriate statistical evidence to support your conclusion.'
+        figure: 'assets/7.10 Homework/1999_Q2-fig1.png'
+        layout: stacked
+        fig_w: 4.4
+        work: 5.0
+        answer:
+          - '$H_0$: There is no association between level of hiking expertise and the direction a lost hiker would head (they are independent), for all hikers applying for permits. $H_a$: There is an association. Chi-square test for independence, $\alpha = 0.05$. Random: random sample of 200 hikers. Large Counts: all expected counts (18, 48, 54, 12, 32, 36) are at least 5.'
+          - '$χ^2 = (20 - 18)^2/18 + (50 - 48)^2/48 + (50 - 54)^2/54 + (10 - 12)^2/12 + (30 - 32)^2/32 + (40 - 36)^2/36 \approx 1.50$, df = (2 − 1)(3 − 1) = 2, p-value ≈ 0.47.'
+          - 'Because 0.47 > 0.05, fail to reject $H_0$. There is not convincing evidence of an association between hiking expertise and the direction a lost hiker would head.'
+          - 'Full credit needs: hypotheses in context; the test named and the expected counts checked; correct $χ^2$ and p-value; a conclusion in context linked to the p-value. Common error: "there is no association" or "accept $H_0$" (we only lack evidence), or checking the observed counts instead of the expected counts. Source: 1999 AP Statistics FRQ Q2.'
+
+      - target: 7.10-b
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2021 AP Statistics FRQ Q5(c), bank frq-2021-Q5'
+        prompt:
+          - 'A research center conducted a national survey about teenage behavior. Teens were asked whether they had consumed a soft drink in the past week. The following table shows the counts for three independent random samples from major cities.'
+          - 'Consider the inference procedure that is appropriate for investigating whether there is a difference among the three cities in the proportion of all teens who consumed a soft drink in the past week.'
+        figure: 'assets/7.10 Homework/2021_Q5-fig2.png'
+        layout: stacked
+        fig_w: 3.6
+        parts:
+          - label: a.
+            prompt: 'Identify the appropriate inference procedure.'
+            work: 0.5
+            answer: 'Chi-square test for homogeneity: three independent random samples (one per city) and one categorical variable (soft drink yes or no).'
+          - label: b.
+            prompt: 'Identify the hypotheses of the test.'
+            work: 1.2
+            answer:
+              - '$H_0$: The proportion of all teens who consumed a soft drink in the past week is the same in all three cities. $H_a$: The proportion differs for at least two of the three cities.'
+              - 'Full credit needs: homogeneity named in (a); $H_0$ equal proportions and $H_a$ at least two differ; the parameter (proportion of all teens who had a soft drink) and the cities in at least one hypothesis. Naming only "a chi-square test" with correct hypotheses: P. Common error: a test of independence, or hypotheses about the sample proportions. Source: 2021 AP Statistics FRQ Q5(c)(i)-(ii).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 7.7-a
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2018 AP Statistics Practice Exam MC Q39, bank mc-2018P-Q39'
+        prompt:
+          - 'A doctor uses a new diagnostic test to indicate whether a patient has a certain disease. The doctor will prescribe medication for the patient if the doctor believes the patient has the disease, as indicated by the diagnostic test. The situation is similar to using a null hypothesis and an alternative hypothesis to decide whether to prescribe the medication. The hypotheses can be stated as follows.'
+          - '$H_0$: The patient does not have the disease.'
+          - '$H_a$: The patient has the disease.'
+          - 'Which of the following best describes the power of the test?'
+        choices:
+          - 'The probability that the new test is better than an older test to indicate whether a patient has the disease'
+          - 'The probability that the new test indicates the disease in a patient who has the disease'
+          - 'The probability that the new test indicates the disease in a patient who does not have the disease'
+          - 'The probability that the new test does not indicate the disease in a patient who has the disease'
+          - 'The probability that the new test does not indicate the disease in a patient who does not have the disease'
+        key: B
+        answer:
+          - 'Power = P(reject $H_0$ when $H_a$ is true) = P(test indicates the disease, given the patient has the disease). Common error: (C) is P(Type I error), (D) is P(Type II error). Source: 2018 AP Statistics Practice Exam MC Q39.'
+        distractors:
+          A: 'not a probability about the hypotheses at all'
+          C: 'P(Type I error): rejects a true H0'
+          D: 'P(Type II error) = 1 − power'
+          E: 'a correct decision when H0 is true (1 − α)'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 7.10 target, plus one optional review item (7.7-a, power). Item 1 is 1999 FRQ Q2, the whole test: one random sample of 200 hikers, two variables. One printed "Given:" line gives the expected counts (the 7.8 skill). The result is not significant (p ≈ 0.47), the opposite of the handout's Taco Tongue test. Item 2 is 2021 FRQ Q5 cut to part (c) (parts (a) and (b) are Unit 1 and 3 skills): three independent random samples and one variable, so the answer is homogeneity, the contrast with item 1. Two pages (one sheet): item 1 needs the front page to write the test.
+
+  **Scoring notes.** Item 1 (1999 guideline): four parts, each E/P/I: hypotheses in context; the test named with expected counts checked; $χ^2$ and p-value (a rejection region, 5.99 at 0.05, is fine); the conclusion linked to the test result. Item 2 (2021 guideline, part (c) as one E/P/I): homogeneity by name, equal-proportion hypotheses with "at least two differ", and the parameter and cities in context. Credit any valid wording. Score the statistics, not grammar or spelling.

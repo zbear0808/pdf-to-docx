@@ -1,0 +1,86 @@
+# Lesson 7.7 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/7.7 Homework/bank/.
+# Plan: _temp/specs/7.7 Homework/requirements.md.
+id: '7.7 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.7 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2015P-Q5 (c), mc-2013P-Q37, frq-2015P-Q5 (a)'
+targets:
+  - id: 7.7-a
+    understand: 'power is the probability that the test rejects H0 when a specific alternative value is true'
+    able_to: 'interpret the power of a hypothesis test in context'
+    standard: 'AP CED UNC-5'
+  - id: 7.7-b
+    understand: 'power goes up with a larger sample size, a larger α, and a true value farther from the null value'
+    able_to: 'identify ways to increase the power of a hypothesis test'
+    standard: 'AP CED UNC-5'
+  - id: 7.6-a
+    able_to: 'describe a Type I and a Type II error in context'
+    standard: 'AP CED UNC-5'
+
+sections:
+  - kind: plain
+    items:
+      - id: q1
+        target: 7.7-a
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2015 AP Statistics Practice Exam FRQ Q5(c), bank frq-2015P-Q5'
+        prompt:
+          - 'A company manufactures and markets a traditional type of disposable coffee cup that is used in many fast food restaurants. The company has created a new cup that it believes insulates better than the traditional cup. To investigate whether the new cup insulates better, the company plans to conduct a study. In the study, a random sample of cups for each of the two types will be selected. In each sample, each cup will be filled with the same amount of coffee that has been heated to 150 degrees Fahrenheit (°F). The amount of time (in minutes) it takes for the coffee to cool to 100 °F will be measured for each cup.'
+          - 'The hypotheses that the company will test are shown below, where $μ_N$ is the true mean time it takes coffee to cool from 150 °F to 100 °F in the new cup and $μ_T$ is the true mean time it takes coffee to cool from 150 °F to 100 °F in the traditional cup.'
+          - '$H_0: μ_N = μ_T$'
+          - '$H_a: μ_N > μ_T$'
+          - 'The marketing department in the company has suggested that a 2-minute increase in the time it takes the coffee to cool from 150 °F to 100 °F would be a noticeable improvement to customers. Suppose the company statistician estimates that the power of the appropriate significance test is 0.88 when the true mean cooling time for the new cups is 2 minutes greater than the true mean cooling time for the traditional cups. Interpret the value of 0.88 in the context of the study.'
+        work: 1.4
+        answer:
+          - 'If the true mean cooling time for the new cups is 2 minutes greater than for the traditional cups, there is a 0.88 probability that the test will correctly reject $H_0$ and conclude that the new cup keeps coffee hot longer on average.'
+          - 'Full credit needs: a probability of rejecting $H_0$, given that $H_0$ is false, and the 2-minute increase (without the 2 minutes: P). Common error: "0.88 is the probability that the new cup is better" or leaving out the 2-minute condition.'
+          - 'Source: 2015 AP Statistics Practice Exam FRQ Q5(c).'
+
+      - target: 7.7-b
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2013 AP Statistics Practice Exam MC Q37, bank mc-2013P-Q37'
+        prompt: 'A university will add fruit juice vending machines to its classroom buildings if the student body president is convinced that more than 20 percent of the students will use them. A random sample of $n$ students will be selected and asked whether or not they would use the vending machines. A large-sample test for proportions at the significance level of $\alpha = 0.05$ will be performed. The null hypothesis that the proportion of all students who would use the vending machines is 20 percent will be tested against the alternative that more than 20 percent of all students would use them. For which of the following situations would the power of the test be highest?'
+        choices:
+          - 'The sample size is $n = 750$, and 20 percent of all students use the vending machines.'
+          - 'The sample size is $n = 750$, and 25 percent of all students use the vending machines.'
+          - 'The sample size is $n = 1,000$, and 25 percent of all students use the vending machines.'
+          - 'The sample size is $n = 500$, and 50 percent of all students use the vending machines.'
+          - 'The sample size is $n = 1,000$, and 50 percent of all students use the vending machines.'
+        key: E
+        answer:
+          - 'Power goes up with a larger sample size and with a true proportion farther from the null value 0.20. (E) has the largest n and the largest distance (0.50 − 0.20 = 0.30).'
+          - 'Common error: (C), looking only at n. Source: 2013 AP Statistics Practice Exam MC Q37.'
+        distractors:
+          A: 'true p equals the null value, so H0 is true and the power is only α'
+          B: 'smaller n and true p close to 0.20'
+          C: 'looked only at n; 0.25 is close to the null value'
+          D: 'right distance from 0.20, but a smaller n than (E)'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 7.6-a
+        type: cr
+        demand: pwc
+        minutes: 2
+        scoring: epi
+        source: '2015 AP Statistics Practice Exam FRQ Q5(a), bank frq-2015P-Q5'
+        prompt: 'Describe a Type II error in the context of the study in {ref:q1}.'
+        work: 1.0
+        answer:
+          - 'The company does not find convincing evidence that the new cup has a greater mean cooling time than the traditional cup, when in fact the new cup does insulate better on average.'
+          - 'Full credit needs: fail to reject $H_0$ when $H_a$ is true, in context, with "mean" or "on average". Without the mean: P. Common error: describing a Type I error, or "accept $H_0$". Source: 2015 AP Statistics Practice Exam FRQ Q5(a).'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 7.7 target, plus one optional review item (7.6-a). Item 1 is the 2015 Practice FRQ Q5 stem with part (c) only; no givens are needed because the prompt gives the power (0.88) and the alternative (2 minutes). The context is a difference in means, which Unit 7 hasn't done yet; reading power doesn't need any mean procedures. Item 2 (2013 Practice MC Q37) is a test for a proportion: it changes n and the true p together, one step past the handout CYU (c), which changed α and n one at a time. The review is part (a) of the same FRQ, so it adds no reading.
+
+  **Scoring notes.** Items 1 and 3 use the College Board E/P/I criteria (the "Full credit needs:" line is E). Credit any valid wording. Score the statistics, not grammar or spelling.

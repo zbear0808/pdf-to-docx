@@ -1,0 +1,88 @@
+# Lesson 6.1 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/6.1 Homework/bank/.
+# Plan: _temp/specs/6.1 Homework/requirements.md.
+id: '6.1 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 6.1 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2015-Q2 (a-i), frq-2022-Q4 (a), mc-2019P-Q18'
+targets:
+  - id: 6.1-a
+    understand: 'a confidence interval is point estimate ± margin of error'
+    able_to: 'use a point estimate and a margin of error to construct a confidence interval'
+    standard: 'AP CED UNC-3'
+  - id: 6.1-b
+    understand: 'the interval gives the plausible values for the population parameter'
+    able_to: 'interpret a confidence interval in context'
+    standard: 'AP CED UNC-3'
+  - id: 5.3-a
+    able_to: 'describe the shape, center, and variability of the sampling distribution of p̂'
+    standard: 'AP CED UNC-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 6.1-a
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2015 AP Statistics FRQ Q2(a)(i), bank frq-2015-Q2'
+        prompt:
+          - 'To increase business, the owner of a restaurant is running a promotion in which a customer’s bill can be randomly selected to receive a discount. When a customer’s bill is printed, a program in the cash register randomly determines whether the customer will receive a discount on the bill. The program was written to generate a discount with a probability of 0.2, that is, giving 20 percent of the bills a discount in the long run. However, the owner is concerned that the program has a mistake that results in the program not generating the intended long-run proportion of 0.2.'
+          - 'The owner selected a random sample of bills and found that only 15 percent of them received discounts. A confidence interval for $p$, the proportion of bills that will receive a discount in the long run, is $0.15 \pm 0.06$. All conditions for inference were met.'
+          - 'Consider the confidence interval $0.15 \pm 0.06$. Does the confidence interval provide convincing statistical evidence that the program is not working as intended? Justify your answer.'
+        work: 1.4
+        answer:
+          - '**No.** $0.15 \pm 0.06$ gives (0.09, 0.21), which contains 0.20, so 0.20 is a plausible value. The interval does not give convincing evidence that the program is not working as intended.'
+          - 'Full credit needs: 0.20 is in the interval, so not convincing evidence. Common error: "0.15 isn’t 0.20, so it’s broken", or arguing from 0.20 being near the edge (scores I).'
+          - 'Source: 2015 AP Statistics FRQ Q2(a)(i).'
+
+      - target: 6.1-b
+        type: cr
+        demand: pwc
+        minutes: 4
+        scoring: epi
+        source: '2022 AP Statistics FRQ Q4(a), bank frq-2022-Q4; margin of error from the 2022 scoring guideline'
+        prompt:
+          - 'A survey conducted by a national research center asked a random sample of 920 teenagers in the United States how often they use a video streaming service. From the sample, 59% answered that they use a video streaming service every day.'
+          # in parentheses so check's drawing-verb rule doesn't read "Construct" as a drawing task (GAP in changes.md)
+          - 'Given: All conditions for inference are met, and the margin of error for a 95% confidence interval is 0.032.'
+          - 'Construct and interpret a 95% confidence interval for the proportion of all teenagers in the United States who would respond that they use a video streaming service every day.'
+        work: 1.6
+        answer:
+          - '$0.59 \pm 0.032$ gives (0.558, 0.622). We are 95% confident that the interval from 0.558 to 0.622 captures the true proportion of all U.S. teenagers who would respond that they use a video streaming service every day.'
+          - 'Full credit needs: "95% confident", both endpoints, and the population (all U.S. teens, not the 920 sampled). Common error: "a 95% chance that the proportion is in the interval" scores I.'
+          - 'Source: 2022 AP Statistics FRQ Q4(a); margin of error from the scoring guideline.'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 5.3-a
+        type: sr
+        demand: pwoc
+        minutes: 2
+        source: '2019 AP Statistics Practice Exam MC Q18, bank mc-2019P-Q18'
+        prompt: 'According to data from the United States Elections Project, only 36 percent of eligible voters voted in the 2014 elections. For random samples of size 40, which of the following best describes the sampling distribution of $\hat{p}$, the sample proportion of people who voted in the 2014 elections?'
+        choices:
+          - 'The sampling distribution is skewed to the left, with mean 0.36 and standard deviation 0.076.'
+          - 'The sampling distribution is skewed to the right, with mean 0.64 and standard deviation 0.006.'
+          - 'The sampling distribution is approximately normal, with mean 0.36 and standard deviation 0.076.'
+          - 'The sampling distribution is approximately normal, with mean 0.36 and standard deviation 0.006.'
+          - 'The sampling distribution is approximately normal, with mean 0.64 and standard deviation 0.076.'
+        key: C
+        answer:
+          - '$np = 14.4$ and $n(1-p) = 25.6$ are both at least 10, so the shape is approximately normal.'
+          - 'Mean $= p = 0.36$ and SD $= \sqrt{0.36(0.64)/40} \approx 0.076$. Source: 2019 AP Statistics Practice Exam MC Q18.'
+        distractors:
+          A: 'right center and SD, but missed that both expected counts are at least 10'
+          B: 'used 1 − p for the mean and left out the square root'
+          D: 'left out the square root: 0.36(0.64)/40 = 0.006'
+          E: 'used 1 − p = 0.64 for the mean'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 6.1 target, plus one optional review item (5.3-a) that sets up the standard error in 6.3. Item 1 is 2015 FRQ Q2 cut to part (a)(i). Item 2 is 2022 FRQ Q4 cut to part (a), with one printed "Given:" line (conditions met, margin of error 0.032 from the scoring guideline), because the formula and condition checks are Lesson 6.3-6.4 skills. With the margin of error given, "construct" is point estimate ± margin of error, today's skill.
+
+  **Scoring notes.** Items 1 and 2 use the College Board E/P/I criteria (the "Full credit needs:" line is E). Credit any valid method. Score the statistics, not grammar or spelling.

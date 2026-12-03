@@ -1,0 +1,86 @@
+# Lesson 6.5 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/6.5 Homework/bank/.
+# Plan: _temp/specs/6.5 Homework/requirements.md.
+id: '6.5 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 6.5 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2006B-Q2 (a, b), mc-2008P-Q23'
+targets:
+  - id: 6.5-a
+    understand: 'a two-sample z-interval for p1 − p2 follows the same 5Cs, with both samples checked'
+    able_to: 'use the 5C method to construct and interpret a confidence interval for a difference in population proportions, p1 − p2'
+    standard: 'AP CED UNC-4'
+  - id: 6.5-b
+    understand: 'an interval for p1 − p2 that contains 0 makes "no difference" plausible'
+    able_to: 'use a confidence interval for p1 − p2 to evaluate a claim'
+    standard: 'AP CED UNC-4'
+  - id: 6.4-b
+    able_to: 'determine the sample size needed for a given margin of error'
+    standard: 'AP CED UNC-4'
+
+sections:
+  - kind: plain
+    items:
+      - target: 6.5-a
+        type: cr
+        demand: pwc
+        minutes: 11
+        scoring: epi
+        source: '2006 AP Statistics FRQ Form B Q2(a)-(b), bank frq-2006B-Q2'
+        prompt: 'A large company has two shifts: a day shift and a night shift. Parts produced by the two shifts must meet the same specifications. The manager of the company believes that there is a difference in the proportions of parts produced within specifications by the two shifts. To investigate this belief, random samples of parts that were produced on each of these shifts were selected. For the day shift, 188 of its 200 selected parts met specifications. For the night shift, 180 of its 200 selected parts met specifications.'
+        parts:
+          - label: 'a.'
+            target: 6.5-a
+            type: cr
+            demand: pwc
+            prompt: 'Use a 96 percent confidence interval to estimate the difference in the proportions of parts produced within specifications by the two shifts.'
+            work: 4.3
+            answer:
+              - 'Choose: two-sample z-interval for $p_D - p_N$, the difference (day minus night) in the proportions of all parts produced within specifications, 96% confidence.'
+              - 'Check: independent random samples from the two shifts; 188, 12, 180 and 20 are all at least 10; 200 parts is less than 10% of each shift’s production.'
+              - 'Calculate: $\hat{p}_D = 0.94$, $\hat{p}_N = 0.90$, $z^* = 2.054$; $(0.94 - 0.90) \pm 2.054\sqrt{\frac{0.94(0.06)}{200} + \frac{0.90(0.10)}{200}} = 0.04 \pm 0.056$, or (−0.016, 0.096).'
+              - 'Conclude: We are 96% confident that the interval from −0.016 to 0.096 captures the difference (day minus night) in the proportions of all parts produced within specifications.'
+              - 'Full credit needs: the procedure (name or formula) with independence and both samples’ counts checked; the interval; the interpretation in context. Common error: $z^* = 1.96$ for 96%, giving (−0.013, 0.093). Source: 2006 FRQ Form B Q2(a).'
+          - label: 'b.'
+            target: 6.5-b
+            type: cr
+            demand: pwc
+            prompt: 'Based only on this confidence interval, do you think that the difference in the proportions of parts produced within specifications by the two shifts is significantly different from 0? Justify your answer.'
+            work: 1.4
+            answer:
+              - 'No. The 96% interval contains 0 (−, +), so 0 is a plausible value for $p_D - p_N$. The data don’t give convincing evidence of a difference, so they don’t support the manager’s belief.'
+              - 'Full credit needs: 0 is in the interval, linked to the 96% level, and a conclusion about the manager’s belief. Common error: "no, 0 is in the interval" with no link or context (I). Source: 2006 FRQ Form B Q2(b).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 6.4-b
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2008 AP Statistics Practice Exam MC Q23, bank mc-2008P-Q23'
+        prompt: 'A marketing company wants to estimate the proportion of consumers in a certain region of the country who would react favorably to a new marketing campaign. Further, the company wants the estimate to have a margin of error of no more than 5 percent with 90 percent confidence. Of the following, which is closest to the minimum number of consumers needed to obtain the estimate with the desired precision?'
+        choices:
+          - '136'
+          - '271'
+          - '385'
+          - '542'
+          - '769'
+        choice_cols: 5
+        work: 0.6
+        key: B
+        answer:
+          - 'No prior estimate, so use 0.5: $1.645\sqrt{\frac{0.5(0.5)}{n}} \le 0.05$ gives $n \ge 270.6$, so 271. Common error: (C), 1.96. Source: 2008 Practice Exam MC Q23.'
+        distractors:
+          A: 'too small: its margin of error is about 0.07'
+          C: 'used 1.96 (95% confidence)'
+          D: 'used 0.5 instead of 0.5(0.5) for p(1 − p)'
+          E: 'used 0.5 instead of 0.5(0.5) and 1.96'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One FRQ covers both Lesson 6.5 targets: 2006 Form B Q2, part (a) (6.5-a, the full two-sample 5C at 96%) and part (b) (6.5-b, judge the manager's belief from that interval). They print as parts of one item because (b) says "Based only on this confidence interval"; (b) follows from the student's own interval, as on the AP exam, so no interval is printed. The only wording change: the stem's em dash prints as a colon. The review (6.4-b) is a sample size at 90% with no prior estimate. One page, with about 4.3 in for the five Cs in (a).
+
+  **Scoring notes.** Item 1 uses the College Board scoring (2006B: three steps for (a), procedure + conditions, mechanics, interpretation; (b) needs 0 in the interval linked to 96% and a conclusion about the belief). Credit (b) that follows correctly from a wrong interval in (a). Credit any valid method, including calculator output with the procedure named. Score the statistics, not grammar or spelling.

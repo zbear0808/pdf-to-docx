@@ -1,0 +1,93 @@
+# Lesson 7.1 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/7.1 Homework/bank/.
+# Plan: _temp/specs/7.1 Homework/requirements.md.
+id: '7.1 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.1 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): mc-2002MC-Q02, frq-2012-Q5 (b), mc-2015P-Q37'
+targets:
+  - id: 7.1-a
+    understand: 'the null hypothesis states the null value as an equality, and the alternative is the direction the researcher suspects'
+    able_to: 'write hypotheses for a hypothesis test for a population proportion, p'
+    standard: 'AP CED VAR-6'
+  - id: 7.1-b
+    understand: 'a small p-value means the result would be unusual if the null hypothesis were true'
+    able_to: 'interpret a p-value and make a conclusion for a hypothesis test for p'
+    standard: 'AP CED DAT-3'
+  - id: 5.3-b
+    able_to: 'find and interpret probabilities involving the sampling distribution of $\hat{p}$'
+    standard: 'AP CED UNC-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 7.1-a
+        type: sr
+        demand: pwoc
+        minutes: 1
+        source: '2002 AP Statistics released MC Q2, bank mc-2002MC-Q02'
+        prompt: 'A manufacturer of balloons claims that $p$, the proportion of its balloons that burst when inflated to a diameter of up to 12 inches, is no more than 0.05. Some customers have complained that the balloons are bursting more frequently. If the customers want to conduct an experiment to test the manufacturer’s claim, which of the following hypotheses would be appropriate?'
+        choices:
+          - '$H_0: p \neq 0.05$, $H_a: p = 0.05$'
+          - '$H_0: p = 0.05$, $H_a: p > 0.05$'
+          - '$H_0: p = 0.05$, $H_a: p \neq 0.05$'
+          - '$H_0: p = 0.05$, $H_a: p < 0.05$'
+          - '$H_0: p < 0.05$, $H_a: p = 0.05$'
+        choice_cols: 2
+        key: B
+        answer:
+          - '$H_0$ is the claim as an equality; the customers suspect more bursting, so $H_a: p > 0.05$. Source: 2002 released MC Q2.'
+        distractors:
+          A: 'put the equality in the alternative'
+          C: 'two-sided, but the customers suspect one direction (more often)'
+          D: 'wrong direction: the complaint is about bursting more often'
+          E: 'put the equality in the alternative and an inequality in the null'
+
+      - target: 7.1-b
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2012 AP Statistics FRQ Q5(b), bank frq-2012-Q5'
+        prompt:
+          - 'A recent report stated that less than 35 percent of the adult residents in a certain city will be able to pass a physical fitness test. Consequently, the city’s Recreation Department is trying to convince the City Council to fund more physical fitness programs. The council is facing budget constraints and is skeptical of the report. The council will fund more physical fitness programs only if the Recreation Department can provide convincing evidence that the report is true.'
+          - 'The Recreation Department plans to collect data from a sample of 185 adult residents in the city. A test of significance will be conducted at a significance level of $\alpha = 0.05$ for the following hypotheses.'
+          - '$H_0: p = 0.35$, $H_a: p < 0.35$, where $p$ is the proportion of adult residents in the city who are able to pass the physical fitness test.'
+          - 'The Recreation Department recruits 185 adult residents who volunteer to take the physical fitness test. The test is passed by 77 of the 185 volunteers, resulting in a $p$-value of 0.97 for the hypotheses stated above. If it was reasonable to conduct a test of significance for the hypotheses stated above using the data collected from the 185 volunteers, what would the $p$-value of 0.97 lead you to conclude?'
+        work: 1.4
+        answer:
+          - 'Because 0.97 > 0.05, we fail to reject $H_0$. We do not have convincing statistical evidence that the proportion of all adult residents in the city who can pass the test is less than 0.35 ($\hat{p} = 0.416$ is on the wrong side of 0.35).'
+          - 'Full credit needs: p-value linked to the decision, context, and no evidence for $H_a$. Common error: "the proportion is 0.35" (accepts $H_0$). Source: 2012 FRQ Q5(b).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 5.3-b
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2015 AP Statistics Practice Exam MC Q37, bank mc-2015P-Q37'
+        prompt: 'According to government data, 22 percent of children in the United States under the age of 6 years live in households with incomes that are classified at a particular income level. A simple random sample of 300 children in the United States under the age of 6 years was selected for a study of learning in early childhood. If the government data are correct, which of the following best approximates the probability that at least 27 percent of the children in the sample live in households that are classified at the particular income level? (Note: $z$ represents a standard normal random variable.)'
+        choices:
+          - '$P\left(z > \dfrac{0.27 - 0.22}{\sqrt{\dfrac{(0.50)(0.50)}{300}}}\right)$'
+          - '$P\left(z > \dfrac{0.27 - 0.22}{\sqrt{\dfrac{(0.22)(0.78)}{300}}}\right)$'
+          - '$P\left(z > \dfrac{0.27 - 0.22}{\sqrt{\dfrac{(0.27)(0.73)}{300}}}\right)$'
+          - '$P\left(z > \dfrac{0.22 - 0.27}{\sqrt{\dfrac{(0.22)(0.78)}{300}}}\right)$'
+          - '$P\left(z > \dfrac{0.22 - 0.27}{\sqrt{(0.27)(0.73)}}\right)$'
+        choice_cols: 3
+        key: B
+        answer:
+          - 'The SD uses the claimed $p = 0.22$, not 0.27: $z \approx 2.09$, probability about 0.018. Source: 2015 Practice Exam MC Q37.'
+        distractors:
+          A: 'used 0.5 for p in the SD'
+          C: 'used the sample value 0.27 in the SD instead of the claimed 0.22'
+          D: 'subtracted in the wrong order, which gives the left side of the curve'
+          E: 'wrong order, SD from 0.27, and no division by n'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 7.1 target, plus one optional review item (5.3-b). Item 1 is 2002 MC Q2. The CR choice for hypotheses, 2003 FRQ Q2(a), is used by 7.6 Homework, so this target gets the released MC item. Item 2 is 2012 FRQ Q5 cut to part (b), with the stem and hypotheses as printed; parts (a) (Type II error) and (c) (volunteer flaw) are cut. The large p-value comes from a sample result on the wrong side of $H_a$ (0.416 > 0.35), a case the handout doesn't show. The review is the Lesson 5.3 normal calculation that becomes the p-value in Lesson 7.2.
+
+  **Scoring notes.** Item 2 uses the College Board E/P/I criteria (the "Full credit needs:" line is E; two of the three parts is P). A correct interpretation of the p-value also counts as the link to the decision. Credit any valid wording. Score the statistics, not grammar or spelling.

@@ -1,0 +1,88 @@
+# Lesson 6.4 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/6.4 Homework/bank/.
+# Plan: _temp/specs/6.4 Homework/requirements.md.
+id: '6.4 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 6.4 homework'
+numbering: auto
+max_pages: 2   # one sheet, double-sided: item 1's full 5C needs the room (teacher's two-page rule)
+source: 'AP item bank (stats-archive/bank): frq-2017-Q2 (a), frq-2005-Q5 (b), mc-2019P-Q14'
+targets:
+  - id: 6.4-a
+    understand: 'a complete interval names the procedure, checks conditions, calculates, and concludes in context (the 5Cs)'
+    able_to: 'use the 5C method to construct and interpret a confidence interval for a population proportion, p'
+    standard: 'AP CED UNC-4'
+  - id: 6.4-b
+    understand: 'the margin of error formula can be solved for n before collecting data, then rounded up'
+    able_to: 'determine the sample size needed for a given margin of error'
+    standard: 'AP CED UNC-4'
+  - id: 6.2-b
+    able_to: 'describe how the margin of error is affected by the confidence level and the sample size'
+    standard: 'AP CED UNC-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 6.4-a
+        type: cr
+        demand: pwc
+        minutes: 8
+        scoring: epi
+        source: '2017 AP Statistics FRQ Q2(a), bank frq-2017-Q2'
+        prompt:
+          - 'The manager of a local fast-food restaurant is concerned about customers who ask for a water cup when placing an order but fill the cup with a soft drink from the beverage fountain instead of filling the cup with water. The manager selected a random sample of 80 customers who asked for a water cup when placing an order and found that 23 of those customers filled the cup with a soft drink from the beverage fountain.'
+          - 'Construct and interpret a 95% confidence interval for the proportion of all customers who, having asked for a water cup when placing an order, will fill the cup with a soft drink from the beverage fountain.'
+        work: 4.2
+        answer:
+          - 'Classify/choose: one categorical variable, a random sample; one-sample z-interval for p, the proportion of all water-cup customers who fill the cup with a soft drink, 95% confidence.'
+          - 'Check: random sample (stated); $n\hat{p} = 23 \ge 10$ and $n(1-\hat{p}) = 57 \ge 10$; 80 is less than 10% of all such customers.'
+          - 'Calculate: $\hat{p} = 23/80 = 0.2875$; $0.2875 \pm 1.96\sqrt{\frac{0.2875(0.7125)}{80}} = 0.2875 \pm 0.0992$, or (0.188, 0.387).'
+          - 'Conclude: We are 95% confident that the interval from 0.188 to 0.387 captures the proportion of all customers who ask for a water cup and then fill it with a soft drink.'
+          - 'Full credit needs: procedure (name or formula) + random + Large Counts with the numbers 23 and 57; the correct interval; the interpretation (population, 95% confident, context). Common error: adding "n ≥ 30" (at most P), or interpreting for the 80 sampled customers (I). Source: 2017 FRQ Q2(a).'
+
+      - target: 6.4-b
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2005 AP Statistics FRQ Q5(b), bank frq-2005-Q5'
+        prompt:
+          - 'A survey will be conducted to examine the educational level of adult heads of households in the United States. Each respondent in the survey will be placed into one of the following two categories:'
+          - '- Does not have a high school diploma'
+          - '- Has a high school diploma'
+          - 'The survey will be conducted using a telephone interview. Random-digit dialing will be used to select the sample.'
+          - 'A pilot survey indicated that about 22 percent of the population of adult heads of households do not have a high school diploma. Using this information, how many respondents should be obtained if the goal of the survey is to estimate the proportion of the population who do not have a high school diploma to within 0.03 with 95 percent confidence? Justify your answer.'
+        work: 1.6
+        answer:
+          - '$0.03 = 1.96\sqrt{\frac{0.22(0.78)}{n}}$, so $n = 0.22(0.78)(1.96/0.03)^2 = 732.4$. Round up: 733 respondents.'
+          - 'Full credit needs: $z^* = 1.96$, ME 0.03, p = 0.22 (0.5 is also E: 1,068), work shown, rounded up. Common error: rounding down to 732. Source: 2005 FRQ Q5(b).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 6.2-b
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2019 AP Statistics Practice Exam MC Q14, bank mc-2019P-Q14'
+        prompt: 'A biologist studying trees constructed the confidence interval (0.14, 0.20) to estimate the proportion of trees in a large forest that are dead but still standing. Using the same confidence level, the interval was later revised because the sample proportion had been miscalculated. The correct sample proportion was 0.27. Which of the following statements about the revised interval based on the correct sample proportion is true?'
+        choices:
+          - 'The revised interval is narrower than the original interval because the correct sample proportion is farther from 0.5 than the miscalculated proportion is.'
+          - 'The revised interval is narrower than the original interval because the correct sample proportion is closer to 0.5 than the miscalculated proportion is.'
+          - 'The revised interval is wider than the original interval because the correct sample proportion is farther from 0.5 than the miscalculated proportion is.'
+          - 'The revised interval is wider than the original interval because the correct sample proportion is closer to 0.5 than the miscalculated proportion is.'
+          - 'The revised interval has the same width as the original interval.'
+        key: D
+        answer:
+          - 'Same $z^*$ and n; $\hat{p}(1-\hat{p})$ grows from 0.141 to 0.197 (largest at 0.5, the conservative guess), so it is wider. Source: 2019 Practice Exam MC Q14.'
+        distractors:
+          A: '0.27 is closer to 0.5 than 0.17, not farther'
+          B: 'closer to 0.5 makes the interval wider, not narrower'
+          C: 'wider is right, but the reason is backwards'
+          E: 'thinks the width does not depend on p̂'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 6.4 target, plus one optional review item (6.2-b). Item 1 is 2017 FRQ Q2 cut to part (a), with nothing given: all five Cs are the target (6.3 Homework gave the conditions; here students check them). Item 2 is 2005 FRQ Q5 cut to part (b); the stem prints because part (b) uses its categories. Item 1 prints "95%" where the exam says "95 percent" (a builder check reads "construct ... 95 percent" as drawing). Two pages, one sheet: item 1 gets about 4 in for the five Cs, so the optional review goes on the back. The review shows why 0.5 is the conservative guess: $\hat{p}(1-\hat{p})$ is largest there.
+
+  **Scoring notes.** Items 1 and 2 use the College Board E/P/I criteria (2017: sections for procedure + conditions, the interval, the interpretation; 2005: the sample size with work, rounded up). Credit any valid method, including calculator output with the procedure named and conditions checked. Score the statistics, not grammar or spelling.

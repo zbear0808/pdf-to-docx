@@ -1,0 +1,70 @@
+# Lesson 7.6 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/7.6 Homework/bank/.
+# Plan: _temp/specs/7.6 Homework/requirements.md.
+id: '7.6 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 7.6 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2003-Q2 (b), mc-2019P-Q34'
+targets:
+  - id: 7.6-a
+    understand: 'a Type I error rejects a true H0 and a Type II error fails to reject a false H0, and each has its own real-world cost'
+    able_to: 'describe a Type I and Type II error in context and explain the possible consequences of each'
+    standard: 'AP CED UNC-5'
+  - id: 7.5-a
+    able_to: 'use the 5C method to perform a hypothesis test for p1 − p2'
+    standard: 'AP CED DAT-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 7.6-a
+        type: cr
+        demand: pwc
+        minutes: 5
+        scoring: epi
+        source: '2003 AP Statistics FRQ Q2(b), bank frq-2003-Q2; hypotheses from the 2003 scoring guideline, part (a)'
+        prompt:
+          - 'When a law firm represents a group of people in a class action lawsuit and wins that lawsuit, the firm receives a percentage of the group’s monetary settlement. That settlement amount is based on the total number of people in the group—the larger the group and the larger the settlement, the more money the firm will receive.'
+          - 'A law firm is trying to decide whether to represent car owners in a class action lawsuit against the manufacturer of a certain make and model for a particular defect. If 5 percent or less of the cars of this make and model have the defect, the firm will not recover its expenses. Therefore, the firm will handle the lawsuit only if it is convinced that more than 5 percent of cars of this make and model have the defect. The firm plans to take a random sample of 1,000 people who bought this car and ask them if they experienced this defect in their cars.'
+          - 'Given: $p$ = the proportion of all cars of this make and model that have the defect. $H_0: p = 0.05$ and $H_a: p > 0.05$.'
+          - 'In the context of this situation, describe Type I and Type II errors and describe the consequences of each of these for the law firm.'
+        work: 3.0
+        answer:
+          - 'Type I error: the firm concludes that more than 5% of these cars have the defect (rejects $H_0$) when really 5% or less do. Consequence: the firm takes the case and does not recover its expenses, a loss.'
+          - 'Type II error: the firm is not convinced that more than 5% have the defect (fails to reject $H_0$) when really more than 5% do. Consequence: the firm turns down the case and misses a chance to make money.'
+          - 'Full credit needs: both errors in context and matching the hypotheses (reversed or no context is P), and a money consequence for each that matches its error (only "takes / doesn’t take the case" is P). Common error: swapping the two errors, or "reject $H_0$ when it is true" with no context. Source: 2003 AP Statistics FRQ Q2(b).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 7.5-a
+        type: sr
+        demand: pwc
+        minutes: 5
+        source: '2019 AP Statistics Practice Exam MC Q34, bank mc-2019P-Q34'
+        prompt: 'A group of 80 people who had been diagnosed as prediabetic because of high blood glucose levels volunteered to participate in a study designed to investigate the use of cinnamon to reduce blood glucose to a normal level. Of the 80 people, 40 were randomly assigned to take a cinnamon tablet each day and the other 40 were assigned to take a placebo each day. The people did not know which tablet they were taking. Their blood glucose levels were measured at the end of one month. The results showed that 14 people in the cinnamon group and 10 people in the placebo group had normal blood glucose levels. For people similar to those in the study, do the data provide convincing statistical evidence that the proportion who would be classified as normal after one month of taking cinnamon is greater than the proportion who would be classified as normal after one month of not taking cinnamon?'
+        choices:
+          - 'No conclusion can be made about the use of cinnamon because the people in the study were volunteers.'
+          - 'There is convincing statistical evidence at the level of 0.01.'
+          - 'There is convincing statistical evidence at the level of 0.05 but not at the level of 0.01.'
+          - 'There is convincing statistical evidence at the level of 0.10 but not at the level of 0.05.'
+          - 'There is not convincing statistical evidence at any reasonable significance level.'
+        work: 0.9
+        key: E
+        answer:
+          - 'Two-sample z-test for $p_1 - p_2$ (cinnamon − placebo), $H_a: p_1 - p_2 > 0$.'
+          - '$\hat{p}_1 = 14/40 = 0.35$, $\hat{p}_2 = 10/40 = 0.25$, $\hat{p}_c = 24/80 = 0.30$.'
+          - '$z \approx 0.98$, p-value ≈ 0.16, which is above 0.10, 0.05, and 0.01. Source: 2019 AP Statistics Practice Exam MC Q34.'
+        distractors:
+          A: 'thinks volunteers rule out any conclusion; random assignment still supports cause and effect for people like these'
+          B: 'took the 0.35 vs 0.25 gap in sample proportions as convincing without the test'
+          C: 'a computation slip that gives a p-value between 0.01 and 0.05'
+          D: 'a slip that gives a p-value between 0.05 and 0.10, or reads 0.16 as below 0.10'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). Item 1 is 2003 FRQ Q2 cut to part (b), which asks for exactly the Lesson 7.6 target: both errors in context and the consequence of each. Part (a) (parameter and hypotheses) is printed as one Given line, taken from the 2003 scoring guideline, so the errors are described against the same hypotheses the scoring uses. The stem keeps its original dash ("group—the larger"), word for word. The optional review (7.5-a) is the cinnamon two-sample z-test from the 2019 Practice Exam; a calculator 2-PropZTest is fine.
+
+  **Scoring notes.** Item 1 is scored as two components with the College Board E/P/I criteria (definitions in context; consequences). Credit any valid wording. Score the statistics, not grammar or spelling.
