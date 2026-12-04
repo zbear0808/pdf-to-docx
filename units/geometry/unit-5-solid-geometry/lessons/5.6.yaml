@@ -1,71 +1,225 @@
-# Lesson 5.6 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.6'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.6'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Scaling solids'
+notes_title: 'Scaling solids'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  When a solid is dilated with scale factor $k$, what happens to its surface area and its volume?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 6 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'A dilation with scale factor $k$ multiplies every edge of a solid by $k$, so the surface area is multiplied by $k^2$ and the volume by $k \cdot k \cdot k = k^3$. Any solid can be filled with small cubes, so this is true for every solid.'
+    able_to: 'Find the surface area and volume of a dilated solid from the original values and $k$, and explain why the volume is multiplied by $k^3$.'
+    standard: 'G-SRT.A.1b, G-GMD.A.3'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: cubes
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt:
+          - 'Find the volume of each cube: A-C in cubic meters, D in cubic centimeters. The cubes are not drawn to scale.'
+          - 'Volume of a cube: $V = s \cdot s \cdot s = s^3$'
+        figure: '5.6_warmup'
+        fig_w: 2.7
+        fill:
+          - ['A:', '1']
+          - ['B:', '8']
+          - ['C:', '64']
+          - ['D:', '$\frac{1}{8}$']
+        fill_cols: 2
+        box_w: 0.9
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: sa
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.6_example'
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'A cube has edges of length 1. Its surface area is 6 square units. The cube is dilated with scale factor $k$. The picture shows $k = 2$.'
+        figure: '5.6_cube2'
+        fig_w: 1.0
+        table:
+          header: ['Scale factor', '2', '3', '$k$']
+          row_label: 'Surface area'
+          answers: ['24', '54', '$6k^2$']
+
   - kind: partner
+    target: LT1
     items:
-      - minutes: 11
+      - id: vol
+        minutes: 3
         target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
+        type: cr
+        demand: pwc
+        prompt: 'The same cube has volume 1 cubic unit.'
+        table:
+          header: ['Scale factor', '2', '3', '$k$']
+          row_label: 'Volume'
+          answers: ['8', '27', '$k^3$']
+      - id: prism
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'This prism has volume 60 cubic units and surface area 94 square units. It is dilated with scale factor 3.'
+        figure: '5.6_prism'
+        fig_w: 1.3
+        table:
+          header: ['Scale factor 3', 'Volume', 'Volume multiplied by', 'Surface area', 'Surface area multiplied by']
+          row_label: 'Image'
+          answers: ['1,620', '27', '846', '9']
+      - id: blocks
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: dm
+        prompt:
+          - 'Any solid can be filled with small cubes, like this one. The solid is dilated with scale factor $k$, so each small cube is dilated too.'
+          - 'Explain why the volume of the solid is multiplied by $k^3$.'
+          - '*Optional start:* Each small cube ...'
+        figure: '5.6_blocks'
+        fig_w: 1.1
+        box: 0.9
+        answer: '... has its edges multiplied by $k$, so its volume is multiplied by $k \cdot k \cdot k = k^3$. The small cubes make up the solid, so the solid''s volume is multiplied by $k^3$ too.'
+
+  - kind: notes
+
   - kind: apply
+    target: LT1
     items:
-      - minutes: 5
+      - id: cubicft
+        minutes: 2
         target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'A cube with 1-inch edges has volume 1 cubic inch. A cubic foot is a dilation of this cube with scale factor 12. How many cubic inches are in a cubic foot?'
+        work: 2.2
+        answer: '$1 \cdot 12^3 = 1{,}728$ cubic inches.'
+      - id: triprism
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A triangular prism has surface area 84 square centimeters and volume 36 cubic centimeters. It is dilated with scale factor 4.'
+        figure: '5.6_triprism'
+        fig_w: 1.2
+        fill:
+          - ['Surface area of the image:', '1,344 sq cm']
+          - ['Volume of the image:', '2,304 cubic cm']
+        fill_cols: 1
+        box_w: 1.5
+        work: 2.0
 
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I know that when a solid is dilated by a scale factor of $k$, its surface area is multiplied by $k^2$ and its volume is multiplied by $k^3$.'
+    bullets:
+      - 'Every edge is multiplied by $k$.'
+      - 'Surface area is the area of the flat faces, so it is multiplied by $k^2$ (Lesson 5.4).'
+      - 'Volume has three dimensions: $(k\ell)(kw)(kh) = k^3 \ell w h$. The volume is multiplied by $k^3$.'
+      - 'Any solid can be filled with small cubes. Each cube''s volume is multiplied by $k^3$, so the solid''s volume is too.'
+      - 'Example: $k = 2$ multiplies the surface area by 4 and the volume by 8.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Scaling solids: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pa
+          target: LT1
+          prompt: 'It takes 2 ounces of paint to cover all 6 sides of a box shaped like a rectangular prism. The box holds 15 cups of sugar. Every edge of the box is doubled.'
+          fill:
+            - ['Paint for the new box:', '8 oz']
+            - ['Sugar the new box holds:', '120 cups']
+          fill_cols: 1
+          box_w: 1.1
+          answer: 'Paint covers surface area: $2 \cdot 2^2$. Sugar fills volume: $15 \cdot 2^3$.'
+        - id: pe
+          prompt: 'Tyler''s design for a banner has area 1.5 square feet. The real banner is a dilation of the design with scale factor 5. What is the area of the real banner? (Lesson 5.4)'
+          fill: [['Area:', '37.5 sq ft']]
+          box_w: 1.2
+          answer: '$1.5 \cdot 5^2 = 1.5 \cdot 25$.'
+    - cells:
+        - id: pb
+          target: LT1
+          prompt: 'A solid has volume 12 cubic units. It is dilated with scale factor $k$. Find the volume of the image for each value of $k$. Round to the nearest hundredth.'
+          fill:
+            - ['$k = \frac{1}{4}$:', '0.19']
+            - ['$k = 0.4$:', '0.77']
+            - ['$k = 1$:', '12']
+            - ['$k = 1.2$:', '20.74']
+            - ['$k = \frac{5}{3}$:', '55.56']
+          fill_cols: 2
+          box_w: 0.9
+        - id: pd
+          prompt:
+            - 'A figure has area 4 square units. The equation $y = \sqrt{\dfrac{x}{4}}$ gives the scale factor $y$ that makes an image with area $x$. Select **all** the points on the graph of this equation. (Lesson 5.5)'
+          select_all: true
+          choices: ['$(0, 0)$', '$\left(1, \frac{1}{2}\right)$', '$(1, 1)$', '$(4, 1)$', '$(8, 2)$']
+          choice_cols: 2
+          key: 'A, B, D'
+          answer: '$\sqrt{\frac{0}{4}} = 0$, $\sqrt{\frac{1}{4}} = \frac{1}{2}$, $\sqrt{\frac{4}{4}} = 1$; $\sqrt{\frac{8}{4}} \approx 1.41$, not 2.'
+    - cells:
+        - id: pc
+          target: LT1
+          prompt: 'A solid has volume 10 cubic inches. It is dilated with scale factor 3.5. Kiran says, "I got 35 cubic inches for the volume of the image, but I don''t think that''s right."'
+          parts:
+            - label: a.
+              prompt: 'What might Kiran have done wrong?'
+              work: 0.5
+              answer: 'Kiran multiplied by $k = 3.5$. The volume is multiplied by $k^3$.'
+            - label: b.
+              prompt: 'What is the volume of the image?'
+              fill: [['Volume:', '428.75 cubic in']]
+              box_w: 1.6
+              work: 0
+              answer: '$10 \cdot 3.5^3 = 10 \cdot 42.875$.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** In 5.4 a dilation with scale factor $k$ multiplied area by $k^2$, and in 5.5 students worked backward with square roots. Today the same idea moves to solids: surface area is multiplied by $k^2$ and volume by $k^3$. Later lessons in the unit find volumes of prisms, cylinders, pyramids, and cones. Calculators out.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that a solid has three dimensions, so a dilation with scale factor $k$ multiplies its volume by $k^3$, while its surface area (flat faces) is multiplied by $k^2$, as in 5.4. Spend whole-class time on {ref:sa} and the {ref:blocks} share. Printed so you can move past them: $V = s^3$ and the cube edges (warm-up), the unit cube's surface area and volume ({ref:sa}, {ref:vol}), the prism's edges, volume 60, and surface area 94 ({ref:prism}, so no one adds six faces of the original), and the picture of a solid filled with cubes ({ref:blocks}). The in-class practice, {ref:cubicft} and {ref:triprism}, uses the rule with no picture of cubes to lean on.
+
+  **Objective.** Students will find the surface area and volume of a dilated solid and explain why the volume is multiplied by $k^3$. **Standards.** G-SRT.A.1b, G-GMD.A.3. SMP 7, 8.
+
+  **Quick look (29 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:sa} | Teacher + class |
+  | 8-19 | With a partner: Problems {num:vol}-{num:blocks} | Pairs, 1 min share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 22-27 | In-class practice: Problems {num:cubicft}-{num:triprism} | Students, on their own |
+  | 27-29 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** IL Math Talk, written. Ask for D first: $\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{8}$. Ask "B has edges twice as long as A. Is its volume twice as big?" (No, 8 times.) Leave that question open; {ref:vol} answers it.
+
+  **Together (5 min, doc camera).** {ref:sa}. Point to the picture: each face of the $k = 2$ cube is a 2 by 2 square, area 4, and there are 6 faces: 24. "Each face is a flat shape, so from 5.4, its area is multiplied by $k^2$." Class does $k = 3$ (54). Then the $k$ column: $6k^2$.
+
+  **With a partner (11 min).** {ref:vol} (3 min), {ref:prism} (4 min), {ref:blocks} (4 min). Turn and talk in any language, then share in English.
+  - Assessing: "How many small cubes are in the $k = 2$ cube? In the $k = 3$ cube?" "What are the edges of the dilated prism?"
+  - Advancing: "Why $k^3$ and not $k^2$? Where does the third $k$ come from?" "What happens to a cube with $k = \frac{1}{2}$?"
+  - Watch for: volume multiplied by 9 in {ref:prism} (used $k^2$; ask "How many dimensions does volume have?"). Surface area $\times 27$. Adding the edges, $9 + 12 + 15$.
+  - {ref:blocks}: the argument is Elena's from IL, and it matches the rectangles in 5.4. If a pair is stuck: "What happens to one small cube?"
+  - Share: one pair reads their {ref:blocks} explanation; revoice it as "each cube times $k^3$, so the whole solid times $k^3$."
+  - MLL supports: labeled 3-D drawings (dashed lines are hidden edges), the printed formula, talk in any language. "Face" means a flat side of a solid, not a person's face. "Cubic" units measure volume; "square" units measure area.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now (the notes state $k^2$ and $k^3$). Read together; tie the third bullet to {ref:prism} and the fourth to {ref:blocks}.
+
+  **In-class practice (5 min, on their own).** {ref:cubicft}: $12^3 = 1{,}728$. {ref:triprism}: $84 \cdot 16 = 1{,}344$ and $36 \cdot 64 = 2{,}304$. Watch for $36 \cdot 4$ or $84 \cdot 64$ (the two rules swapped). Collect page 2.
+
+guide_notes: |
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 6 for a 30-minute class. Kept: the warm-up (Math Talk cube volumes, as boxes), Activity 1 (the cube table, split into surface area {ref:sa} and volume {ref:vol}; the $k = 4$ row cut), the Lesson Summary prism ({ref:prism}), Activity 2 #1 ({ref:blocks}), Activity 2 #2 (the triangular prism, now in-class {ref:triprism}), and the cool-down ({ref:cubicft}). Cut: the Sierpinski extension. Practice: IL 1, 6, 2, 5, 3. Cut IL 4 (repeats 5.5's area-to-scale-factor table), IL 7 (frustum cross-section sketch, 5.3), IL 8 (hexagon in a circle needs regular polygon area, not taught in this course's Unit 4), IL 9 (Unit 1 parallel lines).
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers without units when the number is right, decimal commas, "times 8" or "8 times bigger", and fractions or rounded decimals in practice 2.

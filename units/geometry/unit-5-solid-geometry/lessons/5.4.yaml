@@ -1,71 +1,227 @@
-# Lesson 5.4 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.4'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.4'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Scaling and area'
+notes_title: 'Scaling and area'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  When a shape is dilated with scale factor $k$, what happens to its area?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 4 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'A dilation with scale factor $k$ multiplies the length and the width by $k$, so the area is multiplied by $k \cdot k = k^2$. Any shape can be covered with rectangles, so this is true for every shape.'
+    able_to: 'Find the area of a dilated figure from the original area and $k$, including $k < 1$, and explain why the area is multiplied by $k^2$.'
+    standard: 'G-SRT.A.1b'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: warmup
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt: 'Rectangle $AB''C''D''$ is a dilation of rectangle $ABCD$ with center $A$ and scale factor 2.'
+        figure: '5.4_warmup'
+        fill:
+          - ['$AB'' =$', '10']
+          - ['$AD'' =$', '4']
+        fill_cols: 2
+        box_w: 0.9
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: area2
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.4_example'
-        answer: TODO
-  - kind: partner
-    items:
-      - minutes: 11
-        target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
-  - kind: apply
-    items:
-      - minutes: 5
-        target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'The area of $ABCD$ is 10 square units. Find the area of $AB''C''D''$ from the warm-up. How many copies of $ABCD$ fit inside it?'
+        fill:
+          - ['Area of $AB''C''D''$:', '40 sq units']
+          - ['Copies of $ABCD$:', '4']
+        fill_cols: 2
+        box_w: 1.2
 
+  - kind: partner
+    target: LT1
+    items:
+      - id: area3
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'Now dilate rectangle $ABCD$ with center $A$ and scale factor 3.'
+        table:
+          header: ['Scale factor 3', 'Length', 'Width', 'Area', 'Area multiplied by']
+          row_label: 'Image'
+          answers: ['15', '6', '90', '9']
+      - id: general
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A rectangle has length $\ell$ and width $w$, so its area is $\ell w$. It is dilated with scale factor $k$.'
+        table:
+          header: ['Scale factor $k$', 'Length', 'Width', 'Area', 'Area multiplied by']
+          row_label: 'Image'
+          answers: ['$k\ell$', '$kw$', '$k^2 \ell w$', '$k^2$']
+      - id: blob
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: dm
+        prompt: 'Jada covers a shape with rectangles. The shape is dilated with scale factor $k$, so each rectangle is dilated with scale factor $k$ too.'
+        figure: '5.4_blob'
+        parts:
+          - label: a.
+            prompt: 'What happens to the area of each rectangle? What does that tell you about the area of the shape?'
+            work: 0.55
+            answer: 'Each rectangle''s area is multiplied by $k^2$. The rectangles make up the shape, so the shape''s area is multiplied by $k^2$ too.'
+          - label: b.
+            prompt: 'A circle has area 20 square inches. It is dilated with scale factor 6. Find the area of the image.'
+            fill: [['Area $=$', '720 sq in']]
+            work: 0
+
+  - kind: notes
+
+  - kind: apply
+    target: LT1
+    items:
+      - id: cool
+        minutes: 2
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A 6-inch-by-10-inch rectangle is dilated with scale factor 3. Find the area of the image.'
+        work: 1.6
+        answer: '$60 \cdot 3^2 = 540$ square inches (or $18 \cdot 30 = 540$).'
+      - id: hexagon
+        minutes: 2
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A hexagon has area 12 square centimeters. It is dilated with scale factor $\frac{1}{2}$. Find the area of the image.'
+        work: 1.6
+        answer: '$12 \cdot \left(\frac{1}{2}\right)^2 = 12 \cdot \frac{1}{4} = 3$ square centimeters.'
+
+notes_figure: '5.4_notes'
+notes_fig_w: 1.5
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I know that when figures are dilated by a scale factor of $k$, their areas are multiplied by $k^2$.'
+    bullets:
+      - 'A dilation with scale factor $k$ multiplies every length by $k$.'
+      - 'Rectangle: $(k\ell)(kw) = k^2 \ell w$. The area is multiplied by $k^2$, not by $k$.'
+      - 'Example: a 5 by 4 rectangle (area 20) dilated with $k = 3$ is 15 by 12. 9 copies fit inside, so the area is $9 \cdot 20 = 180$.'
+      - 'Any shape can be covered with rectangles. Each rectangle''s area is multiplied by $k^2$, so the shape''s area is too.'
+      - 'If $k < 1$, the image is smaller and $k^2 < 1$ too.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Scaling and area: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pa
+          target: LT1
+          prompt: 'A rectangle has area 12 square units. It is dilated with scale factor $k$. Find the area of the image for each value of $k$.'
+          fill:
+            - ['$k = 2$:', '48']
+            - ['$k = 5$:', '300']
+            - ['$k = 1$:', '12']
+            - ['$k = \frac{1}{4}$:', '$\frac{3}{4}$']
+            - ['$k = 1.2$:', '17.28']
+          fill_cols: 2
+          box_w: 0.9
+        - id: pd
+          prompt: 'Select the solid whose cross sections are dilations of one two-dimensional shape, using a point directly above the shape as the center and scale factors from 0 to 1. (Lesson 5.3)'
+          choices: ['cone', 'cube', 'cylinder', 'prism']
+          choice_cols: 2
+          key: A
+          distractors:
+            B: 'every cross section of a cube is the same size (scale factor 1)'
+            C: 'every cross section of a cylinder is the same circle'
+            D: 'the cross sections of a prism are all the same size'
+          answer: 'Cone: the cross sections shrink to the apex.'
+    - cells:
+        - id: pb
+          target: LT1
+          prompt: '$\triangle AB''C''$ is a dilation of the shaded $\triangle ABC$ with center $A$.'
+          figure: '5.4_p2'
+          fig_w: 1.5
+          parts:
+            - label: a.
+              prompt: 'What is the scale factor?'
+              fill: [['$k =$', '3']]
+              work: 0
+            - label: b.
+              prompt: 'Based on the scale factor, how many copies of $\triangle ABC$ should fit inside $\triangle AB''C''$?'
+              fill: [['Copies:', '9']]
+              work: 0
+            - label: c.
+              prompt: 'How does the diagram show your answer to part b?'
+              work: 0.45
+              answer: 'The lines split $\triangle AB''C''$ into 9 triangles congruent to $\triangle ABC$ (3 are upside down). $3^2 = 9$.'
+        - id: pc
+          target: LT1
+          prompt:
+            - 'A circle with radius 1 has area $\pi$ square units. Explain why a circle with radius $r$ has area $\pi r^2$ square units.'
+            - '*Optional start:* A circle with radius $r$ is a dilation of the circle with radius 1 with scale factor ...'
+          box: 2.5
+          answer: '... $r$. A dilation with scale factor $r$ multiplies the area by $r^2$, so the area is $\pi \cdot r^2$.'
+    - cells:
+        - id: pe
+          prompt:
+            - 'Tyler and Jada want to find $x$, the length of side $BC$. Tyler writes $\tan 56^\circ = \dfrac{8}{x}$. Jada wants an equation with $x$ on top.'
+            - 'Write an equation Jada could use. Then find $x$ to the nearest tenth. (Unit 4)'
+          figure: '5.4_p5'
+          fig_w: 1.4
+          fill:
+            - ['Equation:', '$\tan 34^\circ = \dfrac{x}{8}$']
+            - ['$x \approx$', '5.4']
+          fill_cols: 2
+          box_w: 1.3
+          answer: '$\angle A = 34^\circ$; $x = 8\tan 34^\circ \approx 5.4$.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** Lessons 5.1-5.3 built solids from cross sections, and 5.3 saw cross sections of a cone or pyramid as dilations of the base. Today: what a dilation does to area. Lesson 5.5 runs the rule backward (area to scale factor), and 5.6 does surface area and volume. Calculators out.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that a dilation with scale factor $k$ multiplies both the length and the width by $k$, so the area is multiplied by $k^2$, not by $k$, and that this works for any shape because any shape can be covered with rectangles. Spend whole-class time on {ref:area2} (the 4 copies) and the {ref:general} share. Printed so you can move past them: the grid figure with the image already drawn (warm-up), the original dimensions, the area formula $\ell w$ in {ref:general}, the covering picture and the circle's area in {ref:blob}. The in-class practice, {ref:cool} and {ref:hexagon}, checks the rule alone; {ref:hexagon} has no sides to multiply, so only $k^2$ works.
+
+  **Objective.** Students will find the area of a dilated figure and explain why it is multiplied by $k^2$. **Standards.** G-SRT.A.1b, building toward G-GMD.A.3. SMP 7, 8.
+
+  **Quick look (29 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:area2} | Teacher + class |
+  | 8-19 | With a partner: Problems {num:area3}-{num:blob} | Pairs, 2 min share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 22-27 | In-class practice: Problems {num:cool}-{num:hexagon} | Students, on their own |
+  | 27-29 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Review from Unit 3: a dilation multiplies every length by $k$. Students count the grid. Ask "Is $AB'$ twice $AB$?" Leave the figure up; {ref:area2} uses it.
+
+  **Together (5 min, doc camera).** {ref:area2}. Ask "Guess first: if the sides double, does the area double?" Most say yes. Draw the two dashed lines on the image: 4 copies of $ABCD$. Write $(2 \cdot 5)(2 \cdot 2)$, regroup as $(2 \cdot 2)(5 \cdot 2) = 4 \cdot 10$. "Each dimension got a 2. Two 2s multiply the area by 4."
+
+  **With a partner (11 min).** {ref:area3} (3 min), {ref:general} (4 min), {ref:blob} (4 min), then a 2 min share. Turn and talk in any language, then share in English.
+  - Assessing: "What happened to the length? The width? So what happened to the area?" "Where do the two $k$s come from?"
+  - Advancing: "What if $k = \frac{1}{2}$? Is the image bigger or smaller? What is the area multiplied by?" ($\frac{1}{4}$.)
+  - Watch for: area multiplied by 3 in {ref:area3} (the guess from Together). Ask them to draw the 3 by 3 grid of copies. In {ref:general}, $k\ell w$: "Was the width multiplied by $k$ too?"
+  - {ref:blob}: the shape isn't a rectangle, but it is made of rectangles. If a pair is stuck on part a: "What does {ref:general} say about one rectangle?" Part b: $20 \cdot 36$, not $20 \cdot 6$.
+  - Share: one pair shows {ref:general}; revoice it as "two dimensions, two $k$s, $k^2$".
+  - MLL supports: labeled grid figure, labeled boxes, talk in any language. "Square" has two meanings: $k^2$ is "$k$ squared" ($k$ times $k$), and a square is a shape. "Copies" means congruent shapes.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now (the notes state $k^2$). Read together. Point at the 9-copy picture and tie it to {ref:area3}. The last bullet is for {ref:hexagon}.
+
+  **In-class practice (5 min, on their own).** {ref:cool}: $60 \cdot 9 = 540$, or $18 \cdot 30 = 540$; both are fine. {ref:hexagon}: $12 \cdot \frac{1}{4} = 3$. Watch for $12 \cdot \frac{1}{2} = 6$ (multiplied by $k$). Collect page 2: it shows who uses $k^2$ on their own before 5.5.
+
+guide_notes: |
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 4 for a 30-minute class. Kept: Activity 1 #1-3 ({ref:area2}, {ref:area3}), #5-8 ({ref:general}), Activity 2 ({ref:blob}), the cool-down ({ref:cool}). New: the warm-up (the Activity 1 rectangle with its image drawn) and {ref:hexagon} (a non-rectangle with $k < 1$). Cut: the IL warm-up (square roots; it is 5.5's warm-up), the Activity 1 table (repeats {ref:area3} with more numbers), and the extension. Practice: IL 1, 3 (the trapezoid is replaced by a triangle, which splits into 9 whole copies), 2, 5, 8. Cut IL 4 (estimating scale factors from perspective drawings, 5.3), 6 (5.2 review), 7 (5.1 review), 9 (Unit 2 angle chase).
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept "times 4", "4 times bigger", "$\times 4$", or a home-language word; decimal commas; and fractions or decimals (0.75 for $\frac{3}{4}$).

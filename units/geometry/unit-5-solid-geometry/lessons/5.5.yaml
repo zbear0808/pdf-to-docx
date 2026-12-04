@@ -1,71 +1,253 @@
-# Lesson 5.5 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.5'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.5'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Scaling and unscaling'
+notes_title: 'Scaling and unscaling'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  If you know how much bigger the area got, how do you find the scale factor?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 5 (Student Task Statements, Cool-down, Practice Problems), IL 5.4 warm-up; requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'A dilation multiplies the area by $k^2$, so working backward, the scale factor is the square root of the number the area was multiplied by.'
+    able_to: 'Find the scale factor from the original area and the image area, including scale factors less than 1.'
+    standard: 'G-SRT.A.1b'
+  - id: LT2
+    understand: 'For a shape with area 1, the scale factor is the square root of the image area. The graph is a curve, not a line: steep at first, then flatter.'
+    able_to: 'Make a table of area and scale factor, plot it, and read a scale factor from the graph.'
+    standard: 'F-IF.C.7b'
 
 sections:
   - kind: warmup
+    target: LT1
+    box: '**square root**: $\sqrt{49} = 7$ because $7 \times 7 = 49$.'
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
-  - kind: together
-    items:
-      - id: together_1
-        minutes: 5
+      - id: roots
+        minutes: 3
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.5_example'
-        answer: TODO
-  - kind: partner
-    items:
-      - minutes: 11
-        target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
-  - kind: apply
-    items:
-      - minutes: 5
-        target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: mem
+        prompt: 'What positive number times itself equals each number? Use a calculator for 10 and round to the nearest tenth.'
+        fill:
+          - ['25:', '5']
+          - ['81:', '9']
+          - ['10:', '3.2']
+        fill_cols: 3
+        box_w: 0.9
 
+  - kind: together
+    target: LT1
+    items:
+      - id: canvas
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt:
+          - 'A painting is 1 foot by 1 foot, so its area is 1 square foot. The artist has paint for 9 square feet. She makes a dilated copy of the painting with area 9 square feet.'
+          - 'A dilation multiplies the area by $k^2$. Find the scale factor $k$.'
+        fill:
+          - ['$k^2 =$', '9']
+          - ['$k =$', '3']
+        fill_cols: 2
+        box_w: 0.9
+
+  - kind: partner
+    target: LT2
+    intro: 'Round to the nearest tenth.'
+    items:
+      - id: table
+        minutes: 3
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt: 'The artist makes more dilated copies of the 1-square-foot painting. Find the scale factor for each area.'
+        table:
+          header: ['Area (sq ft)', '4', '16', '25', '2']
+          row_label: 'Scale factor'
+          answers: ['2', '4', '5', '1.4']
+      - id: graph
+        minutes: 4
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt: 'Plot the points from {ref:table} and the point from {ref:canvas}. Connect them with a smooth curve. Then use the graph to estimate the scale factor for 12 square feet.'
+        figure: '5.5_graph'
+        fill:
+          - ['Scale factor for 12 sq ft $\approx$', '3.5']
+          - ['Is the graph a line? (yes or no)', 'no']
+        fill_cols: 1
+        box_w: 0.9
+      - id: backward
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A rectangle has area 5 square centimeters. It is dilated. Find the scale factor for each image area.'
+        parts:
+          - label: a.
+            prompt: 'The image has area 45 square centimeters.'
+            fill:
+              - ['The area was multiplied by', '9']
+              - ['$k =$', '3']
+            fill_cols: 2
+            box_w: 0.9
+            work: 0
+          - label: b.
+            prompt: 'The image has area 1.25 square centimeters.'
+            fill: [['$k =$', '0.5']]
+            box_w: 0.9
+            work: 0.3
+            answer: '$1.25 \div 5 = 0.25$, and $\sqrt{0.25} = 0.5$.'
+
+  - kind: notes
+
+  - kind: apply
+    target: LT1
+    items:
+      - id: toy
+        minutes: 2
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A toy train set has a model of a real building. The front of the model has area 1 square foot. The front of the real building has area 400 square feet. The real building is a dilation of the model. Find the scale factor.'
+        work: 1.8
+        answer: '$k^2 = 400$, so $k = \sqrt{400} = 20$.'
+      - id: circle
+        minutes: 2
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A circle has area 3 square inches. It is dilated, and the image has area 48 square inches. Find the scale factor.'
+        work: 1.8
+        answer: '$48 \div 3 = 16$, so $k = \sqrt{16} = 4$.'
+
+notes_figure: '5.5_notes'
+notes_fig_w: 1.6
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can find a scale factor from two areas.'
+    bullets:
+      - 'A dilation multiplies the area by $k^2$. To go backward, divide, then take the square root.'
+      - '$k^2 = \text{image area} \div \text{original area}$, so $k = \sqrt{\text{image area} \div \text{original area}}$.'
+      - 'Example: area 2 to area 50. $50 \div 2 = 25$, so $k = \sqrt{25} = 5$. Check: $2 \cdot 5^2 = 50$.'
+      - 'If the image is smaller, $k < 1$.'
+  - target: LT2
+    title: 'I can use a square root graph to show scale factors and areas.'
+    bullets:
+      - 'For a shape with area 1, the scale factor is $\sqrt{\text{area}}$. The graph is $y = \sqrt{x}$.'
+      - 'The graph is a curve, not a line. It is steep at first, then flatter: as the area grows, the scale factor grows more slowly.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Scaling and unscaling: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pa
+          target: LT1
+          prompt: 'A circle with area $8\pi$ square centimeters is dilated. The image has area $32\pi$ square centimeters. What is the scale factor?'
+          choices: ['2', '4', '8', '16']
+          choice_cols: 4
+          key: A
+          distractors:
+            B: 'divided the areas but did not take the square root'
+            C: 'used the 8 from the original area'
+            D: 'squared 4 instead of taking its square root'
+          answer: '$32\pi \div 8\pi = 4$, and $\sqrt{4} = 2$.'
+        - id: pb
+          target: LT1
+          prompt: 'A trapezoid has area 100 square units. What scale factor gives an image with each area?'
+          fill:
+            - ['6,400:', '8']
+            - ['900:', '3']
+            - ['100:', '1']
+            - ['25:', '$\frac{1}{2}$']
+            - ['4:', '$\frac{1}{5}$']
+          fill_cols: 2
+          box_w: 0.9
+    - cells:
+        - id: pc
+          target: LT2
+          prompt:
+            - 'A triangle has area 6 square inches and perimeter 12 inches. It is dilated with different scale factors. Match each graph with what it shows.'
+            - '1: scale factor is $x$, perimeter is $y$'
+            - '2: scale factor is $x$, area is $y$'
+            - '3: perimeter is $x$, scale factor is $y$'
+            - '4: area is $x$, scale factor is $y$'
+          figure: '5.5_p3'
+          fill:
+            - ['A:', '4']
+            - ['B:', '3']
+            - ['C:', '1']
+            - ['D:', '2']
+          fill_cols: 2
+          box_w: 0.9
+          answer: 'Lines: perimeter is multiplied by $k$ (B, C). Curves: area is multiplied by $k^2$ (D), and $k = \sqrt{x \div 6}$ (A).'
+    - cells:
+        - id: pd
+          prompt:
+            - 'A triangle has area 100 square inches. It is dilated with scale factor 0.25. Mai says the image has area 25 square inches. Lin says the image has area 6.25 square inches. (Lesson 5.4)'
+          parts:
+            - label: a.
+              prompt: 'Who is right?'
+              fill: [['Name:', 'Lin']]
+              work: 0
+            - label: b.
+              prompt: 'What did the other student do?'
+              work: 1.2
+              answer: 'Mai multiplied by $k = 0.25$, not by $k^2 = 0.0625$.'
+        - id: pe
+          prompt: 'Select **all** the expressions that give the measure of $\angle A$. (Unit 4)'
+          figure: '5.5_p5'
+          fig_w: 1.4
+          select_all: true
+          choices:
+            - '$\cos^{-1}\left(\frac{28}{53}\right)$'
+            - '$\cos^{-1}\left(\frac{45}{53}\right)$'
+            - '$\sin^{-1}\left(\frac{28}{53}\right)$'
+            - '$\sin^{-1}\left(\frac{45}{53}\right)$'
+            - '$\tan^{-1}\left(\frac{28}{45}\right)$'
+            - '$\tan^{-1}\left(\frac{45}{28}\right)$'
+          choice_cols: 2
+          key: 'A, D, F'
+          answer: 'From $\angle A$: adjacent 28, opposite 45, hypotenuse 53.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** In 5.4 students saw that a dilation with scale factor $k$ multiplies the area by $k^2$. Today they run it backward: from two areas to the scale factor, and they graph scale factor against area. Lesson 5.6 moves to solids (surface area and volume). Calculators out.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that to undo "area times $k^2$" they divide the areas and take the square root, so the scale factor grows like $\sqrt{x}$, not like a line. Spend whole-class time on {ref:canvas} and the {ref:graph} share ("Is it a line?"). Printed so you can move past them: the square root term (warm-up box, with a different number), the rule "a dilation multiplies the area by $k^2$" in {ref:canvas}, the table frame in {ref:table}, labeled axes with the point (1, 1) in {ref:graph}, and the "multiplied by" box in {ref:backward} part a. The in-class practice, {ref:toy} and {ref:circle}, checks the backward move alone; {ref:circle} needs the divide step first.
+
+  **Objective.** Students will find a scale factor from an original area and an image area and describe the graph of scale factor against area. **Standards.** G-SRT.A.1b, F-IF.C.7b. SMP 2, 7.
+
+  **Quick look (29 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-7 | Together: Problem {num:canvas} | Teacher + class |
+  | 7-19 | With a partner: Problems {num:table}-{num:backward} | Pairs, 1 min share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 22-27 | In-class practice: Problems {num:toy}-{num:circle} | Students, on their own |
+  | 27-29 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Read the box. "Square root" names the number that times itself gives the area. For 10, students use the $\sqrt{\ }$ key: 3.16, so 3.2. Ask "Is 3.2 times 3.2 exactly 10?" (10.24, close.)
+
+  **Together (4 min, doc camera).** {ref:canvas}. Act it out: hold up a 1-foot square (a sheet of paper works) and say the paint covers 9 of them. "From 5.4: area times $k^2$. So $1 \cdot k^2 = 9$." Ask "What number times itself is 9?" Draw the 3 by 3 picture: 3 times as long, 3 times as wide.
+
+  **With a partner (12 min).** {ref:table} (3 min), {ref:graph} (4 min), {ref:backward} (4 min), then a 1 min share. Turn and talk in any language, then share in English.
+  - Assessing: "What number times itself is 16?" "Where does the 9 square feet point go?" "How many times bigger is 45 than 5?"
+  - Advancing: "From 1 to 4 square feet, the scale factor goes up by 1. From 16 to 25? Why is the graph flatter?" "What scale factor makes the area 100 times as big?" (10.)
+  - Watch for: $k = 45 \div 5 = 9$ in {ref:backward} (forgot the square root; check $5 \cdot 9^2$). $\sqrt{45} \approx 6.7$ (forgot to divide). In {ref:graph}, a ruler line through the points: ask whether (4, 2), (9, 3), and (16, 4) are on one line.
+  - Share: one pair shows the curve in {ref:graph}. Revoice: "steep at first, then flatter."
+  - MLL supports: the term box, the labeled axes, short sentences. "Square" has two meanings (a shape, and $k^2$). "Scale" can mean a weighing scale; here a scale factor is how many times as long.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now. Read together; tie the formula to {ref:backward} and the graph bullets to {ref:graph}.
+
+  **In-class practice (5 min, on their own).** {ref:toy}: $\sqrt{400} = 20$. {ref:circle}: $48 \div 3 = 16$, then $\sqrt{16} = 4$. Watch for $k = 16$ in {ref:circle}. Collect page 2.
+
+guide_notes: |
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 5 for a 30-minute class. The warm-up is the IL 5.4 warm-up (square roots), which fits this lesson. Kept: Activity 2 #1-4 ({ref:canvas}, {ref:table}, {ref:graph}; areas changed to 4, 16, 25, 2), the cool-down ({ref:toy}). New: {ref:backward} (original area not 1, and $k < 1$) and {ref:circle}. Cut: the Transamerica warm-up (5.4's forward move with a heavy reading load), Activity 3 (rate of change with primer bottles and the perimeter function; "steep, then flatter" stays in the {ref:graph} share and the QuickNotes), and the extension. Activity 1 (Mai and Lin) moved to practice 4 as 5.4 review. Practice: IL 1, 2, 3, then Activity 1, then IL 7 (written with $\cos^{-1}$, as in Unit 4). Cut IL 4 and 5 (5.4 repeats), IL 6 (5.4 practice covers it).
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept decimals or fractions (0.5 or $\frac{1}{2}$), 3.16 for 3.2, a curve that passes near the points, and "no" or "it bends" for the line question.
