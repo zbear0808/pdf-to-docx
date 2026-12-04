@@ -1130,6 +1130,36 @@ def cell_problem(h, cell, num, lines, image=None, img_w=None, choices=None, choi
         h.answer(cell, ans, work, width=cw)
 
 
+def cell_problem_side(h, cell, num, lines, image, img_w=None, choices=None, choice_cols=1):
+    """Problem with its figure to the right of the text, inside a grid cell (a one-cell practice row), as
+    Handout.problem lays out a full-width item. Returns the text cell; the caller adds the body to it."""
+    cw = (cell.width.inches if cell.width else h.width) - 40 / 1440   # the grid cell's right margin
+    img_w = img_w or h._natural_w(image)
+    tw = cw - img_w - 0.15
+    t = cell.add_table(rows=1, cols=2)
+    set_widths(t, [tw, cw - tw])
+    table_no_borders(t)
+    row_cant_split(t.rows[0])
+    left, right = t.rows[0].cells
+    for c in (left, right):
+        cell_margins(c, 0, 0, 0, 0)
+    first = cell.paragraphs[0]   # the grid cell's own first paragraph sits above the nested table
+    fmt(first)
+    first.paragraph_format.line_spacing_rule = WD_LINE_SPACING.EXACTLY
+    first.paragraph_format.line_spacing = Pt(1)
+    h._problem_text(left, num, lines, width=tw)
+    if choices:
+        h._choices(left, choices, choice_cols, indent=0.3 if num else 0)
+    p = first_par(right)
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.add_run().add_picture(str(image), width=Inches(img_w))
+    tail = cell.paragraphs[-1]   # python-docx adds a paragraph after a nested table
+    fmt(tail)
+    tail.paragraph_format.line_spacing_rule = WD_LINE_SPACING.EXACTLY
+    tail.paragraph_format.line_spacing = Pt(1)
+    return left
+
+
 def practice_grid(h, rows, cols=2, heights=None):
     """Returns table whose cells are filled by caller; inside borders only (like the original sets)."""
     widths = [h.width / cols] * cols

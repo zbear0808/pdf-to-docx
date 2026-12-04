@@ -60,9 +60,38 @@ def test_wide_or_short_stacked_figures_warn_or_pass(tmp_path):
 
 def test_one_cell_practice_row_with_figure(tmp_path):
     figs = {"tri": _png(tmp_path / "tri.png", 2.2, 2.1)}
-    issues = spec_space_issues(None, _doc(practice=[{"cells": [_item("1", "tri")]}]), figs)
+    assert spec_space_issues(None, _doc(practice=[{"cells": [_item("1", "tri")]}]), figs) == []   # side
+    issues = spec_space_issues(None, _doc(practice=[{"cells": [_item("1", "tri", layout="stacked")]}]), figs)
     assert len(issues) == 1 and issues[0].startswith("ERROR") and "practice item 1" in issues[0]
-    assert "two-cell row" in issues[0]
+    assert "use layout: side" in issues[0].lower()
+
+
+def test_one_cell_practice_row_puts_the_figure_beside_the_text(tmp_path):
+    from docx import Document
+    from docx.oxml.ns import qn
+
+    from lesson_builder.render import render_practice
+    from lesson_builder.space import measure
+
+    figs = {"tri": _png(tmp_path / "tri.png", 2.2, 2.1)}
+
+    class U:
+        dir = tmp_path
+        def footer(self, *a, **k):
+            return "f"
+
+    def pictures(layout):
+        doc = _doc(practice=[{"cells": [_item("1", "tri", layout=layout)]},
+                             {"cells": [_item("2", "tri"), _item("3", "tri")]}])
+        out = render_practice(U(), doc, False, Figures(U(), figs), tmp_path / f"{layout}.docx")
+        body = Document(out).element.body
+        # how many tables hold each picture: 1 = a grid cell, 2 = a nested text | figure table in a grid cell
+        return [len(list(d.iterancestors(qn("w:tbl")))) for d in body.iter(qn("w:drawing"))]
+
+    assert pictures("side") == [2, 1, 1]       # the one-cell row nests text | figure; two-cell rows stack
+    assert pictures("stacked") == [1, 1, 1]
+    side = measure(S.Item(**_item("1", "tri")), "practice", "practice item 1", 0, 0, 0, 1, 7.3, 10.5, (2.2, 2.1))
+    assert not side.stacked and side.free_beside == 0
 
 
 def test_two_cell_rows_are_not_flagged(tmp_path):
@@ -148,3 +177,29 @@ def test_render_writes_layout_json_and_spec_only(tmp_path):
     assert cells and all(p["col_w"] == 3.65 and p["total_h"] > 0 for p in cells)
     res = CliRunner().invoke(cli.app, ["check", str(d), "--spec-only"])
     assert res.exit_code == 0, res.output
+
+
+def test_one_cell_side_figure_room_and_last_row_keep(tmp_path):
+    from docx import Document
+    from docx.oxml.ns import qn
+
+    from lesson_builder.check import figure_uses
+    from lesson_builder.render import render_practice
+
+    figs = {"tri": _png(tmp_path / "tri.png", 2.2, 2.1)}
+    doc = _doc(practice=[{"cells": [_item("1", "tri")]}, {"cells": [_item("2", "tri"), _item("3", "tri")]},
+                         {"heading": "SBA review", "cells": [_item("4")]}])
+    doc.practice.selected = "auto"
+    rooms = {u.label: (u.room, u.side) for u in figure_uses(doc, figs) if u.copy == "student"}
+    assert rooms["practice item 1"] == (7.3 - 1.15, True) and rooms["practice item 2"][1] is False
+
+    class U:
+        dir = tmp_path
+        def footer(self, *a, **k):
+            return "f"
+
+    out = render_practice(U(), doc, False, Figures(U(), figs), tmp_path / "p.docx")
+    grids = [t for t in Document(out).tables if len(t.rows[0].cells) <= 2 and t.rows[0].cells[0].text.strip()
+             .startswith(("1.", "2.", "4."))]
+    last = grids[-1]._tbl
+    assert not list(last.iter(qn("w:keepNext")))   # the heading row can't drag the answers table along

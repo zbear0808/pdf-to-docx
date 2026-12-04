@@ -369,11 +369,19 @@ def render_handout(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures,
     return h.save(out)
 
 
-def _cell_item(h: Handout, cell, it: Item, figs: Figures, scale: float, points: bool = False, where: str = "item"):
+def _cell_item(h: Handout, cell, it: Item, figs: Figures, scale: float, points: bool = False, where: str = "item",
+               full: bool = False):
+    """full: the cell is a whole row (a one-cell practice row), so a figure goes beside the text unless the item
+    says `layout: stacked`, as for a full-width handout item."""
     img = figs.get(it.key_figure if (h.key and it.key_figure) else it.figure, h.key)
-    db.cell_problem(h, cell, _num(it), _prompt_lines(it, points), image=img, img_w=it.width, choices=it.choices,
-                    choice_cols=it.choice_cols, work=0)
-    _body(h, cell, it, scale, 0.3, _cell_w(cell, h), f"{where} {it.n or '(unnumbered)'}")
+    if img and full and it.layout == "side":
+        text = db.cell_problem_side(h, cell, _num(it), _prompt_lines(it, points), img, img_w=it.width,
+                                    choices=it.choices, choice_cols=it.choice_cols)
+        _body(h, text, it, scale, 0.3, _cell_w(text, h), f"{where} {it.n or '(unnumbered)'}")
+    else:
+        db.cell_problem(h, cell, _num(it), _prompt_lines(it, points), image=img, img_w=it.width,
+                        choices=it.choices, choice_cols=it.choice_cols, work=0)
+        _body(h, cell, it, scale, 0.3, _cell_w(cell, h), f"{where} {it.n or '(unnumbered)'}")
     if it.proof:
         _proof(h, it, cell, _cell_w(cell, h))
 
@@ -442,7 +450,12 @@ def render_practice(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures
         for r, row in enumerate(block):
             for c, it in enumerate(row.cells):
                 _place(h, it, figs, "practice", bi, r, c, len(row.cells), h.width / cols, scale)
-                _cell_item(h, t.rows[r].cells[c], it, figs, scale, where="practice item")
+                _cell_item(h, t.rows[r].cells[c], it, figs, scale, where="practice item", full=cols == 1)
+    if blocks:
+        # a heading keeps its row on its page (keep_with_next in the row); on the last row that chain would also
+        # pull in the student-only answers table, so the student copy could break pages where the key does not
+        for p in t.rows[-1]._tr.iter(db.qn("w:keepNext")):
+            p.getparent().remove(p)
     sel = selected_answers(lesson)
     if not key and sel:
         h.section("Answers to selected problems", before=0.1)

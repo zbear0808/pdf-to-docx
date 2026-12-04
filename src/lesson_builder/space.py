@@ -1,8 +1,8 @@
 """White-space checks. Three layers:
 
-A. spec_space_issues (from check_spec, no Word): a figure printed under its text with lots of free width
-   beside it (layout: stacked, or any figure in a one-cell practice row), and short one-cell practice rows
-   next to each other.
+A. spec_space_issues (from check_spec, no Word): a figure printed under its text (layout: stacked, on a
+   full-width item or a one-cell practice row) with lots of free width beside it, and short one-cell practice
+   rows next to each other.
 B. layout_issues (from the output checks): the builder writes each item's estimated placement to
    _temp/specs/<stem>/layout.json; a two-cell row whose shorter cell leaves a lot of height unused.
 C. page_space_issues (from the output checks): page-fill of the built student PDFs.
@@ -146,7 +146,8 @@ class Placement:
 def measure(it, doc: str, label: str, block: int, row: int, col: int, cols: int, col_w: float, size: float,
             fig: tuple[float, float] | None, scale: float = 1.0) -> Placement:
     in_cell = doc == "practice" or col_w < PAGE_W - 0.01
-    stacked = bool(fig) and (in_cell or it.layout == "stacked")
+    full = col_w >= PAGE_W - 0.01   # a full-width item or a one-cell practice row: `layout` decides
+    stacked = bool(fig) and (it.layout == "stacked" if full else True)
     fw, fh = fig or (0.0, 0.0)
     ind = INDENT if it.n else 0.0
     tw = col_w - ind - (0 if stacked or not fig else fw + SIDE_GAP)
@@ -177,7 +178,7 @@ def _stacked_issue(where: str, it, p: Placement, size: float, practice: bool) ->
     beside = text_h(it, side_w, size)
     fits = beside <= p.fig_h + BESIDE_SLACK
     error = p.free_beside >= SIDE_ERROR and p.fig_h >= MIN_FIG_H and fits
-    fix = ("pair it with another item in a two-cell row" if practice else "use layout: side")
+    fix = "use layout: side" + (" (or pair it with another item in a two-cell row)" if practice else "")
     return (f"{'ERROR' if error else 'WARN '} {where} {p.label}: figure ({p.fig_w:.1f} x {p.fig_h:.1f} in) prints "
             f"under the text with {p.free_beside:.1f} in free beside it"
             + (f"; the text ({beside:.1f} in tall at {side_w:.1f} in wide) fits beside it" if fits else "")
@@ -213,7 +214,7 @@ def spec_space_issues(unit, lesson, figures: dict | None) -> list[str]:
         fig = figure_size(it.figure, it.width, figures, udir)
         p = measure(it, "practice", _label(it, True), 0, ri, 0, 1, PAGE_W, size, fig)
         singles[ri] = (it, p)
-        if fig and not it.layout_ok and (msg := _stacked_issue(where, it, p, size, True)):
+        if fig and it.layout == "stacked" and not it.layout_ok and (msg := _stacked_issue(where, it, p, size, True)):
             out.append(msg)
     for ri, (it, p) in singles.items():
         nb = ri + 1
