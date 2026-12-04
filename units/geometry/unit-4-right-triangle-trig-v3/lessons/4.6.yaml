@@ -34,6 +34,7 @@ sections:
         demand: mem
         prompt: 'Label the **hypotenuse**, **opposite**, and **adjacent** sides of the triangle, as seen from angle $J$.'
         figure: '4.6_warmup'
+        fig_w: 1.62
         work: 0.3
         answer: 'Hypotenuse $JH$, opposite $GH$, adjacent $GJ$.'
 
@@ -50,12 +51,11 @@ sections:
         demand: pwc
         prompt: 'Find $z$ in the warm-up triangle. Round to the nearest tenth.'
         fill: [['$z \approx$', '4.7']]
-        work: 0.8
+        work: 0.5
         answer: '$\sin 40^\circ = \dfrac{3}{z}$, so $z = \dfrac{3}{\sin 40^\circ} \approx 4.7$.'
 
   - kind: partner
     target: LT2
-    page_break_before: true
     intro: 'Round sides to the nearest tenth.'
     items:
       - id: solvex
@@ -65,8 +65,9 @@ sections:
         demand: pwc
         prompt: 'From $\angle B$, 10 is the adjacent side and $x$ is the hypotenuse. Solve for $x$.'
         figure: '4.6_3'
+        fig_w: 2.1
         fill: [['$x \approx$', '10.5']]
-        work: 0.8
+        work: 0.5
         answer: '$\cos 17^\circ = \dfrac{10}{x}$, so $x = \dfrac{10}{\cos 17^\circ} \approx 10.5$.'
       - id: solvey
         minutes: 3
@@ -75,8 +76,9 @@ sections:
         demand: pwc
         prompt: 'Solve for $y$.'
         figure: '4.6_4'
+        fig_w: 1.9
         fill: [['$y \approx$', '5.2']]
-        work: 0.8
+        work: 0.5
         answer: '$\cos 42^\circ = \dfrac{y}{7}$, so $y = 7\cos 42^\circ \approx 5.2$.'
       - id: allpqn
         minutes: 4
@@ -85,13 +87,15 @@ sections:
         demand: pwc
         prompt: 'Find all the missing sides and angles of $\triangle PQN$.'
         figure: '4.6_5'
+        fig_w: 1.7
         fill:
           - ['$\angle P =$', '$30^\circ$']
           - ['$PQ \approx$', '6.9']
           - ['$PN =$', '8']
-        fill_cols: 1
-        work: 0.8
-        answer: '$\angle P = 90^\circ - 60^\circ = 30^\circ$. $PQ = 4\tan 60^\circ \approx 6.9$. $PN = \dfrac{4}{\cos 60^\circ} = 8$.'
+        fill_cols: 3
+        box_w: 0.9
+        work: 0.5
+        answer: '$PQ = 4\tan 60^\circ \approx 6.9$, $PN = 4/\cos 60^\circ = 8$.'
 
   - kind: notes
 
@@ -137,7 +141,6 @@ practice:
           target: LT1
           prompt: 'Select **all** the true statements.'
           figure: '4.6_p1'
-          layout: stacked
           select_all: true
           choices:
             - '$\sin\theta = \dfrac{4}{\sqrt{97}}$'
@@ -145,10 +148,11 @@ practice:
             - '$\tanβ = \dfrac{4}{9}$'
             - '$\cosβ = \dfrac{4}{\sqrt{97}}$'
             - '$4^2 + 9^2 = 97$'
+          choice_cols: 2
           key: 'A, B, D, E'
           distractors:
             C: 'opposite over adjacent for $\theta$, not $β$'
-          answer: 'From $β$, the opposite side is 9 and the adjacent side is 4, so $\tan β = 9/4$.'
+          answer: 'From $β$: opposite 9, adjacent 4, so $\tan β = 9/4$.'
         - id: pr2
           target: LT1
           prompt:
@@ -159,17 +163,16 @@ practice:
             - ['I (agree / disagree) with Andre because', '$9^2 + 12^2 = 15^2$', '.', 1.4]
             - ['I (agree / disagree) with Clare because', '$15\cos 20^\circ \approx 14.1$', '.', 1.4]
           work: 0.8
-          answer: 'Agree with both: $9^2 + 12^2 = 15^2$, and $BC$ is adjacent to $\angle B$, so $BC = 15\cos 20^\circ \approx 14.1$.'
+          answer: 'Agree with both. $BC$ is adjacent to $\angle B$, so $BC = 15\cos 20^\circ \approx 14.1$.'
     - cells:
         - id: pr3
           target: LT2
           prompt: 'Find the length of each leg.'
           figure: '4.6_p4'
-          layout: stacked
           fill:
             - ['$PQ =$', '2']
             - ['$QR \approx$', '3.5']
-          answer: '$PQ = 4\sin 30^\circ = 2$ and $QR = 4\cos 30^\circ = 2\sqrt{3} \approx 3.5$.'
+          answer: '$PQ = 4\sin 30^\circ$, $QR = 4\cos 30^\circ$.'
         - id: pr4
           target: LT1
           prompt: 'A triangle has sides 5, 12, and 13.'
@@ -183,7 +186,7 @@ practice:
                 - ['$\sin =$', '$\dfrac{5}{13}$']
                 - ['$\cos =$', '$\dfrac{12}{13}$']
                 - ['$\tan =$', '$\dfrac{5}{12}$']
-              fill_cols: 3
+              fill_cols: 2
               box_w: 0.9
     - heading: 'SBA review'
       cells:
@@ -196,7 +199,7 @@ practice:
             - ['$\frac{15}{\sqrt{10}} > 8.38$', 'F']
           fill_cols: 2
           box_w: 0.9
-          answer: '$\sqrt{37} \approx 6.08$, $3\pi \approx 9.42 > 5.20$, $\sqrt{5} \approx 2.24$, $15/\sqrt{10} \approx 4.74$.'
+          answer: '$\sqrt{37} \approx 6.08$, $3\sqrt{3} \approx 5.20$, $15/\sqrt{10} \approx 4.74$.'
         - id: pr6
           prompt: 'Select **all** possible values of $x$ for $x^3 = 375$.'
           select_all: true
@@ -238,11 +241,13 @@ plan: |
   - Share: one pair shows {ref:solvex}. Revoice it as have, want, ratio, solve.
   - MLL supports: the bank, the ratio box, labeled figures, talk in any language. "Round" means round the number, not a round shape. "Opposite" here means across from the angle.
 
-  **QuickNotes (3 min).** Hand out page 3 (the QuickNotes and {ref:allmkl}) now. Read together. Tie the "unknown on the bottom" bullet to {ref:findz} and {ref:solvex}, and the longest-side check to the 9.6 error.
+  **QuickNotes (3 min).** Students turn to page 2 (the QuickNotes and {ref:allmkl}) only now. Read together. Tie the "unknown on the bottom" bullet to {ref:findz} and {ref:solvex}, and the longest-side check to the 9.6 error.
 
-  **In-class practice (4 min, on their own).** {ref:allmkl} with the QuickNotes, no partner. From the 8 (adjacent to $M$): $LK = 8\tan 24^\circ \approx 3.6$ (multiply), $ML = \frac{8}{\cos 24^\circ} \approx 8.8$ (divide), and $\angle L = 66^\circ$. Watch for: $ML = 8\cos 24^\circ \approx 7.3$, shorter than the leg 8 (the longest-side check catches it), and $ML \approx 8.9$ from the rounded 3.6 with sine (the last QuickNotes bullet). Collect page 3: it shows who can pick the ratio and the operation alone before 4.7.
+  **In-class practice (4 min, on their own).** {ref:allmkl} with the QuickNotes, no partner. From the 8 (adjacent to $M$): $LK = 8\tan 24^\circ \approx 3.6$ (multiply), $ML = \frac{8}{\cos 24^\circ} \approx 8.8$ (divide), and $\angle L = 66^\circ$. Watch for: $ML = 8\cos 24^\circ \approx 7.3$, shorter than the leg 8 (the longest-side check catches it), and $ML \approx 8.9$ from the rounded 3.6 with sine (the last QuickNotes bullet). Collect the handout: page 2 shows who can pick the ratio and the operation alone before 4.7.
 
 guide_notes: |
+  **Compact layout (Dec 3).** The handout is one double-sided sheet: page 1 has the warm-up through {ref:allpqn} (the page break before the partner problems is gone), page 2 has the QuickNotes and {ref:allmkl}. Figures print a bit smaller and beside their text; {ref:allpqn}'s triangle is turned on its side (same measurements) and its three boxes sit in one row. Work space under {ref:findz}-{ref:allpqn} is 0.5 in, and the keys show the answer plus the one key step. Practice is one page: practice 1 choices in two columns, shorter key lines. No problem, number, or scaffold changed.
+
   **v2 (Nov 23).** 30 minutes. The old exit ticket ($\triangle MKL$, cut on Nov 19) is back as the in-class practice, {ref:allmkl}, under the QuickNotes on page 3, done alone with more work space; figure `4.6_exit` restored. {ref:solvex} now prints the side names from $\angle B$ (the 4.5 move), so the first partner problem is about the ratio and the divide; {ref:solvey} and {ref:allpqn} leave the names to pairs. No item cut: the plan went from 27 to 28 minutes (warm-up, QuickNotes, and collect each lost a minute). Practice unchanged.
 
   **Nov 19: cut for the core idea.** Scaffolded: the three ratio definitions are printed in a box above {ref:findz}, and the warm-up labels the same triangle {ref:findz} uses. Cut the calculator table (six values and "What do you notice?"): calculators were already in use in 4.5, and $\sin 50^\circ = \cos 40^\circ$ isn't needed to find a side. Cut the $\triangle KLM$ problem from words: its two sides repeat the multiply case in {ref:solvey}, and sketching from words is lesson 4.7. Cut the Check your understanding section ($\triangle END$ equations): practice 1 checks the same ratios, and lesson 4.10 does the full $\triangle END$ list. No extension item; the Buffer row is gone. The partner intro keeps only the rounding direction, the framing box is the question only, and the learning target is the LT1 QuickNotes heading. QuickNotes gained the {ref:findz} solve and the longest-side check and lost the "from words" bullet. Practice: cut old practice 2 ($JH$ and $GJ$ as expressions, the same move as {ref:solvey} and practice 3); renumbered 1-6.

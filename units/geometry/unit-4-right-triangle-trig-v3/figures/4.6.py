@@ -126,16 +126,17 @@ def p4() -> Figure:
 
 
 # Problem 4: right angle at Q, QN = 4, angle N = 60.
+# Compact pass (Dec 3): turned on its side (PQ along the bottom) so the figure is short.
 T5_Q = np.array((0.0, 0.0))
-T5_N = np.array((4.0, 0.0))
-T5_P = np.array((0.0, 4 * math.tan(D(60))))
-assert abs(T5_P[1] - 6.9282) < 1e-4 and abs(dist(T5_P, T5_N) - 8) < 1e-9
+T5_N = np.array((0.0, 4.0))
+T5_P = np.array((4 * math.tan(D(60)), 0.0))
+assert abs(T5_P[0] - 6.9282) < 1e-4 and abs(dist(T5_P, T5_N) - 8) < 1e-9
 assert abs(angle_deg(T5_P, T5_Q, T5_N) - 30) < 1e-6
 
 
 @figure(f"{S}_5")
 def p5() -> Figure:
-    f = Figure(width_in=1.7, height_in=2.4)
+    f = Figure(width_in=2.4, height_in=1.6)
     _tri(f, [T5_P, T5_Q, T5_N], "PQN", ra=1, ra_size=0.4)
     _ang(f, T5_N, T5_Q, T5_P, 60, 0.6, 1.1)
     f.side_label(T5_Q, T5_N, "4", T5_P)
