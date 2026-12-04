@@ -130,7 +130,6 @@ sections:
         demand: pwc
         prompt: 'Find all the missing sides and angles of right triangle $ABC$. Round to the nearest hundredth.'
         figure: '4.5_exit'
-        layout: stacked
         fill:
           - ['$\angle A =$', '$20^\circ$']
           - ['$BC \approx$', '2.39']
@@ -154,7 +153,7 @@ quicknotes:
       - 'Unknown on top: multiply. Unknown on the bottom: divide.'
 
 practice:
-  title: 'Working with ratios in right triangles: practice'
+  title: 'Ratios in right triangles: practice'
   rows:
     - cells:
         - id: pr1
@@ -163,33 +162,37 @@ practice:
           parts:
             - label: a.
               prompt: 'Show that this is a right triangle.'
-              work: 0.8
+              work: 0.3
               answer: '$8^2 + 15^2 = 64 + 225 = 289 = 17^2$, so it is a right triangle.'
             - label: b.
               prompt: 'Find the measures of the acute angles.'
-              work: 1.0
-              answer: 'The angle across from 8: $\tan^{-1}(8/15) \approx 28.07^\circ$. The other: $90^\circ - 28.07^\circ = 61.93^\circ$ (about $28^\circ$ and $62^\circ$).'
+              work: 0.35
+              answer: '$\tan^{-1}(8/15) \approx 28.07^\circ$ and $90^\circ - 28.07^\circ = 61.93^\circ$.'
+    - cells:
         - id: pr2
+          layout_ok: 'paired with Problem 1 the kite prints under the text and the row gets taller'
           target: LT2
           prompt: 'Kiran stakes his kite string into the ground. The string is 18 feet long and makes a $30^\circ$ angle with the ground. How high is the kite?'
           figure: '4.5_pr2'
-          layout: stacked
+          fig_w: 1.6
           fill: [['Height:', '9 ft']]
-          work: 0.8
-          answer: '$\sin 30^\circ = h/18$, so $h = 18 \sin 30^\circ = 9$ ft.'
+          work: 0.3
+          answer: '$h = 18 \sin 30^\circ = 9$ ft.'
     - cells:
         - id: pr3
+          layout_ok: 'one-cell rows are shorter here: paired, the figures print under the text'
           target: LT2
           prompt: '$\triangle ABC$ has a right angle at $C$. Select **all** the measurements that give the triangle a hypotenuse of 10 units.'
           figure: '4.5_pr3'
-          layout: stacked
+          fig_w: 1.2
           select_all: true
+          choice_cols: 3
           choices:
-            - 'Angle $A$ is $20^\circ$ and $BC$ is 2 units.'
-            - '$AC$ is 7 units and $BC$ is 3 units.'
-            - 'Angle $B$ is $50^\circ$ and $BC$ is 4 units.'
-            - 'Angle $A$ is $30^\circ$ and $BC$ is 5 units.'
-            - '$AC$ is 8 units and $BC$ is 6 units.'
+            - '$\angle A = 20^\circ$ and $BC = 2$'
+            - '$AC = 7$ and $BC = 3$'
+            - '$\angle B = 50^\circ$ and $BC = 4$'
+            - '$\angle A = 30^\circ$ and $BC = 5$'
+            - '$AC = 8$ and $BC = 6$'
           key: 'D, E'
           work: 0.3
           distractors:
@@ -197,53 +200,57 @@ practice:
             B: '$\sqrt{49 + 9} = \sqrt{58} \approx 7.62$; picking it means adding the legs, $7 + 3 = 10$'
             C: '$4/\cos 50^\circ \approx 6.22$, not 10'
           answer: 'D: $5/\sin 30^\circ = 10$. E: $\sqrt{64 + 36} = 10$.'
+    - cells:
         - id: pr4
+          layout_ok: 'one-cell rows are shorter here: paired, the figures print under the text'
           target: LT1
           prompt: '$\angle B$ is an acute angle in a right triangle. The ratio of the adjacent leg to the hypotenuse is 0.45. How many degrees is $\angle B$?'
           choices: ['$27^\circ$', '$30^\circ$', '$60^\circ$', '$63^\circ$']
-          choice_cols: 2
+          choice_cols: 4
           key: D
           work: 0.3
           distractors:
             A: 'used $\sin^{-1}(0.45)$; that is the other acute angle'
             B: 'guessed from $\sin 30^\circ = 0.5$'
             C: 'guessed from $\cos 60^\circ = 0.5$'
-          answer: '$\cos B = 0.45$, so $\angle B = \cos^{-1}(0.45) \approx 63.26^\circ$.'
-    - page_break_before: true
-      cells:
+          answer: '$\angle B = \cos^{-1}(0.45) \approx 63.26^\circ$.'
+    - cells:
         - id: pr5
+          layout_ok: 'one-cell rows are shorter here: paired, the figures print under the text'
           target: LT2
           prompt: 'Here is $\triangle ABC$. Find the length of side $AB$.'
           figure: '4.5_pr5'
-          layout: stacked
+          fig_w: 1.6
           fill: [['$AB =$', '$2\sqrt{3} \approx 3.46$']]
           box_w: 1.3
-          work: 0.8
-          answer: '$\tan 30^\circ = AB/6$, so $AB = 6 \tan 30^\circ = 6/\sqrt{3} = 2\sqrt{3} \approx 3.46$ units.'
+          work: 0.3
+          answer: '$AB = 6 \tan 30^\circ$'
+    - cells:
         - id: pr6
           target: LT2
           prompt: 'Find the lengths of $AD$ and $BD$.'
           figure: '4.5_pr6'
-          layout: stacked
+          fig_w: 2.1
           fill:
             - ['$BD =$', '5']
             - ['$AD \approx$', '2.08']
-          work: 0.8
-          answer: '$BD = \sqrt{13^2 - 12^2} = 5$. $\angle ABD = \angle C$ and $\tan C = 5/12$, so $AD = 5 \cdot (5/12) = 25/12 \approx 2.08$ (about 2.1).'
+          fill_cols: 2
+          box_w: 0.9
+          work: 0.35
+          answer: '$BD = \sqrt{13^2 - 12^2} = 5$. $\tan C = \tfrac{5}{12}$, so $AD = 5 \cdot \tfrac{5}{12} \approx 2.08$.'
     - heading: 'SBA review'
       cells:
         - id: pr7
           prompt: 'Here is a line on a graph. Write its equation in the form $y = mx + b$, where $m$ is the slope and $b$ is the $y$-intercept.'
           figure: '4.5_pr7'
-          layout: stacked
           fill: [['$y =$', '$\frac{1}{2}x$']]
-          work: 0.5
-          answer: 'The line passes through (0, 0) and (40, 20), so $m = 20/40 = 1/2$ and $b = 0$: $y = \frac{1}{2}x$.'
+          work: 0.2
+    - cells:
         - id: pr8
+          layout_ok: 'one-cell rows are shorter here: paired, the figures print under the text'
           prompt: 'Find the value of $n$: $5^n = 5^{11} \cdot 5^3$'
           fill: [['$n =$', '14']]
-          work: 0.6
-          answer: 'Add the exponents: $11 + 3 = 14$, so $n = 14$.'
+          work: 0.2
   selected: []
 
 plan: |
@@ -277,6 +284,8 @@ plan: |
   **In-class practice (5 min, on their own).** {ref:solve} with the QuickNotes; the partner ratio bank is not on this page. Look for the right ratio for each side: from the $70^\circ$ angle, $BC$ is adj (cos) and $AC$ is opp (sin), both with the hyp. Watch for tan with the hypotenuse, or $BC$ and $AC$ swapped. If many students pick the wrong ratio, start 4.6 with a quick label-the-sides sort. Collect page 3.
 
 guide_notes: |
+  **Compact layout (Dec 3).** Handout still 3 pages: the LT2 QuickNotes bullet "You need one acute angle and one side" answers {ref:need}, so the notes can't share page 2 with it, and pages 1-2 can't hold everything before the notes. {ref:solve} prints its figure beside the text. Practice: figures beside their text, select-all choices in symbols (same measurements), choices in rows, shorter key answers, title shortened. No problem, number, or scaffold changed.
+
   **Nov 19: cut for the core idea.** Printed the rocket triangle (the warm-up now names two sides and picks an estimate instead of drawing), the 7-24-25 triangle with its Pythagorean check (the sketch problem and the right-triangle part are cut, so {ref:ratios} is one problem), the {ref:p2} triangle (was a sketch from words), and the three ratios above the partner problems. {ref:p1} moved to Together so the ratio choice is modeled once. Cut the extension and its "If you finish early" line, the partner intro (talk move and hints), and the section subtitles. The Check your understanding item is partner {ref:need} again (source Activity 2 #5) with one open box; its 3-box frame gave the answer. Practice unchanged.
 
   **Nov 19 (round 2): no exit ticket.** The exit item is now {ref:solve} (the only problem that finds every missing part from one angle and one side, so it tests the claim in {ref:need}; from the same $70^\circ$ angle, $BC$ needs cos and $AC$ needs sin). The handout prints only the Warm-up heading.

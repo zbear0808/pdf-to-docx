@@ -8,6 +8,7 @@ source: '4.1 Student Notes; 4.1 Practice Problems'
 numbering: auto
 headings: warmup
 numbering_after_notes: continue
+notes_height: 1.6
 targets:
   - id: LT1
     understand: 'Students will understand that all right triangles with the same acute angle are similar (AA), so knowing one acute angle fixes the ratio of the side lengths.'
@@ -61,14 +62,13 @@ sections:
         figure: '4.1_partner_pno'
         fill: [['$z =$', '5']]
         box: 1.3
-        page_break_after: true
         answer: '$\triangle GHJ \sim \triangle NOP$ by AA: both have a right angle and a $53^\circ$ angle. Similar triangles have equal side ratios, so $\frac{z}{3} = \frac{15}{9}$ and $z = 5$.'
 
   - kind: partner
+    page_break_before: true
     intro: 'Read the rules three times. Read 3: underline every number.'
     box:
-      - '**The ADA ramp rules**'
-      - 'The Americans with Disabilities Act (ADA) has these rules for ramps:'
+      - '**The ADA (Americans with Disabilities Act) ramp rules**'
       - '• A ramp is required for any change in level greater than 2 inches.'
       - '• A ramp has a maximum (biggest) slope of 1 : 12 (about 4.8°).'
       - '• A ramp has a minimum (smallest) width of 36 inches.'
@@ -82,24 +82,24 @@ sections:
         demand: dm
         prompt: 'A school has 4 steps to the front door. Each step is 7 inches tall, so the total rise is 28 inches. Design a ramp for the school that follows the ADA rules.'
         figure: '4.1_ramp'
-        layout: stacked
         parts:
           - label: a.
             prompt: 'A 1 : 12 slope means 12 inches across for every 1 inch up. How far across (horizontal) does the ramp go? Give inches and feet (12 inches = 1 foot).'
             fill: [['Run:', '336 in = 28 ft']]
             box_w: 1.7
-            work: 0.4
+            work: 0.3
             answer: '$12 \times 28 = 336$ in, $336 \div 12 = 28$ ft'
           - label: b.
             prompt: 'Does the ramp need a flat rest platform in the middle? Explain.'
-            work: 0.8
+            work: 0.6
             answer: 'No. 28 ft is less than 30 ft, so one ramp run is enough.'
           - label: c.
             prompt: 'Sketch your ramp on the picture. Label the run and the flat landings. Write the width next to the ramp.'
             work: 0.25
-            answer: 'See the picture. Any run of 336 in or more is fine.'
+            answer: 'See the picture. Any run of 336 in or more.'
 
   - kind: notes
+    new_page: false
 
   - kind: apply
     items:
@@ -117,8 +117,8 @@ sections:
           - label: b.
             target: LT1
             prompt: 'A bigger flared side also makes a $5.7^\circ$ angle with the ground. Explain why its rise : run ratio is still 1 : 10.'
-            work: 1.4
-            answer: 'Both flared sides are right triangles with a $5.7^\circ$ angle, so they are similar (AA). Similar triangles have equal side ratios, so rise : run is 1 : 10 for both.'
+            work: 0.7
+            answer: 'Both are right triangles with a $5.7^\circ$ angle, so they are similar (AA). Similar triangles have equal side ratios, so both are 1 : 10.'
 
 quicknotes:
   - target: LT1
@@ -139,68 +139,48 @@ practice:
     - cells:
         - n: '1'
           prompt: 'The ADA says a ramp must have an angle less than or equal to 4.8°. A 4.8° angle in a right triangle has a 1 : 12 ratio for the legs. Decide if each ramp below meets the ADA rule.'
+          figure: '4.1_pr1'
+          layout: stacked
+          layout_ok: 'the five ramps print in one strip across the full width'
           work: 0.25
-          answer: 'A, C, and D meet the rule. B and E do not.'
-    - cells:
-        - n: ''
-          prompt: 'Triangle A'
-          figure: '4.1_pr1_a'
-          fill: [['Meets the rule?', 'A: yes, 1 : 12']]
-        - n: ''
-          prompt: 'Triangle C'
-          figure: '4.1_pr1_c'
-          fill: [['Meets the rule?', 'C: yes, 1 : 12']]
-          box_w: 1.7
-    - cells:
-        - n: ''
-          prompt: 'Triangle B'
-          figure: '4.1_pr1_b'
-          fill: [['Meets the rule?', 'B: no, too steep']]
-          box_w: 1.7
-        - n: ''
-          prompt: 'Triangle D'
-          figure: '4.1_pr1_d'
-          fill: [['Meets the rule?', 'D: yes, 1 : 15']]
-          box_w: 1.7
-    - cells:
-        - n: ''
-          prompt: 'Triangle E'
-          figure: '4.1_pr1_e'
-          fill: [['Meets the rule?', 'E: no, about 7.7°']]
-          box_w: 1.7
-          work: 0.25
-          answer: '15 is the hypotenuse, not the run. The run is about 14.9, so 2 : 14.9 is steeper than 1 : 12.'
+          answer: 'E: 15 is the hypotenuse, so the run is about 14.9, and 2 : 14.9 is steeper than 1 : 12.'
     - cells:
         - n: '2'
           prompt: 'Find the lengths of $AC$ and $DE$ using any method. Check your answers with a different method.'
           figure: '4.1_pr2'
-          work: 1.2
+          fig_w: 2.1
+          work: 0.5
           fill: [['$AC =$', '13'], ['$DE =$', '24']]
-          answer: 'Pythagorean Theorem: $AC = \sqrt{5^2 + 12^2} = 13$ and $DE = \sqrt{26^2 - 10^2} = 24$. Similar triangles: scale 2, so $DE = 2 \cdot 12 = 24$.'
+          fill_cols: 2
+          box_w: 0.9
+          answer: '$AC = \sqrt{5^2 + 12^2} = 13$, $DE = \sqrt{26^2 - 10^2} = 24$. Or scale 2: $DE = 2 \cdot 12$.'
     - cells:
         - n: '3'
           prompt: 'In the diagram, segments $AC$ and $DE$ are parallel, and line $DC$ is perpendicular to both. $BD = \tfrac{4}{3}$. Find $DE$.'
           figure: '4.1_pr3'
+          fig_w: 0.9
           choices: ['$\tfrac{1}{3}$', '1', '3', '6']
+          choice_cols: 4
           key: B
-          work: 0.55
-          answer: '$\triangle EBD \sim \triangle ABC$ (AA). Scale $\tfrac{4/3}{4} = \tfrac{1}{3}$, so $DE = \tfrac{1}{3} \cdot 3 = 1$.'
+          work: 0.4
+          answer: '$\triangle EBD \sim \triangle ABC$, scale $\tfrac{1}{3}$, so $DE = 1$.'
         - n: '4'
           prompt: 'In $\triangle ABC$, $\angle A = 35^\circ$ and $\angle B = 20^\circ$. In $\triangle DEF$, $\angle D = 35^\circ$ and $\angle F = 125^\circ$. Are the triangles similar? Explain.'
-          work: 1.5
+          work: 0.8
           answer: 'Yes. $\angle C = 125^\circ$ and $\angle E = 20^\circ$, so both have $35^\circ$, $20^\circ$, $125^\circ$ (AA).'
     - heading: 'SBA review'
       cells:
         - n: '5'
           prompt: 'Find the value of $k$ so that the line $2x + 3k = y$ passes through the point $(4,\ 20)$.'
-          work: 1.2
+          work: 0.45
+          layout_ok: 'paired with Problem 6 the grid prints under the text and the page runs longer'
           answer: '$2(4) + 3k = 20$, so $3k = 12$ and $k = 4$.'
+    - cells:
         - n: '6'
-          prompt: ['Solve the system by graphing. Shade the solution.', '$y > -\tfrac{2}{3}x + 1$', '$y \le \tfrac{2}{3}x - 3$']
+          prompt: ['Solve the system by graphing. Shade the solution.', '$y > -\tfrac{2}{3}x + 1$ and $y \le \tfrac{2}{3}x - 3$']
           figure: '4.1_pr6'
-          layout: stacked
           work: 0.5
-          answer: 'The lines meet at $(3, -1)$. Upper line dashed, lower line solid. Shade between them, right of $(3, -1)$.'
+          answer: 'Lines meet at $(3, -1)$. Upper dashed, lower solid. Shade between them, right of $(3, -1)$.'
   selected: []
 
 plan: |
@@ -233,11 +213,13 @@ plan: |
   - In {ref:ramp}, part b doesn't name the 30 ft rule and part c doesn't print the 36 in width, so pairs find both in the box. If a pair is stuck, ask "Which rule is about a long ramp?" Any run of 336 in or more is correct; the ramp surface is about 337.2 in at about 4.8°.
   - MLL supports: word bank on page 1, labeled figures, the optional start on {ref:pno}, talk in any language. "Similar" has its math meaning (same shape), not "kind of alike."
 
-  **QuickNotes (3 min).** Hand out page 3 (QuickNotes and {ref:flared}) only now: its LT1 bullets answer {ref:pno}, and its LT2 bullets answer {ref:ramp} part a. Start from one pair's {ref:pno} explanation, then read the bullets.
+  **QuickNotes (3 min).** The QuickNotes and {ref:flared} are on page 2, under {ref:ramp} (compact layout, Dec 3; the handout is one double-sided sheet). The LT1 bullets answer {ref:pno}, which is on page 1 and done before pairs turn the page. The LT2 bullets restate the 1 : 12 meaning that {ref:ramp} part a already prints; they don't give the run, the 30 ft rule, or the width. Start from one pair's {ref:pno} explanation, then read the bullets.
 
-  **In-class practice (4 min, on their own).** {ref:flared} with the QuickNotes. Part a is the routine step (the 1 : 10 ratio is printed). Part b is the core idea on its own, with no start: look for the matching $5.7^\circ$ angle (with the right angle), "similar", and "same ratio". Watch for "because the rule says 1 : 10", which repeats the given; ask what the two flared sides have in common. Collect page 3: part b shows who has the idea before 4.5.
+  **In-class practice (4 min, on their own).** {ref:flared} with the QuickNotes. Part a is the routine step (the 1 : 10 ratio is printed). Part b is the core idea on its own, with no start: look for the matching $5.7^\circ$ angle (with the right angle), "similar", and "same ratio". Watch for "because the rule says 1 : 10", which repeats the given; ask what the two flared sides have in common. Collect the sheet: part b shows who has the idea before 4.5.
 
 guide_notes: |
+  **Compact layout (Dec 3).** Handout 3 → 2 pages (one sheet): the ramp picture prints beside its text at 3.5 in, the QuickNotes and {ref:flared} sit under {ref:ramp} on page 2, and a few key answers and work spaces are shorter. Practice: the five ramps in practice 1 are one strip with five yes/no boxes, figures beside their text, and shorter key answers. No problem, number, or scaffold changed.
+
   **v2 (Nov 23).** 30 minutes. {ref:flared} (the old exit item, the last partner problem since Nov 19) is now the in-class practice under the QuickNotes on page 3, done on their own. Cut the ramp-safety problem (context, no math); its question is the spoken launch for {ref:ramp}, and the photo stays in `assets/4.1/`. {ref:together_a} prints the Pythagorean setup; {ref:ramp} parts b and c no longer name the 30 ft rule or print the 36 in width, so pairs read them from the rules box. Practice unchanged.
 
   **Nov 19 (round 2): no exit ticket.** The exit item is now {ref:flared} (part b asks why a bigger $5.7^\circ$ flared side is still 1 : 10, the core idea for any size; no other problem asks it). The handout prints only the Warm-up heading; "The ADA ramp rules" is now the bold first line of the rules box.

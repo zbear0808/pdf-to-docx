@@ -229,10 +229,10 @@ def pr1() -> Figure:
         else:
             assert np.isclose(dist(A, C) / s, hyp)
             f.side_label(A, C, f"{hyp:g}", center=B, size=11)
-        f.text((i * slot + 0.05, 0.78), name, size=11)
+        f.text((i * slot + 0.05, 0.7), name, size=11)
         bx = i * slot + max_w / 2   # Dec 3: the yes/no box sits under each ramp (was a fill row under the strip)
-        f.poly([(bx - 0.45, -0.42), (bx + 0.45, -0.42), (bx + 0.45, -0.92), (bx - 0.45, -0.92)], lw=1.0)
-        f.text((bx, -0.67), "yes" if ok else "no", layer="answer", size=11)
+        f.poly([(bx - 0.45, -0.34), (bx + 0.45, -0.34), (bx + 0.45, -0.82), (bx - 0.45, -0.82)], lw=1.0)
+        f.text((bx, -0.58), "yes" if ok else "no", layer="answer", size=11)
     return f
 
 
