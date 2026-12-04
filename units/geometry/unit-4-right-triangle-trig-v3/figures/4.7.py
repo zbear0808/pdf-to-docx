@@ -80,9 +80,10 @@ assert round(dist(T1_A, T1_B), 1) == 5.4 and abs(angle_deg(T1_B, T1_A, T1_C) - 4
 def p1() -> Figure:
     f = Figure(width_in=2.8, height_in=2.4)
     _tri(f, [T1_A, T1_B, T1_C], "ABC", layer=R, ra=2, ra_size=0.3)
-    _ang(f, T1_A, T1_B, T1_C, 42, 0.8, 1.3, layer=R, size=10)
-    f.side_label(T1_A, T1_C, "4 cm", T1_B, layer=R, size=10)
-    f.side_label(T1_A, T1_B, r"$AB \approx 5.4$", T1_C, layer=R, size=10, offset_pt=24)
+    # Compact pass (Dec 3): labels 12 pt so the key sketch can print smaller (key_fig_w 1.35).
+    _ang(f, T1_A, T1_B, T1_C, 42, 0.8, 1.3, layer=R, size=12)
+    f.side_label(T1_A, T1_C, "4 cm", T1_B, layer=R, size=12)
+    f.side_label(T1_A, T1_B, r"$AB \approx 5.4$", T1_C, layer=R, size=12, offset_pt=28)
     return f
 
 

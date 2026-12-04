@@ -33,10 +33,8 @@ sections:
           - ['$\sin B = 0.4848$, so $\angle B \approx$', '$29^\circ$']
           - ['$\cos A = 0.5878$, so $\angle A \approx$', '$54^\circ$']
           - ['$\tan W = 19.0811$, so $\angle W \approx$', '$87^\circ$']
-        fill_cols: 1
+        fill_cols: 2
         box_w: 0.9
-        work: 0.3
-        answer: '$\sin^{-1}(0.4848) \approx 29^\circ$, $\cos^{-1}(0.5878) \approx 54^\circ$, $\tan^{-1}(19.0811) \approx 87^\circ$.'
 
   - kind: together
     target: LT1
@@ -44,7 +42,7 @@ sections:
       - '**arcsine**: the arcsine of a number between 0 and 1 is the acute angle whose sine is that number.'
       - '**arccosine**: the arccosine of a number between 0 and 1 is the acute angle whose cosine is that number.'
       - '**arctangent**: the arctangent of a positive number is the acute angle whose tangent is that number.'
-      - '$\theta = \text{arcsin}\left(\dfrac{\text{opp}}{\text{hyp}}\right) \quad \theta = \text{arccos}\left(\dfrac{\text{adj}}{\text{hyp}}\right) \quad \theta = \text{arctan}\left(\dfrac{\text{opp}}{\text{adj}}\right)$'
+      - '$\theta = \text{arcsin}\left(\frac{\text{opp}}{\text{hyp}}\right) \quad \theta = \text{arccos}\left(\frac{\text{adj}}{\text{hyp}}\right) \quad \theta = \text{arctan}\left(\frac{\text{opp}}{\text{adj}}\right)$'
       - 'Calculator keys: $\sin^{-1}$, $\cos^{-1}$, $\tan^{-1}$. The $-1$ is not an exponent.'
     items:
       - id: ex_sin
@@ -59,53 +57,45 @@ sections:
           - ['$\angle C =$', '$\text{arcsin}\left(\frac{9}{10}\right) \approx 64^\circ$', '', 1.9]
           - ['$\angle B = 90^\circ - \angle C \approx$', '$26^\circ$', '', 0.9]
           - ['$AC = \sqrt{10^2 - 9^2} \approx$', '4.4', '', 0.9]
-        work: 0.4
-        answer: 'From $C$, 9 is opp and 10 is hyp, so arcsin.'
 
   - kind: partner
     target: LT1
-    page_break_before: true
-    intro: 'Round angles to the nearest degree.'
     items:
       - id: legs
         minutes: 2
         target: LT1
         type: cr
         demand: pwc
-        prompt: 'Find the angle marked ?.'
+        prompt: 'Find the angle marked ?. Round to the nearest degree.'
         figure: '4.10_5'
-        fig_w: 1.5
+        fig_w: 1.3
         frame:
           - ['$? =$', '$\text{arctan}\left(\frac{27}{38}\right) \approx 35^\circ$', '', 1.9]
-        work: 0.4
-        answer: '27 and 38 are both legs: opp and adj from the angle.'
       - id: ex_cos
         minutes: 4
         target: LT1
         type: cr
         demand: pwc
-        prompt: 'Find $\angle D$ and $\angle E$.'
+        prompt: 'Find $\angle D$ and $\angle E$ to the nearest degree.'
         figure: '4.10_2'
         fig_w: 1.9
         frame:
           - ['$\angle D =$', '$\text{arccos}\left(\frac{4}{7}\right) \approx 55^\circ$', '', 1.9]
-          - ['$\angle E \approx$', '$35^\circ$', '', 0.9]
-        work: 0.6
-        answer: 'From $D$, 4 is adj and 7 is hyp. $\angle E = 90^\circ - 55^\circ = 35^\circ$, or from $E$, 4 is opp: $\text{arcsin}\left(\frac{4}{7}\right) \approx 35^\circ$.'
+          - ['$\angle E \approx$', '$90^\circ - 55^\circ = 35^\circ$', '', 1.9]
       - id: synth
         minutes: 5
         target: LT1
         type: cr
         demand: dm
         prompt:
-          - 'In $\triangle END$, $\sin\theta = \dfrac{e}{n}$, $\cos\theta = \dfrac{d}{n}$, $\tan\theta = \dfrac{e}{d}$, and $\theta + \alpha = 90^\circ$.'
+          - 'In $\triangle END$, $\sin\theta = \frac{e}{n}$, $\cos\theta = \frac{d}{n}$, $\tan\theta = \frac{e}{d}$, and $\theta + \alpha = 90^\circ$.'
           - 'Write every equation you can that starts with $\theta =$ or $\alpha =$.'
         figure: '4.10_7'
         fig_w: 1.6
-        box: 1.8
+        box: 1.1
         answer:
-          - '$\theta = \text{arcsin}\left(\dfrac{e}{n}\right) = \text{arccos}\left(\dfrac{d}{n}\right) = \text{arctan}\left(\dfrac{e}{d}\right) = 90^\circ - \alpha$;'
-          - '$\alpha = \text{arcsin}\left(\dfrac{d}{n}\right) = \text{arccos}\left(\dfrac{e}{n}\right) = \text{arctan}\left(\dfrac{d}{e}\right) = 90^\circ - \theta$'
+          - '$\theta = \text{arcsin}\left(\frac{e}{n}\right) = \text{arccos}\left(\frac{d}{n}\right) = \text{arctan}\left(\frac{e}{d}\right) = 90^\circ - \alpha$;'
+          - '$\alpha = \text{arcsin}\left(\frac{d}{n}\right) = \text{arccos}\left(\frac{e}{n}\right) = \text{arctan}\left(\frac{d}{e}\right) = 90^\circ - \theta$'
 
   - kind: notes
 
@@ -119,7 +109,7 @@ sections:
         demand: dm
         prompt: 'The **incline** of a ramp is how steep it is: its angle with the ground. In a parking garage, the greatest safe incline is $8.5^\circ$. Is this ramp safe? Explain.'
         figure: '4.10_exit'
-        layout: stacked
+        fig_w: 2.6
         frame:
           - ['Ramp angle $=$', '$\text{arctan}\left(\frac{15}{95}\right) \approx 9^\circ$', '', 1.9]
         work: 1.2
@@ -144,7 +134,7 @@ notes_figure: '4.10_def'
 notes_fig_w: 2.1
 
 practice:
-  title: 'Using trigonometric ratios to find angles: practice'
+  title: 'Using trig ratios to find angles: practice'
   rows:
     - cells:
         - id: pr1
@@ -157,19 +147,15 @@ practice:
             - ['$\cos B = 0.2588$, so $\angle B \approx$', '$75^\circ$']
             - ['$\tan C = 0.3640$, so $\angle C \approx$', '$20^\circ$']
           box_w: 0.9
-          work: 0.8
-          answer: '$\sin^{-1}(0.6820) \approx 43^\circ$, $\cos^{-1}(0.2588) \approx 75^\circ$, $\tan^{-1}(0.3640) \approx 20^\circ$.'
         - id: pr2
           target: LT1
           type: cr
           demand: pwc
           prompt: 'Find $\theta$ to the nearest degree.'
           figure: '4.10_p2'
-          layout: stacked
-          fill: [['$\theta \approx$', '$16^\circ$']]
-          box_w: 0.9
-          work: 1.0
-          answer: 'Opp 7, adj 24: $\theta = \text{arctan}(7/24) \approx 16^\circ$.'
+          fig_w: 1.8
+          fill: [['$\theta =$', '$\text{arctan}(7/24) \approx 16^\circ$']]
+          box_w: 1.9
     - cells:
         - id: pr3
           target: LT1
@@ -177,36 +163,31 @@ practice:
           demand: pwc
           prompt: 'Find $\theta$ to the nearest degree.'
           figure: '4.10_p3'
-          layout: stacked
-          fill: [['$\theta \approx$', '$49^\circ$']]
-          box_w: 0.9
-          work: 1.0
-          answer: 'Adj 13, hyp 20: $\theta = \text{arccos}(13/20) \approx 49^\circ$.'
+          fig_w: 1.4
+          fill: [['$\theta =$', '$\text{arccos}(13/20) \approx 49^\circ$']]
+          box_w: 1.9
         - id: pr4
           target: LT1
           type: cr
           demand: pwc
           prompt: 'Find $\theta$ to the nearest degree.'
           figure: '4.10_p4'
-          layout: stacked
-          fill: [['$\theta \approx$', '$33^\circ$']]
-          box_w: 0.9
-          work: 1.0
-          answer: 'Opp 6, hyp 11: $\theta = \text{arcsin}(6/11) \approx 33^\circ$.'
-    - page_break_before: true
-      cells:
+          fig_w: 1.5
+          fill: [['$\theta =$', '$\text{arcsin}(6/11) \approx 33^\circ$']]
+          box_w: 1.9
+    - cells:
         - id: pr5
           target: LT1
           type: sr
           demand: pwc
-          prompt: 'Which equation gives $\theta$? Then find $\theta$ to the nearest degree.'
+          prompt: 'Which equation gives $\theta$? Find $\theta$ to the nearest degree.'
           figure: '4.10_p5'
-          layout: stacked
+          fig_w: 1.1
           choices:
-            - '$\theta = \text{arcsin}\left(\dfrac{12}{15}\right)$'
-            - '$\theta = \text{arctan}\left(\dfrac{9}{12}\right)$'
-            - '$\theta = \text{arccos}\left(\dfrac{9}{15}\right)$'
-            - '$\theta = \text{arctan}\left(\dfrac{12}{9}\right)$'
+            - '$\theta = \text{arcsin}\left(\frac{12}{15}\right)$'
+            - '$\theta = \text{arctan}\left(\frac{9}{12}\right)$'
+            - '$\theta = \text{arccos}\left(\frac{9}{15}\right)$'
+            - '$\theta = \text{arctan}\left(\frac{12}{9}\right)$'
           choice_cols: 2
           key: B
           distractors:
@@ -215,8 +196,8 @@ practice:
             D: 'flipped the tangent ratio (adj over opp)'
           fill: [['$\theta \approx$', '$37^\circ$']]
           box_w: 0.9
-          work: 0.5
-          answer: 'From $\theta$: opp 9, adj 12, so $\text{arctan}(9/12) \approx 37^\circ$. (A, C, and D give $53^\circ$, the other angle.)'
+          work: 0.3
+          answer: 'Opp 9, adj 12, so arctan.'
         - id: pr6
           target: LT2
           type: cr
@@ -225,16 +206,16 @@ practice:
           parts:
             - label: a.
               prompt: 'Show that it is a right triangle.'
-              work: 0.7
-              answer: ['$20^2 + 21^2 = 400 + 441 = 841 = 29^2$,', 'so it is a right triangle.']
+              work: 0.5
+              answer: '$20^2 + 21^2 = 841 = 29^2$'
             - label: b.
               prompt: 'Find the two acute angles to the nearest degree.'
               fill:
                 - ['Angle across from the 20 side $\approx$', '$44^\circ$']
                 - ['Angle across from the 21 side $\approx$', '$46^\circ$']
               box_w: 0.9
-              work: 0.6
-              answer: '$\text{arctan}(20/21) \approx 44^\circ$; $90^\circ - 44^\circ = 46^\circ$.'
+              work: 0.3
+              answer: '$\text{arctan}(20/21)$; $90^\circ - 44^\circ$'
     - cells:
         - id: pr7
           target: LT1
@@ -242,24 +223,22 @@ practice:
           demand: dm
           prompt: 'A 15 ft ladder leans on a wall. The foot of the ladder is 4 ft from the wall. The ladder is safe when its angle with the ground is from $70^\circ$ to $80^\circ$. Is the ladder safe?'
           figure: '4.10_p7'
-          fig_w: 1.1
-          work: 0.6
+          fig_w: 1.05
           frame:
-            - ['The angle with the ground is about', '$75^\circ$', '.', 0.9]
+            - ['Angle with the ground $\approx$', '$75^\circ$', '', 0.9]
             - ['So the ladder', 'is', 'safe.', 0.9]
-          answer: 'Adj 4, hyp 15: $\text{arccos}(4/15) \approx 75^\circ$. That is between $70^\circ$ and $80^\circ$, so it is safe.'
         - id: pr8
           target: LT1
           type: cr
           demand: dm
           prompt: 'Sam says $\angle A = \text{arcsin}\left(\dfrac{5}{12}\right)$. Do you agree? Explain, then find $\angle A$.'
           figure: '4.10_p8'
-          layout: stacked
-          work: 0.6
+          fig_w: 2.0
+          work: 0.3
           frame:
             - ['I agree / disagree with Sam because', '12 is not the hypotenuse', '.', 1.9]
             - ['$\angle A \approx$', '$23^\circ$', '', 0.9]
-          answer: 'Disagree. 5 and 12 are the legs (opp and adj), so use arctan: $\angle A = \text{arctan}(5/12) \approx 23^\circ$. (The hypotenuse is 13.)'
+          answer: 'Disagree. 5 and 12 are legs, so $\text{arctan}(5/12)$.'
   selected: []
 
 plan: |
@@ -290,11 +269,13 @@ plan: |
   - Share: one pair shows {ref:ex_cos}. Revoice it as "name the sides from the angle, then pick the inverse."
   - MLL supports: the definitions box, labeled figures, a first box in each problem that shows the inverse, talk in any language. "Inverse" means "undo." "Opposite" means across from the angle, not "the other one."
 
-  **QuickNotes (3 min).** Hand out page 3 (the QuickNotes and {ref:ramp}) only now: one bullet names the sides in {ref:ex_cos}. Read together and tie that bullet to the share.
+  **QuickNotes (3 min).** The QuickNotes and {ref:ramp} are on the back (page 2). Students turn the sheet over only now: one bullet names the sides in {ref:ex_cos}. Read together and tie that bullet to the share.
 
-  **In-class practice (4 min, on their own).** {ref:ramp} with the QuickNotes, no partner. Read the problem aloud once and point at "incline" and its meaning; give no other help. Read the first box: from the ramp angle, 15 is opp and 95 is adj, so $\text{arctan}\left(\frac{15}{95}\right) \approx 8.97^\circ$, more than $8.5^\circ$, so not safe. Watch for: $\text{arcsin}\left(\frac{15}{95}\right)$, which treats the run as the hypotenuse; it also rounds to $9^\circ$, so only the box shows the error. $\text{arctan}\left(\frac{95}{15}\right) \approx 81^\circ$ flips the ratio. Collect page 3: it shows who can pick the inverse alone.
+  **In-class practice (4 min, on their own).** {ref:ramp} with the QuickNotes, no partner. Read the problem aloud once and point at "incline" and its meaning; give no other help. Read the first box: from the ramp angle, 15 is opp and 95 is adj, so $\text{arctan}\left(\frac{15}{95}\right) \approx 8.97^\circ$, more than $8.5^\circ$, so not safe. Watch for: $\text{arcsin}\left(\frac{15}{95}\right)$, which treats the run as the hypotenuse; it also rounds to $9^\circ$, so only the box shows the error. $\text{arctan}\left(\frac{95}{15}\right) \approx 81^\circ$ flips the ratio. Collect the sheet: {ref:ramp} shows who can pick the inverse alone.
 
 guide_notes: |
+  **Compact layout (Dec 3).** One double-sided sheet: Problems 1-4 on the front, the QuickNotes and {ref:ramp} on the back (the QuickNotes still don't share a page with {ref:ex_cos}, whose answer a bullet states). The partner page break is gone; the warm-up boxes print two per row; "Round to the nearest degree" moved from the partner intro into {ref:legs} and {ref:ex_cos}; the {ref:synth} box is 1.1 in; {ref:ramp} has its figure beside the text. Key: the reason lines under {ref:ex_sin} and {ref:legs} are cut (the plan has the think-aloud and the Watch for), and the $\angle E$ box in {ref:ex_cos} shows $90^\circ - 55^\circ = 35^\circ$. Practice fits one page: smaller figures (the 13-20 triangle in practice 3 is redrawn with the 13 leg upright, same sides and angle; the ladder wall is shorter), the reason lines moved into wider $\theta =$ boxes (practice 2-4) or cut (1, 7), and the title is shorter. No item, number, scaffold, or minute changed.
+
   **v2 (Nov 23).** 30 minutes. The old exit ticket (the parking-garage ramp, cut on Nov 19) is back as the in-class practice, {ref:ramp}, under the QuickNotes on page 3, done alone; figure `4.10_exit` restored. Its first box still asks for the inverse ($\text{arcsin}\left(\frac{15}{95}\right)$ also rounds to $9^\circ$); the two frames that compared the angle and gave the conclusion became one open "Explain." The other problems already printed the known steps, so they are unchanged. No item cut: the warm-up, Together, QuickNotes, and collect each lost a minute, and the plan stays at 30. Practice unchanged.
 
   **Nov 19: cut for the core idea.** The warm-up is now source Activity 2 #1, #3, #4 (angle from a ratio) with the keys named: it reviews the 4.5 inverse keys every problem uses. The converse warm-up is cut (no handout problem needs it; practice 6a has it). The definitions are a box above {ref:ex_sin}, not an unnumbered item. {ref:ex_sin} is the one modeled problem and prints the steps that finish the triangle; {ref:synth} prints the $\theta$ ratios and the angle sum, so pairs write only the equations that start with $\theta =$ or $\alpha =$. "Use arcsin" and "Use arccos" are gone, and the first box in each problem asks for the inverse (on the ramp exit ticket, cut in round 2, arcsin and arctan both rounded to $9^\circ$). Cut: $\triangle GHJ$ (same arctan case as {ref:legs}), the 42-40 problem (same arcsin case as {ref:ex_sin}), $EF$ in {ref:ex_cos}, the Synthesis heading, the partner-intro hints, the Buffer row, and the Check your understanding item (8, 15, 17: the same move as {ref:legs} and the same item as 4.5 practice 1b). No extension. Practice unchanged.

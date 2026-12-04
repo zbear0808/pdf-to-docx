@@ -178,9 +178,13 @@ assert abs(angle_deg(R3[0], R3[1], R3[2]) - 49.4584) < 1e-4
 
 @figure(f"{S}_p3")
 def pr3() -> Figure:
-    f = Figure(width_in=1.7, height_in=1.9)
-    _q_tri(f, R3, 1, 0, (1, 2), [(0, 1, "13", 2), (0, 2, "20", 1)],
-           r"$\theta \approx 49^\circ$", (2.0, 14.0), 2.5, 4.5, 1.2, mark=r"$\theta$")
+    # Compact (Dec 3): the 13 leg stands vertical so the triangle is wider than tall (same sides and angle).
+    T = np.array([(0.0, 13.0), (0.0, 0.0), (math.sqrt(231), 0.0)])
+    assert abs(dist(T[0], T[2]) - 20) < 1e-9 and abs(dist(T[0], T[1]) - 13) < 1e-9
+    assert abs(angle_deg(T[0], T[1], T[2]) - 49.4584) < 1e-4
+    f = Figure(width_in=1.9, height_in=1.7)
+    _q_tri(f, T, 1, 0, (1, 2), [(0, 1, "13", 2), (0, 2, "20", 1)],
+           r"$\theta \approx 49^\circ$", (10.0, 11.0), 2.5, 4.5, 1.2, mark=r"$\theta$")
     return f
 
 
@@ -225,11 +229,11 @@ assert abs(L_ang - 74.534) < 1e-3 and 70 <= L_ang <= 80
 def pr7() -> Figure:
     f = Figure(width_in=1.6, height_in=2.6)
     f.seg((-2.0, 0.0), (6.0, 0.0))
-    f.seg(L_base, (4.0, 16.0), lw=3.0)
+    f.seg(L_base, (4.0, 15.2), lw=3.0)
     f.seg(L_foot, L_top, lw=2.0)
     f.right_angle(L_base, L_foot, L_top, size=0.7)
     f.arc(L_foot, L_base, L_top, r=1.4)
-    f.label((4.0, 16.0), "wall", italic=False, direction=(1, 0), size=10)
+    f.label((4.0, 8.0), "wall", italic=False, direction=(1, 0), size=10)
     f.label((-1.5, 0.0), "ground", italic=False, direction=(0, 1), size=10)
     f.side_label(L_foot, L_top, "15 ft", L_base, size=11)
     f.side_label(L_foot, L_base, "4 ft", L_top, size=11)

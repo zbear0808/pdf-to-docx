@@ -44,7 +44,6 @@ sections:
         prompt: 'Find the missing side in each triangle.'
         figure: 'Unit 4 Review_1'
         fig: wide
-        layout: stacked
         work: 0.6
         fill: [['$AC =$', '$48$'], ['$FJ \approx$', '$\sqrt{73} \approx 8.5$']]
         fill_cols: 2

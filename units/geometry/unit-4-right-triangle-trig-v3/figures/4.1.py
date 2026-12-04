@@ -111,7 +111,7 @@ def ramp() -> Figure:
         prof += [(x, (k + 1) * STEP_IN * sy), (x + tread, (k + 1) * STEP_IN * sy)]
     prof += [(-land, top), (0, top), (0, 0)]
     foot = (-land - RUN_IN, 0)
-    f = Figure(width_in=5.0, height_in=2.5)   # v2: printed stacked at full size, so pairs have room to sketch
+    f = Figure(width_in=3.8, height_in=1.9)   # Dec 3: printed beside the text (was 5.0 x 2.5 stacked)
     f.seg((foot[0] - land - 15, 0), (25, 0))
     f.poly(prof, closed=False)
     f.seg((0, top), (0, top + 70))
@@ -205,6 +205,37 @@ def pr1_e() -> Figure:
     return _ramp_tri(run, 2, False, hyp=15)
 
 
+PR1 = [("A", 12, 1, True, None), ("B", 30, 40, False, None), ("C", 120, 10, True, None),
+       ("D", 15, 1, True, None), ("E", math.sqrt(15 ** 2 - 2 ** 2), 2, False, 15)]
+
+
+@figure(f"{S}_pr1")
+def pr1() -> Figure:
+    """Dec 3: the five practice 1 ramps in one strip (each ramp at its own scale, true shape)."""
+    slot, max_w, max_h = 1.42, 1.05, 0.55
+    f = Figure(width_in=6.9, height_in=3.0)
+    for i, (name, run, rise, ok, hyp) in enumerate(PR1):
+        assert (math.degrees(math.atan(rise / run)) <= 4.8) == ok, name
+        s = min(max_w / run, max_h / rise)
+        x0 = i * slot + (max_w - run * s) / 2
+        A, B, C = np.array((x0, 0.0)), np.array((x0 + run * s, 0.0)), np.array((x0 + run * s, rise * s))
+        f.poly([A, B, C])
+        f.dots([A, B, C], size=8)
+        m = min(0.06, 0.7 * rise * s)
+        f.poly([B + (-m, 0), B + (-m, m), B + (0, m)], closed=False, lw=1.2)
+        f.side_label(B, C, f"{rise:g}", center=A, size=11)
+        if hyp is None:
+            f.side_label(A, B, f"{run:g}", center=C, size=11)
+        else:
+            assert np.isclose(dist(A, C) / s, hyp)
+            f.side_label(A, C, f"{hyp:g}", center=B, size=11)
+        f.text((i * slot + 0.05, 0.78), name, size=11)
+        bx = i * slot + max_w / 2   # Dec 3: the yes/no box sits under each ramp (was a fill row under the strip)
+        f.poly([(bx - 0.45, -0.42), (bx + 0.45, -0.42), (bx + 0.45, -0.92), (bx - 0.45, -0.92)], lw=1.0)
+        f.text((bx, -0.67), "yes" if ok else "no", layer="answer", size=11)
+    return f
+
+
 @figure(f"{S}_pr2")
 def pr2() -> Figure:
     t = math.atan2(12, 5)
@@ -265,12 +296,13 @@ def pr6() -> Figure:
     x = (b2 - b1) / (m1 - m2)
     assert np.isclose(x, 3) and np.isclose(m1 * x + b1, -1)
     assert 0 > m1 * 5 + b1 and 0 <= m2 * 5 + b2   # test point (5, 0) is in both
-    f = Figure(width_in=2.8, height_in=2.8)
-    axes(f, -5, 5, -5, 5, labels_every=100)   # numbers go along the bottom and left edges, clear of the lines
+    f = Figure(width_in=2.15, height_in=2.15)   # Dec 3: printed beside the text at its drawn size (was 2.8, placed 2.3)
+    axes(f, -5, 5, -5, 5, labels_every=100, size=8.5)   # numbers go along the bottom and left edges, clear of the lines
     for v in range(-5, 6):
         if v:
-            num_label(f, (v, -5), v, (0, -11))
-            num_label(f, (-5, v), v, (-11, 0))
+            if v % 2 == 0:   # Dec 3: every other number on the x-axis so they fit at this size
+                num_label(f, (v, -5), v, (0, -10), size=8.5)
+            num_label(f, (-5, v), v, (-10, 0), size=8.5)
     plot_line(f, m1, b1, layer="answer", dashed=True)
     plot_line(f, m2, b2, layer="answer")
     region = np.array([(3, -1), (5, m2 * 5 + b2), (5, m1 * 5 + b1)])

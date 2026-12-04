@@ -32,7 +32,6 @@ sections:
           - 'EQUATION: $32^2+384^2=c^2$, so $c=\sqrt{1024+147456}=\sqrt{148480}\approx 385.3$ in.'
           - 'The ramp is about 385.3 inches long (about 32.1 ft). Every 1:12 ramp has the same angle, about $4.8^\circ$.'
         figure: Unit 4 Summary Notes_4.1
-        layout: stacked
         work: 0
   - kind: plain
     title: '4.4 Naming the sides'
