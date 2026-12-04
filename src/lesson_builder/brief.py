@@ -192,7 +192,7 @@ SKIP = {
                            "minutes", "no_answer", "choices", "choice_cols"},
                   "Part": {"key", "distractors", "rubric", "scoring", "answer", "points", "no_answer"}},
 }
-FIGURE_FIELDS = {"Item": ["figure", "fig_w", "fig", "key_figure", "layout", "draw"],
+FIGURE_FIELDS = {"Item": ["figure", "fig_w", "fig", "key_figure", "layout", "layout_ok", "draw"],
                  "Draw": ["height", "steps_w", "key_figure", "key_fig_w", "key_note"]}
 
 

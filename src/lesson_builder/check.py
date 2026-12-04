@@ -543,6 +543,8 @@ def check_spec(unit: UnitSpec, lesson: LessonSpec, figures: dict | None = None) 
                     issues.append(f"ERROR {label}: drawing task without a key figure (key_figure, draw.key_figure, "
                                   "or a registered figure with an answer layer)")
     issues += _key_pattern(seqs[False], where) + _key_pattern(seqs[True], f"{where} practice")
+    from .space import spec_space_issues
+    issues += spec_space_issues(unit, lesson, figures)
     if needs_answers:
         from .integrity import answer_cues
         from .render import guide_markdown

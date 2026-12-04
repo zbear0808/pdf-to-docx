@@ -173,6 +173,7 @@ class Item(_Scored):
     fig: Optional[Literal["small", "medium", "wide"]] = None   # size word instead of fig_w (FIG_SIZES)
     key_figure: Optional[str] = None
     layout: Literal["side", "stacked"] = "side"
+    layout_ok: Optional[str] = None  # reason the white space around this item is fine; skips the space checks
     choices: Optional[list[str]] = None
     choice_cols: int = 1
     answer: Optional[Lines] = None

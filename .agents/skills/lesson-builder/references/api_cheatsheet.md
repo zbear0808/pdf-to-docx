@@ -12,7 +12,7 @@ Checked against `src/lesson_builder/` (Nov 25). If this sheet and the code disag
 | `ingest SRC... -o OUT [--no-render]` | DOCX/PDF to Markdown with math, `_media/`, `_pages/` |
 | `figs UNIT [-l STEM]... [--no-sheet] [--force]` | figures only (seconds): lint, print size, `_temp/figures/<stem>_sheet.png` (only `figs` writes the sheet; `build` doesn't) |
 | `build UNIT [-l STEM]... [--strict] [--force-figures] [--no-packets] [--no-fit] [--no-retain]` | figures, DOCX, PDF, fit, checks, page-fill report, **retain + verify**, renders, diff; packets only without `-l` |
-| `check UNIT [-l STEM]... [--no-outputs]` | spec checks (incl. answer cues) + PDF checks of existing output: pages, key answers, student/key label positions (0.5 pt), key text Word cut off, actual-size figure widths (0.3 mm) |
+| `check UNIT [-l STEM]... [--no-outputs\|--spec-only]` | spec checks (incl. answer cues, white space beside stacked figures) + PDF checks of existing output: pages, key answers, student/key label positions (0.5 pt), key text Word cut off, actual-size figure widths (0.3 mm), page fill, two-cell row balance. `--spec-only` (= `--no-outputs`) reads no PDFs: seconds, run it after every YAML edit |
 | `resolve UNIT [-l STEM]...` | resolved document + exact model facts in `_temp/specs/<stem>/resolved.json`; no figures or Word |
 | `check-pdfs STUDENT.pdf KEY.pdf [--max-pages 3]` | any student/key pair |
 | `retain UNIT [-l STEM]... [--verify-only]` | figure bundle `output/figures/<stem>/` + README (build runs it) |
@@ -23,7 +23,7 @@ Checked against `src/lesson_builder/` (Nov 25). If this sheet and the code disag
 
 `-l` matches the file stem or `id`; repeatable. Exit code 1 means errors. Quote stems with spaces.
 
-**Build log lines to read:** `<id> handout 3p/3: p1 0.4 in [1-3]; p2 ...` (slack and items per page), `WARN handout p2: 2.1 in empty while p1 is full; page break before ...`, `handout OVER: item 7 starts p4 (budget 3)`, `p4 starts after a page break` (shrinking won't help), `WARN key: item 5 is on key p2 but student p1`, `item 4: the key answer needs 0.57 in; work gives 0.50 in, so both copies get 0.57 in` (workspace grew to hold the key answer; it can push items to the next page), `figures retained: <dir> (N files)`, `pages to review`. Page-fill and growth lines are log lines, not counted errors.
+**Build log lines to read:** `<id> handout 3p/3: p1 0.4 in [1-3]; p2 ...` (slack and items per page), `WARN handout p2: 2.1 in empty while p1 is full; page break before ...`, `handout OVER: item 7 starts p4 (budget 3)`, `p4 starts after a page break` (shrinking won't help), `WARN key: item 5 is on key p2 but student p1`, `item 4: the key answer needs 0.57 in; work gives 0.50 in, so both copies get 0.57 in` (workspace grew to hold the key answer; it can push items to the next page), `figures retained: <dir> (N files)`, `pages to review`. Growth lines are log lines, not counted errors. Uneven fill (`p2: 2.1 in empty while p1 is full`) and student/key page mismatches are counted WARNs (section 5, White space).
 
 **Output checks (`build` and `check`):** every item and part label must start within 0.5 pt of the same spot on the student copy and the key; the ERROR names the first label that moved on each page, so the cause is the content just above it. Each key answer's closing words must be in the key PDF (Word drops text that overflows a fixed box). Figures drawn with `Figure(actual_size=...)` must print within 0.3 mm of their drawn width. Don't measure these by hand.
 
@@ -68,6 +68,7 @@ A document sees `figures.py` names plus its own `figures/<stem>.py` (own file wi
 | `figure` / `key_figure` | None | registered name or path; an unknown name is a check ERROR |
 | `fig` / `fig_w` | None | `fig: small\|medium\|wide` = 1.6 / 2.4 / 3.4 in; `fig_w` wins; neither = drawn width |
 | `layout` | side | `stacked` = image under the text |
+| `layout_ok` | None | `layout_ok: "<reason>"` waives the white-space checks for this item or practice cell (stacked figure, short one-cell row, unused room in a two-cell row). Say why, e.g. `'the room beside the figure is the drawing space'` |
 | `choices`* / `choice_cols`* | None / 1 | 3-4 choices, at most 10 |
 | `key`* / `select_all`* / `distractors`* | None / false / {} | `key: C` (or `'B, C, E'`); prints `[C]` before `answer` unless it starts with `[`. `distractors: {A: 'added instead of multiplied'}` |
 | `answer`* | None | str or list. MC without `key`: `'[B] reason'` |
@@ -175,6 +176,8 @@ def q2() -> Figure:
 | Text | odd `$`; `___` | `$3 and $5` money-as-math; `''` in a block scalar; `TODO` left in; `header_right` |
 | Layout | box under 0.9 in; minutes over budget; points ≠ `total_points`; unknown figure name; print under 7 pt (student or key copy); figure wider than its room; label touching ink; colour on a student figure; figure-file error; pages over budget; student/key page count or item numbers differ; red on student copy | print under 8 pt; side or angle labels not to scale; mixed prime styles; colour or under 150 dpi asset |
 | Bundle | retained PNG missing or not matching the DOCX image (build/`retain`) | |
+| White space, spec (`check --spec-only`; `space.py`) | figure under its text (`layout: stacked`, or any figure in a one-cell practice row: practice cells always stack) with ≥ 4.0 in free beside it, figure ≥ 0.8 in tall, and the text fits beside it (≤ figure height + 1 in at the side width). Fix: `layout: side`; in practice, pair it with another item in a two-cell row | the same with ≥ 3.0 in free (or a flatter figure, or longer text); a one-cell practice row under about 1.5 in next to another one-cell row (same block): pair them |
+| White space, built (`build`, `check`) | two-cell row (practice or `columns: 2`) whose shorter cell leaves ≥ 2.5 in unused, from the builder's estimates in `_temp/specs/<stem>/layout.json` (not counted when the taller cell's own blank workspace is that tall); a 2-page practice set whose pages use ≤ 9.5 in together ("should fit on one page") | the same row at ≥ 1.5 in, or ≥ 2.5 in when the short cell asks for a drawing (set its `work`); a page that is not the last with > 2.5 in empty at the bottom (not after an explicit page break or before the QuickNotes page); last page < 25% used ("could merge"); `p2: ... empty while p1 is full`; an item on a different page in the key than on the student copy |
 
 ## 6. Math in document text (`$...$` to Word OMML)
 

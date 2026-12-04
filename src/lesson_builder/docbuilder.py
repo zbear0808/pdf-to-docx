@@ -484,6 +484,7 @@ class Handout:
     def __init__(self, margins=0.6, size=SIZE, key=False):
         self.key = key
         self.grown: list[tuple] = []   # (where, field, set inches, inches used): workspace grown for the key
+        self.placements: list = []     # space.Placement per item (student copies), for _temp/specs/<stem>/layout.json
         self.doc = Document()
         self.size = size
         sec = self.doc.sections[0]
