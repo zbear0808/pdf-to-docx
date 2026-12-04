@@ -1,71 +1,224 @@
-# Lesson 5.1 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.1'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.1'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Solids of rotation'
+notes_title: 'Solids of rotation'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  What solid do you get when a flat shape spins around a line?
+materials: 'Pencil; a paper triangle and a pencil for the teacher demo'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 1 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'When a flat shape spins around a line (the axis of rotation), every point traces a circle around that line. The solid is the shape and its mirror image across the axis, joined by circles.'
+    able_to: 'Name and sketch the solid made by rotating a two-dimensional shape around a given axis.'
+    standard: 'G-GMD.B.4'
+  - id: LT2
+    understand: 'Slicing a solid of rotation through its axis and keeping one side gives back the shape that was rotated.'
+    able_to: 'Draw the two-dimensional shape and the axis that make a given solid of rotation.'
+    standard: 'G-GMD.B.4'
 
 sections:
   - kind: warmup
+    bank: ['cylinder', 'cone', 'sphere', 'rectangular prism', 'pyramid']
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: warmup
+        minutes: 3
+        type: cr
+        demand: mem
+        prompt: 'Name each solid.'
+        figure: '5.1_warmup'
+        fill:
+          - ['A:', 'cylinder']
+          - ['B:', 'cone']
+          - ['C:', 'sphere']
+          - ['D:', 'rectangular prism']
+        fill_cols: 2
+        box_w: 1.25
+
   - kind: together
+    target: LT1
+    box:
+      - 'The dashed line is the **axis of rotation**. Spinning a flat shape around it makes a **solid of rotation**.'
     items:
-      - id: together_1
+      - id: cone
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.1_example'
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'Spin the triangle around the axis. Name the solid. Sketch it on the figure.'
+        figure: '5.1_cone'
+        fill: [['Solid:', 'cone']]
+        box_w: 1.2
+        answer: 'The corner on the right traces the circle at the bottom. The top point is on the axis, so it stays put.'
+
   - kind: partner
+    target: LT1
     items:
-      - minutes: 11
+      - id: tube
+        minutes: 3
         target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
+        type: cr
+        demand: pwc
+        prompt: 'The rectangle is 1 unit away from the axis. Spin it around the axis. Name the solid. Sketch it on the figure.'
+        figure: '5.1_tube'
+        fill: [['Solid:', 'a cylinder with a hole (a tube)']]
+        box_w: 2.3
+        frame:
+          - ['There is a hole because', 'no part of the rectangle touches the axis', '.', 2.6]
+        answer: 'Every point of the rectangle is at least 1 unit from the axis.'
+      - id: profiles
+        minutes: 3
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt: 'Draw the flat shape that makes each solid when you spin it around the dashed axis. Draw it in the box next to the solid.'
+        figure: '5.1_profiles'
+        work: 0
+        answer: 'Cake: a step shape (two rectangles stacked, the top one narrower). Bagel: a circle that does not touch the axis.'
+
+  - kind: notes
+
   - kind: apply
+    target: LT2
     items:
-      - minutes: 5
-        target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+      - id: telescope
+        minutes: 5
+        target: LT2
+        type: cr
+        demand: dm
+        prompt: 'Draw a flat shape and an axis of rotation that would make this telescope. Draw them under the telescope.'
+        figure: '5.1_telescope'
+        work: 0
+        answer: 'A horizontal axis, with a step shape of three rectangles on one side of it. Each rectangle is closer to the axis than the one before.'
 
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can name and sketch the solid made by spinning a flat shape.'
+    bullets:
+      - '**Axis of rotation**: the line the shape spins around. **Solid of rotation**: the solid the spinning shape makes.'
+      - 'Each point of the shape traces a circle around the axis. A point on the axis stays put.'
+      - 'To sketch the solid: draw the mirror image of the shape across the axis, then join the two sides with ovals (circles seen at a slant).'
+      - 'A shape that does not touch the axis makes a solid with a hole.'
+  - target: LT2
+    title: 'I can draw the flat shape that makes a solid of rotation.'
+    bullets:
+      - 'Cut the solid in half along its axis. One side of the cut is the shape.'
+      - 'Draw the axis first, then the outline on one side of it.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Solids of rotation: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pr1
+          target: LT1
+          prompt: 'Sketch the solid you get when you spin the curve around the horizontal line.'
+          figure: '5.1_p1'
+          work: 0
+          answer: 'A round solid with a bump at the right end: the curve, its mirror image under the line, and ovals at the ends.'
+        - id: pr2
+          target: LT2
+          prompt: 'Draw a flat shape and a vertical axis of rotation that would make the barrel.'
+          figure: '5.1_p2'
+          work: 0
+          answer: 'A vertical axis, with the right half of the barrel outline next to it: a shape with flat top and bottom and a side that bulges out.'
+    - cells:
+        - id: pr3
+          target: LT1
+          prompt: 'Each shape spins around its dashed axis. Write the number of the shape that makes each solid.'
+          figure: '5.1_p3'
+          fill:
+            - ['cylinder:', '2']
+            - ['sphere:', '3']
+            - ['cone:', '1']
+          fill_cols: 3
+          box_w: 0.9
+          answer: 'The rectangle makes a cylinder, the half circle a sphere, the triangle a cone.'
+        - id: pr4
+          target: LT1
+          prompt: 'The rectangle spins around one of its sides.'
+          figure: '5.1_p4'
+          parts:
+            - label: a.
+              prompt: 'Spin it around the 4 in side.'
+              fill:
+                - ['radius =', '2 in']
+                - ['height =', '4 in']
+              fill_cols: 2
+              box_w: 0.9
+            - label: b.
+              prompt: 'Spin it around the 2 in side.'
+              fill:
+                - ['radius =', '4 in']
+                - ['height =', '2 in']
+              fill_cols: 2
+              box_w: 0.9
+            - label: c.
+              prompt: 'Do you get the same cylinder both times? Explain.'
+              work: 0.5
+              answer: 'No. In a, the cylinder is tall and thin. In b, it is short and wide.'
+    - heading: 'SBA review'
+      cells:
+        - id: pr5
+          prompt: 'Right triangle $ABC$ is shown. Select **all** the expressions equal to the length of side $BC$.'
+          figure: '5.1_p5'
+          select_all: true
+          choices:
+            - '$\sqrt{4.9^2 + 6^2}$'
+            - '$\sqrt{6^2 - 4.9^2}$'
+            - '$4.9 \sin 55^\circ$'
+            - '$\dfrac{4.9}{\sin 55^\circ}$'
+            - '$4.9 \tan 55^\circ$'
+            - '$\dfrac{4.9}{\tan 55^\circ}$'
+            - '$6 \cos 55^\circ$'
+            - '$\dfrac{6}{\cos 55^\circ}$'
+          choice_cols: 4
+          key: 'B, F, G'
+          distractors:
+            A: 'added the squares; $AB = 6$ is the hypotenuse'
+            D: 'used sine; $4.9$ is opposite $\angle B$ and $BC$ is adjacent'
+          answer: '$AB = 6$ is the hypotenuse. From $\angle B$, $BC$ is adjacent and $AC = 4.9$ is opposite, so $BC = 6\cos 55^\circ = \dfrac{4.9}{\tan 55^\circ} \approx 3.4$.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** First lesson of Unit 5 (solid geometry). Students already know the names of common solids (grades 7-8) and reflecting across a line (Unit 1). Today a flat shape spins around a line and makes a solid. Lesson 5.2 cuts solids with planes (cross-sections), and 5.3 builds pyramids out of dilations.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that each point of the spinning shape traces a circle around the axis, so the solid's outline is the shape plus its mirror image across the axis, and that going backward, one side of the solid's outline is the shape. Spend whole-class time on the {ref:cone} demo and the {ref:tube} share (the hole). Printed so you can move past them: the solid names (warm-up bank), the definitions box, the shapes and axes on every figure, the empty boxes with axes in {ref:profiles}. Open: the names, the sketches, the "because" in {ref:tube}, both shapes in {ref:profiles}, and in {ref:telescope} the axis too.
+
+  **Objective.** Students will name and sketch the solid made by spinning a flat shape around an axis, and draw the shape and axis that make a given solid. **Standard.** G-GMD.B.4. SMP 7.
+
+  **Quick look (28 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
-  | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:cone} | Teacher + class |
+  | 8-18 | With a partner: Problems {num:tube}-{num:profiles} | Students (pairs), 2 min share |
+  | 18-21 | QuickNotes | Teacher + class |
+  | 21-26 | In-class practice: Problem {num:telescope} | Students, on their own |
+  | 26-28 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Point to each drawing and read the bank aloud. Ask "Which of these could you make by spinning something?" (A, B, C; not D). Leave the answer open; {ref:cone} tests it.
+
+  **Together (5 min, doc camera).** Tape a paper right triangle to a pencil along one leg and spin the pencil between your hands. Ask "What do you see?" (a cone). On the figure: "This corner is 2 units from the axis, so it traces a circle of radius 2. The top point is on the axis, so it doesn't move." Draw the mirror image of the triangle across the axis, then the oval at the bottom (dashed in back). Students copy the sketch and write cone.
+  - Advancing (if time): "What if the triangle spins around its slanted side?" (two cones base to base).
+
+  **With a partner (10 min).** {ref:tube} (3 min), {ref:profiles} (3 min), then a 2 min share of {ref:tube}. Turn and talk in any language, then share in English.
+  - Assessing: "How far is this corner from the axis? What does it trace?" "Which point stays put?"
+  - Advancing: "What would change if the rectangle touched the axis?" (no hole: a plain cylinder).
+  - Watch for: in {ref:tube}, a solid cylinder with no hole, or only the rectangle spun to one side. In {ref:profiles}, drawing the whole cake (both sides) or a rectangle for the bagel. One side of the axis is enough; both sides are fine too.
+  - MLL supports: labeled figures, the definitions box, the bank, the optional "because" frame. Act out the spin with the pencil. "Axis" is the spinning line, not the x-axis or y-axis.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now: the notes state the mirror-image move and the hole rule from {ref:cone} and {ref:tube}. Read together. Tie "One side of the cut is the shape" to {ref:profiles}.
+
+  **In-class practice (5 min, on their own).** {ref:telescope} with the QuickNotes, no partner. Students choose the axis (horizontal, through the middle of the tubes) and draw a three-step shape on one side of it. Watch for: a vertical axis (that makes a stack of disks, not a telescope) and a shape drawn across both sides with the axis on its edge. Collect the handout: page 2 shows who can go from the solid back to the shape alone.
+
+guide_notes: |
+  **Built Dec 3 from IL Geometry Unit 5 Lesson 1.** One double-sided sheet: warm-up and Problems {num:cone}-{num:profiles} on the front, the QuickNotes and {ref:telescope} on the back. Practice is one page.
+
+  **Source changes.** Warm-up photos (slinky, eraser, hut, cube) replaced by line drawings and a naming bank: the photos don't print in black and white, and the names are the review today needs. Activity 1 (tape a shape to a pencil, predict group members' solids) is now the teacher demo in {ref:cone} plus {ref:tube}, a new case (a shape away from the axis makes a hole). Activity 2 kept the cake and the bagel ({ref:profiles}); the vase was cut (the same move as practice 2, the barrel), and the dumbbell was cut (the source box used a diagonal axis with no new idea). Are You Ready for More (spin a line) cut as an extension. The flag spun around a different axis (summary) is an advancing question in the plan. The cool-down (telescope) is the in-class practice.
+
+  **Practice.** Kept IL practice 1, 2, 3, 7. Practice 4 is new: the same rectangle spun around each side makes two different cylinders (it sets up volume later in the unit). Cut IL practice 4 (shaded circle area) and 6 (octagon area): IL Unit 4 Lessons 11-12 are not in our Unit 4. Cut IL practice 5 (area of $ABCD$): the same figure is the 5.2 SBA review. Answers to selected problems dropped to keep the practice on one page.
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling, or how neat the sketch is. Accept home-language words, "tube", "pipe", or "donut shape" when the sketch is right, and a shape drawn on either side of the axis (or both sides).

@@ -1,71 +1,229 @@
-# Lesson 5.3 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.3'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.3'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Creating cross-sections by dilating'
+notes_title: 'Cross-sections are dilations'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  How is a pyramid built out of dilations?
+materials: 'Pencil, ruler'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 3 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'The horizontal cross-sections of a pyramid or cone are dilations of the base with the top point as the center. The scale factors go from 0 at the top to 1 at the base.'
+    able_to: 'Find the scale factor of a cross-section from its distance below the top, and use it to find the side lengths or radius of the cross-section.'
+    standard: 'G-GMD.B.4, G-SRT.A.2'
 
 sections:
   - kind: warmup
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: warmup
+        minutes: 3
+        type: cr
+        demand: pwoc
+        prompt: 'Dilate $\triangle BCD$ using center $P$ and scale factor $\frac{1}{2}$. Label the image $B''C''D''$.'
+        figure: '5.3_warmup'
+        frame:
+          - ['Each side of $\triangle B''C''D''$ is', '$\frac{1}{2}$', 'as long as the matching side of $\triangle BCD$.', 0.9]
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: half
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.3_example'
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt:
+          - 'The square pyramid is 12 cm tall. Its base has sides of 8 cm.'
+          - 'The cross-section 6 cm below the top $P$ is a dilation of the base with center $P$.'
+        figure: '5.3_pyr'
+        fill:
+          - ['Scale factor $k =$', '$\frac{1}{2}$']
+          - ['Side of the cross-section $=$', '4 cm']
+        fill_cols: 1
+        box_w: 1.1
+        answer: '$k = \dfrac{6}{12} = \dfrac{1}{2}$, and $\dfrac{1}{2} \cdot 8 = 4$ cm.'
+
   - kind: partner
+    target: LT1
     items:
-      - minutes: 11
+      - id: more
+        minutes: 3
         target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
+        type: cr
+        demand: pwc
+        prompt: 'Use the pyramid in {ref:half}.'
+        parts:
+          - label: a.
+            prompt: 'The cross-section 9 cm below $P$:'
+            fill:
+              - ['$k =$', '$\frac{3}{4}$']
+              - ['side $=$', '6 cm']
+            fill_cols: 2
+            box_w: 1.0
+            answer: '$\tfrac{9}{12} = \tfrac{3}{4}$ and $\tfrac{3}{4} \cdot 8 = 6$ cm.'
+          - label: b.
+            prompt: 'What is $k$ at the top point $P$? What is $k$ at the base?'
+            fill:
+              - ['at $P$: $k =$', '0']
+              - ['at the base: $k =$', '1']
+            fill_cols: 2
+            box_w: 1.0
+            answer: 'At $P$ the cross-section is a single point.'
+      - id: cone
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt:
+          - 'A circle with radius 6 cm lies flat on a desk. Point $P$ is 9 cm directly above its center.'
+          - 'Dilate the circle from $P$ with every scale factor from 0 to 1.'
+        figure: '5.3_cone'
+        fill:
+          - ['The dilations stack up to make a', 'cone']
+          - ['Radius when $k = \frac{2}{3}$:', '4 cm']
+          - ['How far below $P$?', '6 cm']
+        fill_cols: 1
+        box_w: 1.0
+        answer: '$\tfrac{2}{3} \cdot 6 = 4$ cm and $\tfrac{2}{3} \cdot 9 = 6$ cm.'
+
+  - kind: notes
+
   - kind: apply
+    target: LT1
     items:
-      - minutes: 5
+      - id: khufu
+        minutes: 5
         target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt:
+          - 'The Pyramid of Khufu in Egypt was about 144 m tall. Its base is a square with sides of 231 m.'
+          - 'A cross-section is 96 m above the ground. It is a dilation of the base with center at the top.'
+        figure: '5.3_khufu'
+        fill:
+          - ['Scale factor $k =$', '$\frac{1}{3}$']
+          - ['Dimensions:', '77 m by 77 m']
+        fill_cols: 1
+        box_w: 1.4
+        work: 0.9
+        answer: '$144 - 96 = 48$ m below the top, so $k = \dfrac{48}{144} = \dfrac{1}{3}$ and $\dfrac{1}{3} \cdot 231 = 77$ m.'
 
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I know that the cross-sections of a pyramid are dilations of its base.'
+    bullets:
+      - 'A horizontal cross-section of a pyramid or cone is a dilation of the base. The center is the top point.'
+      - '$k = \dfrac{\text{distance below the top}}{\text{height}}$. At the top $k = 0$ (a point). At the base $k = 1$.'
+      - 'Each length in the cross-section is $k$ times the matching length in the base.'
+      - 'Height measured from the ground? Subtract it from the full height to get the distance below the top.'
+      - 'A circle base gives a cone. A square base gives a square pyramid.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Creating cross-sections by dilating: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pr1
+          target: LT1
+          prompt: 'Each picture shows a parallelogram in a plane, dilated from a center above the plane with a scale factor between 0 and 1. Write the scale factor for each: $\frac{1}{4}$, $\frac{1}{2}$, or $\frac{3}{4}$.'
+          figure: '5.3_p1'
+          layout: stacked
+          layout_ok: 'the three panels need the full width; the boxes sit in one row under them'
+          fill:
+            - ['A:', '$\frac{1}{2}$']
+            - ['B:', '$\frac{3}{4}$']
+            - ['C:', '$\frac{1}{4}$']
+          fill_cols: 3
+          box_w: 0.9
+          answer: 'Compare each image side with the matching base side: A half as long, B three fourths, C one fourth.'
+    - cells:
+        - id: pr2
+          target: LT1
+          prompt: 'A square pyramid is 15 m tall. Its base has sides of 10 m. A horizontal cross-section has sides of 4 m. How far below the top is it?'
+          fill:
+            - ['$k =$', '$\frac{2}{5}$']
+            - ['distance below the top $=$', '6 m']
+          fill_cols: 1
+          box_w: 1.0
+          work: 0.5
+          answer: '$k = \dfrac{4}{10} = \dfrac{2}{5}$, and $\dfrac{2}{5} \cdot 15 = 6$ m.'
+        - id: pr4
+          prompt: 'A plane cuts the cube through the two thick edges. (Lesson 5.2)'
+          figure: '5.3_p4'
+          parts:
+            - label: a.
+              prompt: 'What shape is the cross-section?'
+              fill: [['Shape:', 'rectangle']]
+              box_w: 1.3
+            - label: b.
+              prompt: 'Why is it not a square?'
+              work: 0.5
+              answer: 'Two sides are edges of the cube. The other two go across faces, so they are longer.'
+    - cells:
+        - id: pr3
+          target: LT1
+          prompt: 'The bottom of this solid is a square with sides of 1. The top is a square with sides of $\frac{1}{2}$. The horizontal cross-sections are dilations of the bottom square from a point above it. Which scale factors are in the solid?'
+          figure: '5.3_p3'
+          choices:
+            - 'between 0 and $\frac{1}{2}$'
+            - 'between 0 and 1'
+            - 'between $\frac{1}{4}$ and $\frac{3}{4}$'
+            - 'between $\frac{1}{2}$ and 1'
+          key: D
+          distractors:
+            A: 'looked at the missing top part of the pyramid instead of the solid'
+            B: 'treated it as a whole pyramid that comes to a point'
+            C: 'used the area of the top ($\frac{1}{4}$) instead of its side'
+          answer: 'The top sides are $\frac{1}{2}$ and the bottom sides are 1, so $k$ goes from $\frac{1}{2}$ to 1.'
+    - heading: 'SBA review'
+      cells:
+        - id: pr5
+          prompt: 'A 4 m rope goes from a stake in the ground to the top of a tent pole. It makes a $20^\circ$ angle with the ground. How tall is the pole? Round to the nearest tenth.'
+          figure: '5.3_p5'
+          fill: [['$h \approx$', '1.4 m']]
+          work: 0.5
+          answer: '$\sin 20^\circ = \dfrac{h}{4}$, so $h = 4\sin 20^\circ \approx 1.4$ m.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** In 5.2 students sliced solids and saw that the slices of a pyramid keep the same shape and shrink to a point. Today they see why: each slice is a dilation of the base (Unit 3), with the top point as the center. Lesson 5.4 asks what that does to area.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that a cross-section of a pyramid or cone is the base dilated from the top point, and that the scale factor is the distance below the top divided by the height (0 at the top, 1 at the base). Spend whole-class time on {ref:half} and the {ref:cone} share. Printed so you can move past them: every measurement on the figures, and the sentence "is a dilation of the base with center $P$" in {ref:half}. Open: every $k$, every length, and the solid in {ref:cone}. In {ref:khufu} the distance below the top is not given; students subtract first.
+
+  **Objective.** Students will find the scale factor of a cross-section of a pyramid or cone and use it to find the cross-section's lengths. **Standards.** G-GMD.B.4, G-SRT.A.2. SMP 7.
+
+  **Quick look (27 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
-  | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:half} | Teacher + class |
+  | 8-17 | With a partner: Problems {num:more}-{num:cone} | Students (pairs), 2 min share |
+  | 17-20 | QuickNotes | Teacher + class |
+  | 20-25 | In-class practice: Problem {num:khufu} | Students, on their own |
+  | 25-27 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Review from Unit 3: each image point is half as far from $P$ (count grid squares along each ray). Ask "Is $B'C'$ parallel to $BC$?" (yes). Then: "Imagine $P$ is above the desk instead of on it. Where would the small triangle be?"
+
+  **Together (5 min, doc camera).** Hold a paper square flat and a pencil point above its center. {ref:half}: "The cross-section is halfway down, so $k = \frac{6}{12} = \frac{1}{2}$. Lengths times $k$: 4 cm." Point out that the cross-section is the warm-up move with the center lifted off the paper.
+
+  **With a partner (9 min).** {ref:more} (3 min), {ref:cone} (4 min), 2 min share of {ref:cone}. Turn and talk in any language, then share in English.
+  - Assessing: "How far below $P$ is it? Out of how tall?" "What happens to the cross-section as you get closer to $P$?"
+  - Advancing: "Where is the cross-section with sides of 2 cm?" (3 cm below $P$).
+  - Watch for: $k = \frac{9}{8}$ (distance over base side instead of height); $k = \frac{1}{4}$ for 9 cm (measured from the base). In {ref:cone}, multiplying the radius by $\frac{1}{3}$.
+  - MLL supports: labeled figures, act out the center above the paper. "Scale factor" from Unit 3. "Base" is the bottom face of the solid.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now: the notes give $k$ = distance ÷ height and the endpoints, which answer {ref:half} and {ref:more}. Read together. Stop on the "measured from the ground" bullet before {ref:khufu}.
+
+  **In-class practice (5 min, on their own).** {ref:khufu} with the QuickNotes. Key: 48 m below the top, $k = \frac{1}{3}$, 77 m by 77 m. Watch for: $k = \frac{96}{144} = \frac{2}{3}$ (154 m sides, too big for a slice near the top). Collect the handout.
+
+guide_notes: |
+  **Built Dec 3 from IL Geometry Unit 5 Lesson 3.** One double-sided sheet: warm-up and Problems {num:half}-{num:cone} on the front, the QuickNotes and {ref:khufu} on the back. Practice is one page.
+
+  **Source changes.** The warm-up (dilate by 2, notice and wonder) is a $\frac{1}{2}$ dilation on a grid with one fill: today's scale factors are between 0 and 1. Activity 1 (paper rectangles at $k = 0.25$ to 1 on a string mobile, with a length, width, and area table) is now {ref:half} and {ref:more} on a drawn pyramid: no materials or time for the mobile, and area is lesson 5.4. Are You Ready for More (0.9 × 0.9 vs 0.8) cut as an extension. The cool-down (circle paper) is {ref:cone}, with numbers added so it uses $k$. IL practice 2 (Khufu) moved into class as {ref:khufu}.
+
+  **Practice.** Kept IL practice 1 (letters reordered: A is ½, B ¾, C ¼), 3, 5, 7. Practice 2 is new (backward: from a side length to the distance). Cut IL practice 4 (cone and three planes: 5.2 practice has the same cone), 6 (solid of rotation: 5.1 and 5.2 practice have two), 8 ($y = 7\cos 42^\circ$: the same triangle as Problem 3 in Unit 4 lesson 4.6). Answers to selected problems dropped to keep one page.
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept decimals (0.5, 0.75, 0.33) for fractions, decimal commas, and "77 m on each side".

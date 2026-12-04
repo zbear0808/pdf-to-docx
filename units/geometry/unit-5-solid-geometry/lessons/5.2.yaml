@@ -1,71 +1,220 @@
-# Lesson 5.2 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.2'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.2'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Slicing solids'
+notes_title: 'Cross-sections'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  What shapes do you get when you slice a solid? What can the slices tell you?
+materials: 'Pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 2 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'A cross-section is the flat shape where a plane cuts a solid. The direction of the plane (horizontal, vertical, slanted) changes the shape.'
+    able_to: 'Sketch the cross-section of a cylinder, prism, pyramid, or cone for a described plane.'
+    standard: 'G-GMD.B.4'
+  - id: LT2
+    understand: 'A stack of parallel cross-sections shows the solid they came from.'
+    able_to: 'Name a solid from a set of parallel cross-sections.'
+    standard: 'G-GMD.B.4'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: warmup
+        minutes: 3
+        type: cr
+        demand: mem
+        prompt:
+          - 'A block of cheese is a cylinder. You make one straight cut along each flat sheet.'
+          - 'What shape is the cut face? (circle, rectangle, or triangle)'
+        figure: '5.2_warmup'
+        fill:
+          - ['Cut A:', 'circle']
+          - ['Cut B:', 'rectangle']
+        fill_cols: 2
+        box_w: 1.2
+
   - kind: together
+    target: LT1
+    box:
+      - 'A **plane** is a flat surface that goes on forever. A **cross-section** is the flat shape where a plane cuts a solid.'
     items:
-      - id: together_1
+      - id: slant
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.2_example'
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'The plane cuts the cylinder at a slant. It does not touch the top or the bottom. Sketch the cross-section next to the cylinder and name it.'
+        figure: '5.2_slant'
+        fill: [['Cross-section:', 'an oval (ellipse)']]
+        box_w: 1.7
+        answer: 'Longer one way than the other, so not a circle.'
+
   - kind: partner
+    target: LT1
     items:
-      - minutes: 11
+      - id: box
+        minutes: 4
         target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
+        type: cr
+        demand: pwc
+        prompt: 'Each plane cuts the box. Sketch the cross-section under each picture.'
+        figure: '5.2_box'
+        work: 0
+        answer: 'a. a rectangle (the size of the top). b. a rectangle (the size of a side). c. a triangle.'
+      - id: stacks
+        minutes: 4
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt: 'Each row shows the parallel slices of one solid, in order. Name each solid.'
+        figure: '5.2_stacks'
+        fill:
+          - ['a. Solid:', 'triangular pyramid']
+          - ['b. Solid:', 'sphere']
+        fill_cols: 1
+        box_w: 1.9
+        answer: 'a. Same shape, getting bigger from a point. b. Circles grow, then shrink.'
+
+  - kind: notes
+
   - kind: apply
+    target: LT1
     items:
-      - minutes: 5
+      - id: pyramid
+        minutes: 5
         target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'Here is a square pyramid. Sketch the cross-section for each plane above its letter.'
+        figure: '5.2_pyramid'
+        parts:
+          - label: a.
+            prompt: 'a horizontal plane'
+            work: 0
+            answer: 'a square'
+          - label: b.
+            prompt: 'a vertical plane through the top point'
+            work: 0
+            answer: 'a triangle'
+          - label: c.
+            prompt: 'a slanted plane'
+            work: 0
+            answer: 'a quadrilateral (often a trapezoid); a slant that also cuts the base can give a triangle or a pentagon'
 
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can sketch cross-sections of a solid.'
+    bullets:
+      - '**Plane**: a flat surface that goes on forever. **Cross-section**: the flat shape where a plane cuts a solid.'
+      - 'The direction of the plane changes the cross-section. A cylinder cut straight across gives a circle, cut top to bottom gives a rectangle, and cut at a slant gives an oval.'
+      - 'To sketch it, draw the cut face as if you were looking straight at it.'
+  - target: LT2
+    title: 'I can name a solid from its parallel cross-sections.'
+    bullets:
+      - 'All the slices are the same size: a prism or a cylinder.'
+      - 'The slices keep the same shape and shrink to a point: a pyramid (or a cone, if they are circles).'
+      - 'Circles that grow, then shrink: a sphere.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Slicing solids: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pr1
+          target: LT2
+          prompt: 'Imagine slicing each solid into parallel slices. Select **all** the solids whose slices can all be the same size and shape in one direction.'
+          select_all: true
+          choices: ['triangular pyramid', 'square pyramid', 'rectangular prism', 'cube', 'cone', 'cylinder', 'sphere']
+          choice_cols: 2
+          key: 'C, D, F'
+          distractors:
+            E: 'cone slices are circles, but they shrink toward the top'
+            G: 'sphere slices are circles that grow, then shrink'
+          answer: 'Prisms and cylinders have the same slice all the way through.'
+        - id: pr3
+          target: LT1
+          prompt: 'Name 2 solids that can have a circle as a cross-section.'
+          fill:
+            - ['1.', 'cylinder']
+            - ['2.', 'cone']
+          fill_cols: 1
+          box_w: 1.4
+          answer: 'Any two of cylinder, cone, sphere.'
+    - cells:
+        - id: pr2
+          target: LT1
+          prompt: 'The cone sits upright on your desk. Sketch the cross-section for each plane above its letter.'
+          figure: '5.2_p2'
+          parts:
+            - label: a.
+              prompt: 'a vertical plane that does not pass through the top point'
+              work: 0
+              answer: 'a shape with a flat bottom and curved sides that meet in a rounded top'
+            - label: b.
+              prompt: 'a horizontal plane'
+              work: 0
+              answer: 'a circle'
+            - label: c.
+              prompt: 'a slanted plane that does not touch the base'
+              work: 0
+              answer: 'an oval (ellipse)'
+        - id: pr4
+          prompt: 'Sketch the solid you get when you spin the curve around the dashed vertical axis. (Lesson 5.1)'
+          figure: '5.2_p4'
+          work: 0
+          answer: 'A vase shape: the curve, its mirror image across the axis, and ovals at the top and bottom.'
+    - heading: 'SBA review'
+      cells:
+        - id: pr5
+          prompt:
+            - 'Figure $ABCD$ has right angles at $B$ and $C$. $ABCE$ is a rectangle.'
+            - 'Find the perimeter of $ABCD$. Round to the nearest tenth.'
+          figure: '5.2_p5'
+          fill: [['Perimeter $\approx$', '40.3']]
+          work: 0.6
+          answer: '$DE = \dfrac{10}{\tan 70^\circ} \approx 3.64$, $CD \approx 11.64$, $AD = \dfrac{10}{\sin 70^\circ} \approx 10.64$. $8 + 10 + 11.64 + 10.64 \approx 40.3$.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** In 5.1 a flat shape spun around an axis made a solid. Today the move goes the other way: a plane cuts a solid and leaves a flat shape, the cross-section. Lesson 5.3 shows that the horizontal cross-sections of a pyramid are dilations of its base.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that one solid has different cross-sections for different plane directions, and that the way parallel slices change (stay the same, shrink to a point, grow then shrink) tells you the solid. Spend whole-class time on the {ref:slant} demo and the {ref:box} share. Printed so you can move past them: the definitions box, the planes drawn on every figure in {ref:slant} and {ref:box}, and the slices in order in {ref:stacks}. Open: every sketch and name. In {ref:pyramid} the planes are only in words.
+
+  **Objective.** Students will sketch cross-sections of solids for horizontal, vertical, and slanted planes and name a solid from its parallel cross-sections. **Standard.** G-GMD.B.4. SMP 7.
+
+  **Quick look (28 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
-  | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:slant} | Teacher + class |
+  | 8-18 | With a partner: Problems {num:box}-{num:stacks} | Students (pairs), 2 min share |
+  | 18-21 | QuickNotes | Teacher + class |
+  | 21-26 | In-class practice: Problem {num:pyramid} | Students, on their own |
+  | 26-28 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Everyday intuition, no vocabulary. Act out the cuts with your hand on a can or a roll of tape: straight across (circle) and top to bottom (rectangle). Take answers in any language. Name the words at the start of Together: "the cut face is a cross-section; the knife is a plane."
+
+  **Together (5 min, doc camera).** Read the box. {ref:slant}: tilt your hand through the can. "Is the cut face a circle?" It is stretched one way, so it is an oval. Sketch the oval next to the cylinder, looking straight at the cut face. Advancing: "What if the slant also cuts through the top?" (an oval with one flat side).
+
+  **With a partner (10 min).** {ref:box} (4 min), {ref:stacks} (4 min), 2 min share of {ref:box}. Turn and talk in any language, then share in English.
+  - Assessing: "Which faces of the box does the plane touch?" "Do the slices change size? How?"
+  - Advancing: "Can a plane cut the box and make a triangle that is not at a corner?" (no: a triangle needs the plane to touch only 3 faces).
+  - Watch for: sketching the plane (a slanted parallelogram) instead of the cut face; in {ref:stacks}a, "cone" (the slices are triangles, so a pyramid with a triangle base).
+  - MLL supports: the definitions box, labeled figures, act out each plane with a flat hand. "Plane" is a flat surface, not an airplane.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now: the notes name the warm-up and {ref:slant} shapes and the stack rules from {ref:stacks}. Read together.
+
+  **In-class practice (5 min, on their own).** {ref:pyramid} with the QuickNotes. The planes are not drawn, so students picture each one. Key: a square, a triangle, a quadrilateral. Accept any quadrilateral (or a pentagon or triangle with a reason) for c. Watch for: a triangle in a (the plane is horizontal, so the cut is a smaller copy of the base). Collect the handout.
+
+guide_notes: |
+  **Built Dec 3 from IL Geometry Unit 5 Lesson 2.** One double-sided sheet: warm-up and Problems {num:slant}-{num:stacks} on the front, the QuickNotes and {ref:pyramid} on the back. Practice is one page.
+
+  **Source changes.** The IL warm-up (sketch every cross-section of a cylinder) is today's core idea, so it was split: the straight-across and top-to-bottom cuts are an intuition-check warm-up, and the slanted cut is {ref:slant}. Activity 1 (slice clay solids in groups) is now {ref:box}, a box with the three plane directions drawn (no materials in a 30-minute class). Activity 2 kept stacks 1 and 3 ({ref:stacks}); stack 2 (triangles to hexagons, a cube sliced corner to corner) was cut as a case nobody has seen yet. Are You Ready for More (3-D printer) cut as an extension. The cool-down (square pyramid) is {ref:pyramid}.
+
+  **Practice.** Kept IL practice 1, 2, 3, 4, 7 (renumbered; 7 rewritten with point $E$ printed so the review is only the trig). Cut IL practice 5 (cone to a triangle: 5.1 Problem 1 backward), 6 (inscribed polygons: IL Unit 4 Lesson 12, not in our Unit 4), 8 (match trig ratios: 5.1 already has a trig review), 9 (parallel lines, off target). Answers to selected problems dropped to keep one page.
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar, spelling, or neat sketches. Accept "oval", "egg shape", or a home-language word for ellipse, and "box" for rectangular prism.
