@@ -2,6 +2,7 @@
 status, packet."""
 from __future__ import annotations
 
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -107,14 +108,42 @@ def _output_issues(unit, l, figs: dict, pdfs: dict) -> list[str]:
         if a in pdfs and b in pdfs and pdfs[a].exists() and pdfs[b].exists():
             out += check_outputs(pdfs[a], pdfs[b], n, actual=actual[a], no_answer=skip[a])
             out += clipped_answers(l, pdfs[b], a, Path(pdfs[a]).stem)
+            out += _space_issues(l, a, b, pdfs)
+    from .space import layout_issues, layout_path
+    if unit.dir:
+        out += layout_issues(layout_path(unit, l), l.id)
+    return out
+
+
+def _space_issues(l, a: str, b: str, pdfs: dict) -> list[str]:
+    """Page fill of a student copy (space.page_space_issues), uneven fill, and items on different pages in the
+    key than on the student copy."""
+    from .pagefill import mismatch, page_report, uneven
+    from .space import break_items, page_space_issues
+    try:
+        rs, rk = page_report(pdfs[a]), page_report(pdfs[b])
+    except Exception as e:  # a report must never break a check
+        return [f"WARN  {l.id} {a}: page-fill report failed ({e})"]
+    out = [w.replace("WARN ", f"WARN  {l.id} ", 1) for w in uneven(a, rs)]
+    skip = {int(m.group(1)) for w in out if (m := re.search(r" p(\d+): ", w))}
+    breaks = break_items(l, a)
+    skip |= {p.page for p in rs if p.items and p.items[-1] in breaks}
+    out += page_space_issues(l.id, a, rs, practice=a == "practice", skip_pages=skip)
+    m = mismatch(b, rs, rk)
+    if m:
+        out.append(m.replace("WARN ", f"WARN  {l.id} ", 1))
     return out
 
 
 @app.command()
 def check(unit_dir: Path, lesson: Optional[List[str]] = typer.Option(None, "--lesson", "-l"),
-          outputs: bool = typer.Option(True, help="also check rendered PDFs in output/")):
-    """Spec checks (answers, blanks, refs, minutes, points, key figures, answer cues) and output checks
-    (pages, key answers, student/key label positions, actual-size figure widths)."""
+          outputs: bool = typer.Option(True, help="also check rendered PDFs in output/"),
+          spec_only: bool = typer.Option(False, "--spec-only",
+                                         help="spec checks only (same as --no-outputs): no PDFs are read")):
+    """Spec checks (answers, blanks, refs, minutes, points, key figures, answer cues, white space beside
+    stacked figures) and output checks (pages, key answers, student/key label positions, actual-size figure
+    widths, page fill, two-cell row balance)."""
+    outputs = outputs and not spec_only
     from .check import check_spec, summarize
     from .render import outputs as out_paths
     unit = load_unit(unit_dir)

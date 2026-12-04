@@ -129,13 +129,13 @@ def figure_uses(lesson: LessonSpec, figures: dict) -> list[Use]:
             image = "key" if copy == "key" and r.get("key") else "student"
             out.append(Use(name, label, copy, image, float(width) if width else None, room, field, side))
 
-    def item(it: Item, label: str, room: float, cell: bool):
+    def item(it: Item, label: str, room: float, cell: bool, full_cell: bool = False):
         if it.draw and not cell:
             ref = it.draw.key_figure or it.key_figure or it.figure
             add(ref, label, "key", draw_key_width(it.draw, figures, ref), PAGE_W - it.draw.steps_w - 0.35,
                 "draw.key_fig_w")
             return
-        side = not cell and it.layout == "side"
+        side = (not cell or full_cell) and it.layout == "side"   # a one-cell practice row lays out like a page item
         if side:
             room -= SIDE_GAP + MIN_SIDE_TEXT
         add(it.figure, label, "student", it.width, room, side=side)
@@ -153,8 +153,9 @@ def figure_uses(lesson: LessonSpec, figures: dict) -> list[Use]:
     if lesson.practice:
         for row in lesson.practice.rows:
             for it in row.cells:
+                one = len(row.cells) == 1
                 item(it, f"practice item {it.n}" if it.n else "unnumbered practice item",
-                     PAGE_W / max(1, len(row.cells)) - CELL_PAD, True)
+                     PAGE_W if one else PAGE_W / len(row.cells) - CELL_PAD, True, full_cell=one)
     if lesson.notes_figure:
         for copy in ("student", "key"):
             add(lesson.notes_figure, "QuickNotes", copy, lesson.notes_fig_w, PAGE_W - 0.25 - MIN_SIDE_TEXT,
@@ -543,6 +544,8 @@ def check_spec(unit: UnitSpec, lesson: LessonSpec, figures: dict | None = None) 
                     issues.append(f"ERROR {label}: drawing task without a key figure (key_figure, draw.key_figure, "
                                   "or a registered figure with an answer layer)")
     issues += _key_pattern(seqs[False], where) + _key_pattern(seqs[True], f"{where} practice")
+    from .space import spec_space_issues
+    issues += spec_space_issues(unit, lesson, figures)
     if needs_answers:
         from .integrity import answer_cues
         from .render import guide_markdown

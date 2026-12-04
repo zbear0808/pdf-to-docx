@@ -266,6 +266,21 @@ def _item(h: Handout, it: Item, figs: Figures, scale: float):
     h.space(it.after)
 
 
+def _place(h: Handout, it: Item, figs: Figures, doc: str, block: int, row: int, col: int, cols: int,
+           col_w: float, scale: float):
+    """Record where an item goes (student copy only) for the white-space checks (space.layout_issues)."""
+    if h.key:
+        return
+    from .space import image_size, measure
+    try:
+        img = figs.get(it.figure, False)
+    except FileNotFoundError:
+        img = None
+    fig = image_size(img, it.width) if img else None
+    h.placements.append(measure(it, doc, f"{'practice ' if doc == 'practice' else ''}item {it.n or '(unnumbered)'}",
+                                block, row, col, cols, col_w, h.size, fig, scale))
+
+
 def _section_sub(s) -> str | None:
     if s.sub is not None:
         return s.sub
@@ -286,7 +301,7 @@ def _handout_heading(lesson, s) -> tuple[str | None, str | None]:
 
 
 def render_handout(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures, out: Path,
-                   scale: float = 1.0, grown: list | None = None) -> Path:
+                   scale: float = 1.0, grown: list | None = None, placements: list | None = None) -> Path:
     h = Handout(key=key)
     lesson_doc = lesson.doc_type == "lesson"
     label = f"Lesson {lesson.id}" if lesson_doc else ""
@@ -310,7 +325,7 @@ def render_handout(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures,
     if lesson.materials:
         h.para(f"*Materials:* {lesson.materials}", size=10, after=2)
     broke = False
-    for s in lesson.sections:
+    for si, s in enumerate(lesson.sections):
         if s.kind == "notes":
             if s.new_page:
                 if not broke:
@@ -337,9 +352,11 @@ def render_handout(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures,
         if s.intro:
             h.para(s.intro, after=4)
         if s.columns == 2:
-            broke = _two_columns(h, s.items, figs, scale)
+            broke = _two_columns(h, s.items, figs, scale, block=si)
             continue
-        for it in s.items:
+        for k, it in enumerate(s.items):
+            if not it.draw:
+                _place(h, it, figs, "handout", si, k, 0, 1, h.width, scale)
             _item(h, it, figs, scale)
             broke = False
             if it.page_break_after:
@@ -347,22 +364,33 @@ def render_handout(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures,
                 broke = True
     if grown is not None:
         grown.extend(h.grown)
+    if placements is not None:
+        placements.extend(h.placements)
     return h.save(out)
 
 
-def _cell_item(h: Handout, cell, it: Item, figs: Figures, scale: float, points: bool = False, where: str = "item"):
+def _cell_item(h: Handout, cell, it: Item, figs: Figures, scale: float, points: bool = False, where: str = "item",
+               full: bool = False):
+    """full: the cell is a whole row (a one-cell practice row), so a figure goes beside the text unless the item
+    says `layout: stacked`, as for a full-width handout item."""
     img = figs.get(it.key_figure if (h.key and it.key_figure) else it.figure, h.key)
-    db.cell_problem(h, cell, _num(it), _prompt_lines(it, points), image=img, img_w=it.width, choices=it.choices,
-                    choice_cols=it.choice_cols, work=0)
-    _body(h, cell, it, scale, 0.3, _cell_w(cell, h), f"{where} {it.n or '(unnumbered)'}")
+    if img and full and it.layout == "side":
+        text = db.cell_problem_side(h, cell, _num(it), _prompt_lines(it, points), img, img_w=it.width,
+                                    choices=it.choices, choice_cols=it.choice_cols)
+        _body(h, text, it, scale, 0.3, _cell_w(text, h), f"{where} {it.n or '(unnumbered)'}")
+    else:
+        db.cell_problem(h, cell, _num(it), _prompt_lines(it, points), image=img, img_w=it.width,
+                        choices=it.choices, choice_cols=it.choice_cols, work=0)
+        _body(h, cell, it, scale, 0.3, _cell_w(cell, h), f"{where} {it.n or '(unnumbered)'}")
     if it.proof:
         _proof(h, it, cell, _cell_w(cell, h))
 
 
-def _two_columns(h: Handout, items: list[Item], figs: Figures, scale: float) -> bool:
+def _two_columns(h: Handout, items: list[Item], figs: Figures, scale: float, block: int = 0) -> bool:
     """Section `columns: 2`: items two per row in a borderless grid. draw/table/columns items take the full
     width. Returns True if the last item ended with a page break."""
     run, broke = [], False
+    grid = [0]
 
     def flush():
         if not run:
@@ -370,7 +398,10 @@ def _two_columns(h: Handout, items: list[Item], figs: Figures, scale: float) -> 
         t = db.practice_grid(h, (len(run) + 1) // 2, cols=2)
         db.table_no_borders(t)
         for k, it in enumerate(run):
+            cols = 2 if k // 2 < len(run) // 2 else 1   # an odd last item sits alone in a half-width cell
+            _place(h, it, figs, "handout", block * 100 + grid[0], k // 2, k % 2, cols, h.width / 2, scale)
             _cell_item(h, t.rows[k // 2].cells[k % 2], it, figs, scale, points=True)
+        grid[0] += 1
         h.space(0.08)
         run.clear()
 
@@ -378,6 +409,9 @@ def _two_columns(h: Handout, items: list[Item], figs: Figures, scale: float) -> 
         broke = False
         if it.draw or it.table or it.columns:
             flush()
+            if not it.draw:
+                _place(h, it, figs, "handout", block * 100 + grid[0], 0, 0, 1, h.width, scale)
+                grid[0] += 1
             _item(h, it, figs, scale)
         else:
             run.append(it)
@@ -390,7 +424,7 @@ def _two_columns(h: Handout, items: list[Item], figs: Figures, scale: float) -> 
 
 
 def render_practice(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures, out: Path,
-                    scale: float = 1.0, grown: list | None = None) -> Path:
+                    scale: float = 1.0, grown: list | None = None, placements: list | None = None) -> Path:
     pr = lesson.practice
     h = Handout(size=pr.font_size, key=key)
     h.footer_text(unit.footer(lesson.id, "Practice") + ("  |  Key" if key else ""))
@@ -405,7 +439,7 @@ def render_practice(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures
         cur.append(row)
     if cur:
         blocks.append(cur)
-    for block in blocks:
+    for bi, block in enumerate(blocks):
         first = block[0]
         if first.page_break_before:
             h.page_break()
@@ -415,13 +449,21 @@ def render_practice(unit: UnitSpec, lesson: LessonSpec, key: bool, figs: Figures
         t = db.practice_grid(h, len(block), cols=cols)
         for r, row in enumerate(block):
             for c, it in enumerate(row.cells):
-                _cell_item(h, t.rows[r].cells[c], it, figs, scale, where="practice item")
+                _place(h, it, figs, "practice", bi, r, c, len(row.cells), h.width / cols, scale)
+                _cell_item(h, t.rows[r].cells[c], it, figs, scale, where="practice item", full=cols == 1)
+    if blocks:
+        # a heading keeps its row on its page (keep_with_next in the row); on the last row that chain would also
+        # pull in the student-only answers table, so the student copy could break pages where the key does not
+        for p in t.rows[-1]._tr.iter(db.qn("w:keepNext")):
+            p.getparent().remove(p)
     sel = selected_answers(lesson)
     if not key and sel:
         h.section("Answers to selected problems", before=0.1)
         db.key_table(h, sel, cols=4)
     if grown is not None:
         grown.extend(h.grown)
+    if placements is not None:
+        placements.extend(h.placements)
     return h.save(out)
 
 
@@ -661,12 +703,17 @@ def render_lesson(unit: UnitSpec, lesson: LessonSpec, figs: Figures, scale: dict
     key's answer (the same on the student copy and the key)."""
     scale = scale or {}
     o = outputs(unit, lesson)
-    render_handout(unit, lesson, False, figs, o["handout"], scale.get("handout", 1.0), grown)
+    placed: dict[str, list] = {"handout": [], "practice": []}
+    render_handout(unit, lesson, False, figs, o["handout"], scale.get("handout", 1.0), grown, placed["handout"])
     if "key" in o:
         render_handout(unit, lesson, True, figs, o["key"], scale.get("handout", 1.0))
     if "practice" in o:
-        render_practice(unit, lesson, False, figs, o["practice"], scale.get("practice", 1.0), grown)
+        render_practice(unit, lesson, False, figs, o["practice"], scale.get("practice", 1.0), grown,
+                        placed["practice"])
         render_practice(unit, lesson, True, figs, o["practice_key"], scale.get("practice", 1.0))
+    if unit.dir:
+        from .space import layout_path, write_layout
+        write_layout(layout_path(unit, lesson), {k: v for k, v in placed.items() if v})
     if "guide" in o:
         render_guide(unit, lesson, o["guide"])
     return o

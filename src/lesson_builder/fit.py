@@ -4,14 +4,13 @@ from __future__ import annotations
 from pathlib import Path
 
 from .export import docx_to_pdf
-from .pagefill import mismatch, overflow, page_report, pinned, slack_list, summary_line, uneven
+from .pagefill import overflow, page_report, pinned, slack_list, summary_line, uneven
 from .render import Figures, render_lesson
 from .spec import LessonSpec, UnitSpec
 
 STEP = 0.88       # workspace multiplier per round
 FLOOR = 0.6       # never shrink workspace below 60%
 GROUP = {"handout": "handout", "key": "handout", "practice": "practice", "practice_key": "practice"}
-PAIRS = (("handout", "key"), ("practice", "practice_key"))
 
 
 def _reports(pdfs: dict, log=print) -> dict:
@@ -27,17 +26,16 @@ def _reports(pdfs: dict, log=print) -> dict:
 
 
 def _summary(lesson: LessonSpec, rep: dict, budget: dict, scale: dict, log):
+    """Page-fill summary per document. Uneven fill and student/key page mismatches are issues now
+    (cli._space_issues); only a last page left empty after a workspace shrink is logged here."""
     for k, r in rep.items():
         if not r:
             continue
         log(f"  {lesson.id} " + summary_line(k, r, budget[k]))
-        for w in uneven(k, r, shrunk=scale[GROUP[k]] < 1.0):
-            log(f"  {lesson.id} {w}")
-    for a, b in PAIRS:
-        if rep.get(a) and rep.get(b):
-            m = mismatch(b, rep[a], rep[b])
-            if m:
-                log(f"  {lesson.id} {m}")
+        if scale[GROUP[k]] < 1.0:
+            for w in uneven(k, r, shrunk=True):
+                if f" p{r[-1].page}:" in w:
+                    log(f"  {lesson.id} {w}")
 
 
 def build_lesson(unit: UnitSpec, lesson: LessonSpec, figs: Figures, fit: bool = True, log=print,

@@ -88,6 +88,7 @@ sections:
       - id: pair
         minutes: 4
         layout: stacked
+        layout_ok: 'the parts need the full width under the figure'
         prompt: '$\triangle ABC$ and $\triangle DEF$ are marked below.'
         figure: ks_congruent
         parts:
@@ -224,6 +225,7 @@ practice:
       cells:
         - prompt: 'Circle $O$ has radius 1. Draw one radius.'
           figure: ks_custom
+          layout_ok: 'one-cell row on purpose: the SBA review item stands alone'
           key_figure: ks_custom
           answer: 'Any segment from $O$ to the circle.'
           work: 0.3
