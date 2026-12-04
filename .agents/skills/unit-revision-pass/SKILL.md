@@ -63,3 +63,4 @@ Write `units/<course>/_temp_<pass>_instructions.md`. Its sections:
 | Faded scaffolding copy | `units/geometry/_temp_faded_instructions.md` |
 | Cut extra wording | `units/geometry/_temp_lean_pass_instructions.md` |
 | New structure on a copy (v2: 30 min, in-class practice, default scaffolding) | `units/geometry/_temp_v2_structure_instructions.md` |
+| Compact layout on a copy (v3: figures beside text, smaller, fewer pages; round 2 shortens keys and slots) | `units/geometry/_temp_compact_instructions.md` |

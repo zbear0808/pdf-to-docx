@@ -13,6 +13,8 @@ My Drive/Geometry/
   Unit 4 Right triangles and trig/
 My Drive/Geometry v2/
   Unit 3 Similarity/                      <- units/geometry/unit-3-similarity-v2/output/*
+My Drive/Geometry v3/
+  Unit 3 Similarity/                      <- units/geometry/unit-3-similarity-v3/output/* (compact layout)
 ```
 
 - Each unit folder gets that unit's `output/` contents: `Lesson N/` folders, `Assessments/`, `Reference/`, `figures/` (the figure bundles), and the packets.

@@ -112,6 +112,7 @@ Follow `authentic-writer`. On student pages:
 - Nothing is split from its figure, and no page is left mostly empty by a stale page break.
 - No answer is visible on the student page that asks for it: not on a figure, in a bank, in the QuickNotes, or in another item on the same page. (This is the home of the rule; other skills point here.)
 - Black-and-white images only; figure labels at least 8 pt at print size.
+- Compact (teacher, Dec 3): fit more on a page. Put a figure beside its text (`layout: side`) unless the item really needs the full width. Size figures and problems down a bit (`fig: small`/`medium`, a smaller `fig_w`, `columns: 2` for short items) as long as labels stay readable and students keep enough room to write. Use the saved room to print on fewer pages, not to add problems.
 
 ## 9. Multilingual learners (Period 4)
 
