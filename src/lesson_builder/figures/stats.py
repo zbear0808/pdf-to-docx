@@ -9,31 +9,14 @@ figures: write them as YAML tables.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 import numpy as np
 from matplotlib.patches import Circle, Rectangle
 
-from .coordinate import NUM_SIZE, fmt, num_label
+from .coordinate import NUM_SIZE, Scale, fmt, num_label  # noqa: F401 (Scale re-exported)
 from .core import Figure
 from .numberline import number_line
 
 GRAY = "0.82"
-
-
-@dataclass(frozen=True)
-class Scale:
-    """Data -> drawing coordinates: X = (x - x0) * sx, Y = (y - y0) * sy."""
-    x0: float = 0.0
-    y0: float = 0.0
-    sx: float = 1.0
-    sy: float = 1.0
-
-    def pt(self, x, y) -> np.ndarray:
-        return np.array([(x - self.x0) * self.sx, (y - self.y0) * self.sy], float)
-
-    def pts(self, xs, ys) -> np.ndarray:
-        return np.c_[(np.asarray(xs, float) - self.x0) * self.sx, (np.asarray(ys, float) - self.y0) * self.sy]
 
 
 def nice_axis(lo, hi, n=5):
