@@ -31,13 +31,13 @@ sections:
         demand: mem
         prompt: 'A cube with edges 1 unit long is dilated by scale factor $k$. The new cube has volume $k^3$ cubic units. Find $k$.'
         figure: '5.7_warmup'
+        fig_w: 1.3
         fill:
           - ['Volume 27: $k =$', '3']
           - ['Volume 1,000: $k =$', '10']
-          - ['Volume 7: $1 < k <$', '2']
+          - ['Volume 7: $1 < k <\ $', '2']
         fill_cols: 3
         box_w: 0.9
-        answer: '$3^3 = 27$, $10^3 = 1000$, $\sqrt[3]{7} \approx 1.9$.'
 
   - kind: together
     target: LT1
@@ -53,7 +53,6 @@ sections:
           - ['$k^3 =$ volume factor, so $k =$', '$\sqrt[3]{64} = 4$']
         fill_cols: 2
         box_w: 1.1
-        answer: '$4^3 = 64$'
 
   - kind: partner
     target: LT2
@@ -80,17 +79,17 @@ sections:
         fig_w: 2.1
         parts:
           - label: a.
-            prompt: 'From $V = 1$ to $V = 5$, about how much does $k$ go up?'
-            fill: [['about', '0.7']]
+            prompt: 'From $V = 4$ to $V = 8$, about how much does $k$ go up?'
+            fill: [['about', '0.4']]
             box_w: 0.9
           - label: b.
-            prompt: 'From $V = 21$ to $V = 25$, about how much does $k$ go up?'
+            prompt: 'From $V = 20$ to $V = 24$, about how much does $k$ go up?'
             fill: [['about', '0.2']]
             box_w: 0.9
           - label: c.
             prompt: 'Both changes add 4 cubic feet. Why does $k$ go up less for the bigger box?'
             work: 0.6
-            answer: 'From 1 to 5 the volume is 5 times as big; from 21 to 25 only about 1.2 times. Smaller volume factor, smaller change in $k$.'
+            answer: 'From 4 to 8 the volume doubles; from 20 to 24 it is only 1.2 times as big. Smaller volume factor, smaller change in $k$.'
       - id: satellite
         minutes: 4
         target: LT1
@@ -102,7 +101,7 @@ sections:
           - ['Design B has volume 4.05 cubic feet. $k =$', '1.5']
         fill_cols: 1
         box_w: 0.9
-        work: 0.5
+        work: 0.7
         answer: 'A: $21.6 \div 5.4 = 4 = k^2$. B: $4.05 \div 1.2 = 3.375 = k^3$.'
 
   - kind: notes
@@ -213,7 +212,7 @@ plan: |
 
   **With a partner (13 min).** {ref:boxes} (4 min), {ref:graph} (4 min), {ref:satellite} (4 min), 1 min share. Turn and talk in any language, then share in English.
   - {ref:boxes}: the basic box has volume 1, so the volume factor is just $V$. Ask "What is $k$ when $V = 0$? When $V = 1$?" (0 and 1.) The equation is $k = \sqrt[3]{V}$.
-  - {ref:graph}: students read the graph, not compute. Accept 0.6 to 0.8 for a and 0.1 to 0.2 for b. Advancing: "Where on the graph would $V = 64$ be? What is $k$?" (4.)
+  - {ref:graph}: students read the graph, not compute. Accept 0.3 to 0.5 for a and 0.1 to 0.2 for b (the asked volumes sit on gridlines). Advancing: "Where on the graph would $V = 64$ be? What is $k$?" (4.)
   - {ref:satellite}: Assessing: "Is 21.6 a surface area or a volume? Which root undoes $k^2$?" Watch for: $\sqrt[3]{4} \approx 1.6$ for Design A (cube root on a surface area) and $\sqrt{3.375} \approx 1.8$ for Design B.
   - Share: one pair shows {ref:satellite}. Revoice it as divide, then the root that matches the power.
   - MLL supports: the warm-up cubes, the labeled table and graph, talk in any language. "Root" here is a math word (square root, cube root), not part of a plant. "Factor" means "times as big".

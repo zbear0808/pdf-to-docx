@@ -64,11 +64,11 @@ def graph() -> Figure:
     curve = np.array([gpt(v, np.cbrt(v)) for v in vs])
     assert np.isclose(np.cbrt(8), 2) and np.isclose(np.cbrt(27), 3)
     f.poly(curve, closed=False, lw=1.4)
-    for v in (1, 5, 21, 25):
+    for v in (4, 8, 20, 24):
         k = float(np.cbrt(v))
         p = gpt(v, k)
         f.seg(gpt(v, 0), p, layer="answer", dashed=True, lw=0.8)
         f.seg(gpt(0, k), p, layer="answer", dashed=True, lw=0.8)
         f.dots([p], layer="answer", size=10)
-    assert abs((np.cbrt(5) - 1) - 0.71) < 0.01 and abs((np.cbrt(25) - np.cbrt(21)) - 0.165) < 0.01
+    assert abs((np.cbrt(8) - np.cbrt(4)) - 0.41) < 0.01 and abs((np.cbrt(24) - np.cbrt(20)) - 0.17) < 0.01
     return f

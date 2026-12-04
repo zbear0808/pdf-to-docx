@@ -65,11 +65,11 @@ sections:
         prompt: 'Each row is a different dilation. Find the other two factors.'
         fill:
           - ['Surface area $\times 16$: $k =$', '4']
-          - ['Volume $\times$', '64']
+          - ['Volume factor:', '64']
           - ['Volume $\times \frac{1}{8}$: $k =$', '$\frac{1}{2}$']
-          - ['Surface area $\times$', '$\frac{1}{4}$']
+          - ['Surface area factor:', '$\frac{1}{4}$']
           - ['Volume $\times 1000$: $k =$', '10']
-          - ['Surface area $\times$', '100']
+          - ['Surface area factor:', '100']
         fill_cols: 2
         box_w: 0.9
       - id: can
@@ -79,7 +79,7 @@ sections:
         demand: dm
         prompt:
           - 'A juice company spends 4 cents on metal for each can and 27 cents on the juice inside. The can is a cylinder.'
-          - 'A jumbo can will be a dilation of the can. The company can spend at most 16 cents on metal for it.'
+          - 'A jumbo can will be a dilation of the can. The company will spend 16 cents on metal for it.'
         figure: '5.8_can'
         fig_w: 1.7
         parts:
@@ -176,16 +176,6 @@ practice:
               fill_cols: 2
               box_w: 0.9
               answer: '$54 \cdot 0.25$ and $27 \cdot 0.125$'
-        - id: pr6
-          prompt: 'A circle with area $100\pi$ cm² is dilated. The image has area $25\pi$ cm². What is the scale factor?'
-          choices: ['4', '2', '$\frac{1}{2}$', '$\frac{1}{4}$']
-          choice_cols: 4
-          key: C
-          distractors:
-            A: 'divided original by new and did not take the root'
-            B: 'took the root of $100 \div 25$, so the circle grows instead of shrinks'
-            D: 'used the area factor $\frac{25}{100}$ as $k$'
-          answer: '$25 \div 100 = \frac{1}{4} = k^2$, so $k = \frac{1}{2}$.'
   selected: [[1, '4.6; 21.5'], [3, '$12500\pi$ in³'], [5, '54, 27; 13.5, 3.375']]
 
 plan: |
@@ -223,6 +213,6 @@ plan: |
 guide_notes: |
   **Source changes (Dec 3).** Built from IL Geometry Unit 5 Lesson 8, cut to 30 minutes (requirements.md §4). The Information Gap (Activity 1) is cut: its cards are not in the source and the routine takes 15+ minutes; {ref:factors} is new and practices the same "any one factor" move in 4 minutes. Jumbo Can (Activity 2): parts 1 and 2 (height and radius factors) are merged into {ref:can}a, part 5 (total cost) is {ref:can}b; part 3 (draw the cans) and part 6 (other cost factors) are cut (the plan keeps #6 as talk); part 4 is printed ("The can is a cylinder."). Money is written in cents. Are You Ready for More? cut. The Lesson Summary aquarium is {ref:tank}; the cool-down is {ref:dogfood}.
 
-  **Practice.** IL practice problems 1, 2, 3, 4, 6, 7 (renumbered 1-6). Cut IL 5 ($k = \sqrt[3]{V/4}$, list two points): it repeats 5.7 practice 3 (points on $k = \sqrt[3]{V/7}$). Practice 6 distractors are in the key.
+  **Practice.** IL practice problems 1, 2, 3, 4, 6 (numbered 1-5). Cut IL 5 ($k = \sqrt[3]{V/4}$, list two points): it repeats 5.7 practice 3 (points on $k = \sqrt[3]{V/7}$). Cut IL 7 (circle $100\pi$ to $25\pi$, find $k$) in the fix round: it repeats 5.5's practice circle item with new numbers. Practice 4 (oil truck, a 5.7 review) is this set's one spaced-review repeat.
 
   **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept home-language words, decimal commas, answers in dollars or cents, and answers from a rounded $k$ when the method is right.

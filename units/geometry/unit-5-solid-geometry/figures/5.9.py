@@ -90,12 +90,12 @@ def containers() -> Figure:
     r, h = 3 * s, 10 * s
     w, d = 4 * np.pi * s, 9 * s
     assert np.isclose(np.pi * 3 ** 2, 9 * np.pi) and np.isclose(4 * np.pi * 9, 36 * np.pi)
-    f = Figure(width_in=2.7, height_in=1.35)
+    f = Figure(width_in=3.0, height_in=1.35)
     vcyl(f, (0, 0), r, h)
     f.seg((-r, h), (r, h), dashed=True, lw=HID)
     f.label((0, h + 0.3 * r), "6 cm", direction=(0, 1), italic=False, size=10, offset_pt=7)
     f.label((-r, h / 2), "10 cm", direction=(-1, 0), italic=False, size=10, offset_pt=17)
-    a, b, cc, e, dv = box(f, (1.35, 0), w, h, d * 0.5)
+    a, b, cc, e, dv = box(f, (1.75, 0), w, h, d * 0.5)
     f.label((a + b) / 2, r"$4\pi$ cm", direction=(0, -1), italic=False, size=10, offset_pt=8)
     f.label((a + e) / 2, "10 cm", direction=(-1, 0), italic=False, size=10, offset_pt=17, )
     f.label((b + b + dv) / 2, "9 cm", direction=(1, -0.5), italic=False, size=10, offset_pt=13)

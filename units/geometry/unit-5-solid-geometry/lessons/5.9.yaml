@@ -29,7 +29,7 @@ sections:
         target: LT1
         type: cr
         demand: mem
-        prompt: 'Find the area of the base of each container. Leave $\pi$ in your answers.'
+        prompt: 'The cylinder''s diameter is 6 cm. Find the area of the base of each container. Leave $\pi$ in your answers.'
         figure: '5.9_containers'
         fig_w: 2.3
         fill:
@@ -37,7 +37,6 @@ sections:
           - ['Prism base:', '$36\pi$ cm²']
         fill_cols: 1
         box_w: 1.0
-        answer: '$\pi \cdot 3^2$ and $4\pi \cdot 9$'
 
   - kind: together
     target: LT1
@@ -53,7 +52,6 @@ sections:
           - ['Depth in the cylinder:', '4 cm']
         fill_cols: 2
         box_w: 1.0
-        answer: '$36\pi \cdot 1 = 36\pi$; $36\pi \div 9\pi = 4$'
 
   - kind: partner
     target: LT1
@@ -68,7 +66,6 @@ sections:
         box_w: 1.0
         frame:
           - ['The water (fits / overflows) because', 'overflows: 12 cm is more than the 10 cm cylinder', '.', 3.3]
-        answer: '$36\pi \cdot 3 = 108\pi$, and $108\pi \div 9\pi = 12$'
       - id: rotA
         minutes: 4
         target: LT2
@@ -93,7 +90,7 @@ sections:
         target: LT2
         type: cr
         demand: pwc
-        prompt: 'Figure B is rotated around the vertical axis.'
+        prompt: 'Figure B is rotated around the vertical axis. Each square is 1 cm long.'
         figure: '5.9_figB'
         fig_w: 1.25
         parts:
@@ -125,6 +122,7 @@ sections:
           - ['I (agree / disagree) with Jada because', 'agree: $B$ is the area of the base, and the base of a cylinder is a circle', '.', 4.3]
           - ['I (agree / disagree) with Andre because', 'agree: every cross-section parallel to the base is the same circle as the base', '.', 4.3]
           - ['I (agree / disagree) with Han because', 'agree: the circle has area $\pi r^2$, so $Bh = \pi r^2 h$', '.', 4.3]
+        work: 1.0
         answer: 'All three are the same calculation: (area of the circle) $\times$ height.'
 
 notes_figure: '5.9_notes'
@@ -142,7 +140,8 @@ quicknotes:
     title: 'I can find volumes of solids made of cylinders.'
     bullets:
       - 'Stacked cylinders: add their volumes.'
-      - 'A cylinder with a hole: outer cylinder minus the hole. In the picture: $\pi \cdot 4^2 \cdot 5 - \pi \cdot 1^2 \cdot 5 = 80\pi - 5\pi = 75\pi$.'
+      - 'A cylinder with a hole: outer cylinder minus the hole.'
+      - 'In the picture: $\pi \cdot 4^2 \cdot 5 - \pi \cdot 1^2 \cdot 5 = 75\pi$.'
 
 practice:
   title: 'Cylinder volumes: practice'
@@ -163,20 +162,18 @@ practice:
               fill: [['$V =$', '$54\pi$ cm³']]
               box_w: 1.0
         - id: pr4
-          prompt: 'A bagel shop makes bagels that serve 1 person. For a party, it makes one big bagel with the same shape that serves 25 people. Cream cheese covers the top in a layer of the same thickness. Round to the nearest tenth.'
-          fill:
-            - ['Scale factor $k \approx$', '2.9']
-            - ['Times as much cream cheese:', '8.5']
-          fill_cols: 1
+          target: LT1
+          prompt: 'A cylinder has volume $72\pi$ cm³ and radius 3 cm. How tall is it?'
+          fill: [['$h =$', '8 cm']]
           box_w: 0.9
-          work: 0.4
-          answer: '$\sqrt[3]{25} \approx 2.92$; the top is an area: $2.92^2$'
+          work: 0.8
+          answer: '$B = \pi \cdot 3^2 = 9\pi$, $h = 72\pi \div 9\pi = 8$'
     - cells:
         - id: pr2
           target: LT2
           prompt: 'Match each figure with the solid it makes when it is rotated around the thick axis.'
           figure: '5.9_p2'
-          fig_w: 5.4
+          fig_w: 5.1
           fill:
             - ['A:', 'Solid 3']
             - ['B:', 'Solid 2']
@@ -242,6 +239,6 @@ plan: |
 guide_notes: |
   **Source changes (Dec 3).** Built from IL Geometry Unit 5 Lesson 9, cut to 30 minutes (requirements.md §4). The warm-up's two open questions are replaced by the base areas of the Activity 1 containers, so the warm-up sets up {ref:water1} on the same figure. Activity 1 #1a (draw the water) is the teacher's sketch in Together. Activity 2 keeps both figures: Figure A's solid is described in the prompt (rotating is 5.1), and Figure B's is left for students to describe. Are You Ready for More? cut. The Lesson Summary's hollow cylinder (outer radius 4, hole radius 1, height 5) is the QuickNotes picture; the cool-down is {ref:strategies}.
 
-  **Practice.** IL practice problems 1-4 plus Additional Practice 6, laid out in two-cell rows to fit one page: 1 rotation sketch and volume (IL 1), 2 bagel (IL 4, review of 5.8), 3 matching (IL 2), 4 four volumes (IL 3), 5 MC (Additional 6, review of 5.7). Cut IL 5 (toothpaste box: same move as 5.8 practice 2), IL 6 (32 to 4: same move and answer as 5.7 practice 1), IL 7 (cube edge 4 with $k = 0.25$: same move as 5.8 practice 5). Additional Practice 6 (135 to 5, $k = \frac{1}{3}$) keeps a 5.7 review with a new answer.
+  **Practice.** IL practice problems 1-4 plus Additional Practice 6, laid out in two-cell rows to fit one page: 1 rotation sketch and volume (IL 1), 2 cylinder height from its volume (new, $h = V \div B$; replaces the IL 4 bagel in the fix round because it repeated 5.8 practice 1 with new numbers), 3 matching (IL 2), 4 four volumes (IL 3), 5 MC (Additional 6, review of 5.7, this set's one spaced review). Cut IL 5 (toothpaste box: same move as 5.8 practice 2), IL 6 (32 to 4: same move and answer as 5.7 practice 1), IL 7 (cube edge 4 with $k = 0.25$: same move as 5.8 practice 5). Additional Practice 6 (135 to 5, $k = \frac{1}{3}$) keeps a 5.7 review with a new answer.
 
   **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept home-language words, decimal answers for $\pi$ answers, and everyday descriptions ("a donut", "a pipe", "a tube") for the hollow cylinder.

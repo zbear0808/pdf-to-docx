@@ -74,7 +74,7 @@ def can() -> Figure:
     ellipse_front_back(f, (0, 0), r, 0.3 * r)
     f.seg((-r, 0), (-r, h))
     f.seg((r, 0), (r, h))
-    f.arrow((1.0, 1.0), (r + 0.03, 0.95), layer="given", dashed=False)
+    f.arrow((1.0, 1.0), (r - 0.06, 0.95), layer="given", dashed=False)
     f.text((1.75, 1.0), "metal: 4 cents", size=10)
     f.arrow((1.0, 0.35), (0.05, 0.45), layer="given", dashed=False)
     f.text((1.75, 0.35), "juice: 27 cents", size=10)
