@@ -97,6 +97,7 @@ Import from the subject module; every helper takes `layer`, so answers go red on
 - `lesson_builder.figures.coordinate`: `axes(f, x0, x1, y0, y1, step)` first, then `plot_points`, `plot_line(f, m, b)`, `plot_fn(f, fn)`, `slope_triangle(f, p, q)`.
 - `lesson_builder.figures.numberline`: `number_line(f, lo, hi, step)` first, then `point(f, x, open)`, `segment_interval`, `ray(f, x, "right", open)`.
 - `lesson_builder.figures.stats`: `dotplot`, `histogram`, `boxplot`, `scatter(f, xs, ys, line=(m, b))`, `normal_curve(f, mu, sigma, shade=(a, b))`, `five_number`. Charts return their `Scale`; use it for later marks. Record any random seed.
+- `lesson_builder.figures.solids`: `box`, `prism`, `pyramid`, `pyramid_frustum` (oblique view, hidden edges dashed automatically), `section`, `cutting_plane`, `cubes`; `cylinder`, `cone`, `frustum`, `sphere`, `ellipse`, `round_slice`, `round_plane`; `height_marker`, `radius_marker`, `dim`, `depth_label`. Signatures in `api_cheatsheet.md`. Don't copy local 3-D helpers into figure files.
 - `lesson_builder.figures.cs`: `array_boxes(f, values, answer={i: v})`, `reference_diagram(f, vars, objects, answer=...)` with `Ref("obj")` arrows. Keep code listings out of figures.
 - Two-way tables and trace tables are YAML tables, not figures.
 
