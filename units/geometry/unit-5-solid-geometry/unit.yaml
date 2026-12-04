@@ -1,0 +1,31 @@
+# Geometry Unit 5: Solid Geometry (Franklin HS room 105, Period 4) (Dec 3: built from IL Classroom sources, 30 minutes, default scaffolding, compact layout)
+course: Geometry
+unit: 5
+unit_title: Solid Geometry
+period: "Period 4"
+budget:
+  minutes: 30          # lesson-style: every lesson fits a 30-minute class
+  handout_pages: 3
+  practice_pages: 2
+lessons:               # files in lessons/, in teaching order
+  - 5.1.yaml
+  - 5.2.yaml
+  - 5.3.yaml
+  - 5.4.yaml
+  - 5.5.yaml
+  - 5.6.yaml
+  - 5.7.yaml
+  - 5.8.yaml
+  - 5.9.yaml
+  - 5.10.yaml
+  - 5.11.yaml
+  - 5.12.yaml
+  - 5.13.yaml
+  - 5.14.yaml
+  - 5.15.yaml
+  - 5.16.yaml
+  - 5.17.yaml
+  - 5.18.yaml
+assessments: [assessments/*.yaml]   # progress checks, quizzes, tests, reviews, reference sheets (one YAML per form)
+figures: figures       # per-document sources in figures/<stem>.py
+# Per-document figures go in figures/<stem>.py (stem = YAML file stem); `lesson-builder scaffold` writes one.

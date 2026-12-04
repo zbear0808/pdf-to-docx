@@ -1,0 +1,71 @@
+# Lesson 5.10 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.10'
+# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+id: '5.10'
+title: 'TODO title'
+notes_title: 'TODO topic for the QuickNotes page'
+framing: >-
+  TODO: one or two sentences that pose today's question.
+materials: TODO
+numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
+numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
+headings: warmup                  # the handout prints only the Warm-up heading; problems run on
+targets:                          # TODO: from requirements.md section 2
+  - id: LT1
+    understand: 'TODO: Students will understand that ...'
+    able_to: 'TODO: Students will be able to ...'
+
+sections:
+  - kind: warmup
+    items:
+      - minutes: 3
+        prompt: 'TODO warm-up prompt.'
+        answer: TODO
+  - kind: together
+    items:
+      - id: together_1
+        minutes: 5
+        target: LT1
+        prompt: 'TODO prompt.'
+        figure: '5.10_example'
+        answer: TODO
+  - kind: partner
+    items:
+      - minutes: 11
+        target: LT1
+        prompt: 'TODO prompt. Look back at {ref:together_1}.'
+        answer: TODO
+  - kind: notes                   # new page: notes_title + QuickNotes
+  - kind: apply
+    items:
+      - minutes: 5
+        target: LT1
+        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
+        box: 1.5
+        answer: TODO
+
+quicknotes:
+  - target: LT1
+    bullets: ['TODO: one fact per bullet.']
+
+practice:
+  title: 'TODO topic: practice'
+  rows:
+    - cells:
+        - prompt: 'TODO practice item.'
+          answer: TODO
+        - prompt: 'TODO practice item.'
+          answer: TODO
+  selected: auto                  # answers to selected problems, taken from each item
+
+plan: |
+  **Overview.** TODO: where this lesson sits in the unit.
+
+  **Quick look (30 min).**
+  | Time | Part | Who talks |
+  |---|---|---|
+  | 0-3 | Warm-up | Students |
+  | 3-8 | Together | Teacher + class |
+  | 8-19 | With a partner | Students (pairs) |
+  | 19-22 | QuickNotes | Teacher + class |
+  | 22-27 | In-class practice | Students (on their own) |
+  | 27-30 | Collect, assign practice | Teacher |
