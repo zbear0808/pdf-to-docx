@@ -44,7 +44,7 @@ Load: `lesson-style` (what the finished document looks like), this skill and `re
 
 ## 3. Build loop
 
-1. `uv run lesson-builder check <unit> -l <stem> --no-outputs` while writing. Fix every ERROR. Each WARN is either fixed or justified in `changes.md`.
+1. `uv run lesson-builder check <unit> -l <stem> --spec-only` while writing (free, no build). Fix every ERROR. Each WARN is either fixed or justified in `changes.md`. This includes the white-space checks (stacked figures with room beside them, short practice rows that could pair, uneven two-cell rows, a 2-page practice set that fits on one): fix them first with `layout: side`, a smaller figure, or pairing items (`lesson-style` §8). If a figure truly needs the full width, set `layout_ok: "<reason>"` instead of spending builds.
 2. `uv run lesson-builder build <unit> -l <stem> --no-packets`: at most 4 builds per document, 0 errors. Builds for other documents may run at the same time; if the PDF export fails, rerun once.
 3. Read the page-fill lines: `OVER`, "empty while ... is full", "item N is on key pX but student pY", and "the key answer needs ... in" (the slot grew on both copies).
 4. Open every handout, key, and practice page in `<unit>/_temp/renders/current/<stem>/`:

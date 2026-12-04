@@ -56,6 +56,7 @@ Load the skills your brief lists: `lesson-style` (the rules to check), this skil
 - Nothing is split across a page break, and no heading is stranded.
 - There is room to write: about 0-0.3 in for a choice or one number, 0.6-1.0 in for multi-step work, 1.0-1.5 in for a proof or drawing, and more for open in-class practice.
 - No page is mostly empty while another is crammed. The page count is within budget.
+- White space: remaining white-space WARNs from `check` go under Should fix (a figure under its text that could sit beside it, a short cell leaving a gap). Each `layout_ok` waiver is checked against the rendered page; a weak reason is a Should fix.
 - The QuickNotes don't share a page with a warm-up, Together, or partner problem whose answer they state (`lesson-style` §1). The in-class practice under them is fine.
 - Fill-in boxes are labeled and at least 0.9 in wide, with no `___` (`lesson-write-step` §1).
 

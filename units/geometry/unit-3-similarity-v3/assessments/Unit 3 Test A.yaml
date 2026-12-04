@@ -73,7 +73,6 @@ sections:
         prompt: 'The two triangles are similar. The figures are not drawn to scale.'
         figure: Unit 3 Test A_similar
         fig_w: 2.7
-        layout: stacked
         parts:
           - label: a.
             points: 1

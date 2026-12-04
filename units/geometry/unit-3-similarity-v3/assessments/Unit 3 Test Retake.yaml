@@ -149,7 +149,7 @@ sections:
             demand: pwc
             prompt: 'Complete the similarity statement.'
             frame: [['$\triangle PNU \sim \triangle$', '$BDA$', '']]
-            answer: '$\angle P$ and $\angle B$ are both $53^\circ$, and $\angle N$ and $\angle D$ are both $88^\circ$, so $P \to B$, $N \to D$, $U \to A$.'
+            answer: ['$\angle P$ and $\angle B$ are both $53^\circ$, and $\angle N$ and $\angle D$ are both $88^\circ$,', 'so $P \to B$, $N \to D$, $U \to A$.']
           - label: b.
             points: 1
             target: LT3
@@ -221,7 +221,6 @@ sections:
         prompt: '$ABDE$ is a rectangle.'
         figure: Unit 3 Test Retake_rect
         fig_w: 2.6
-        layout: stacked
         parts:
           - label: a.
             points: 1
@@ -238,7 +237,7 @@ sections:
               - '$\triangle AEC \sim \triangle CAB$'
               - '$\triangle AEC \sim \triangle FCA$'
               - '$\triangle AEC \sim \triangle CBA$'
-            choice_cols: 4
+            choice_cols: 2
             key: 'C, D, E, F'
             select_all: true
             answer: 'In $\triangle AEC$: $A = 30^\circ$, $E = 60^\circ$, $C = 90^\circ$. Each correct triangle lists its $30^\circ$, $60^\circ$, and $90^\circ$ angles in that order.'
