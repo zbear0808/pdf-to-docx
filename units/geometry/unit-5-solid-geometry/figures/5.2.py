@@ -59,7 +59,11 @@ def warmup() -> Figure:
     for cx in (0.0, 3.0):
         cylinder(f, cx, 0, r, h)
     m = 1.0
-    f.poly(P((-1.3, m - 0.38), (0.95, m - 0.38), (1.3, m + 0.38), (-0.95, m + 0.38)), lw=THIN)
+    pa = P((-1.3, m - 0.38), (0.95, m - 0.38), (1.3, m + 0.38), (-0.95, m + 0.38))
+    f.poly([pa[3], pa[0], pa[1], pa[2]], closed=False, lw=THIN)
+    f.seg(pa[2], (r, m + 0.38), lw=THIN)
+    f.seg((-r, m + 0.38), pa[3], lw=THIN)
+    f.seg((-r, m + 0.38), (r, m + 0.38), dashed=True, lw=0.6)
     f.poly(P((2.55, -0.5), (3.45, 0.2), (3.45, 2.5), (2.55, 1.8)), lw=THIN)
     f.text((0, -0.75), "A", size=12)
     f.text((3.0, -0.75), "B", size=12)
@@ -71,13 +75,15 @@ def slant() -> Figure:
     """Problem 1: slanted plane (45 degrees) through a cylinder, missing the top and bottom.
     Answer: the cut on the cylinder and the true shape, an oval 1.27 by 0.9, to the right."""
     r, h, zc = 0.9, 2.6, 1.3
-    tilt = np.radians(45)
+    tilt = np.radians(35)
     assert zc - r * np.tan(tilt) > 0 and zc + r * np.tan(tilt) < h
     f = Figure(width_in=2.0, height_in=1.65)
     cylinder(f, 0, 0, r, h)
-    xs = np.array((-1.5, 1.5))
+    xs = np.array((-1.15, 1.15))
     z = zc + xs * np.tan(tilt)
-    f.poly(P((xs[0], z[0] - 0.4), (xs[1], z[1] - 0.4), (xs[1], z[1] + 0.4), (xs[0], z[0] + 0.4)), lw=THIN)
+    band = 0.2
+    assert z[0] - band > r * T and z[1] + band < h - r * T   # the drawn plane clears both rims
+    f.poly(P((xs[0], z[0] - band), (xs[1], z[1] - band), (xs[1], z[1] + band), (xs[0], z[0] + band)), lw=THIN)
     t = np.linspace(0, 2 * np.pi, 80)
     cut = np.column_stack([r * np.cos(t), zc + r * np.cos(t) * np.tan(tilt) + r * T * np.sin(t)])
     f.poly(cut, layer="answer")

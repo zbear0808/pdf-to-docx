@@ -113,7 +113,7 @@ def cone() -> Figure:
     cross-section with k = 2/3 (radius 4 cm, 6 cm below P)."""
     r, h, k = 6.0, 9.0, 2 / 3
     f = Figure(width_in=1.75, height_in=1.55)
-    flat_circle(f, 0, 0, r)
+    flat_circle(f, 0, 0, r, hidden=False)
     f.seg((0, 0), (r, 0), lw=THIN)
     f.seg((0, 0), (0, h), dashed=True, lw=THIN)
     f.dots([(0, 0), (0, h)])
@@ -213,7 +213,8 @@ def p4() -> Figure:
     assert np.allclose(np.subtract(e1[1], e1[0]), np.subtract(e2[1], e2[0]))
     f.seg(pts[e1[0]], pts[e1[1]], lw=3.0)
     f.seg(pts[e2[0]], pts[e2[1]], lw=3.0, dashed=True)
-    f.poly([pts[e1[0]], pts[e1[1]], pts[e2[1]], pts[e2[0]]], layer="answer")
+    f.poly([pts[e2[0]], pts[e1[0]], pts[e1[1]], pts[e2[1]]], closed=False, layer="answer")
+    f.seg(pts[e2[0]], pts[e2[1]], layer="answer", dashed=True, lw=THIN)
     return f
 
 
@@ -224,12 +225,13 @@ def p5() -> Figure:
     foot = np.array((4 * np.cos(np.radians(20)), 0.0))
     top = np.array((foot[0], 4 * np.sin(np.radians(20))))
     assert np.isclose(angle_deg(S0, foot, top), 20) and np.isclose(dist(S0, top), 4)
-    f = Figure(width_in=2.2, height_in=1.0)
+    f = Figure(width_in=3.2, height_in=1.3)
     f.seg((-0.4, 0), (foot[0] + 0.5, 0))
     f.seg(foot, top, lw=2.2)
     f.seg(S0, top)
     f.right_angle(foot, S0, top, size=0.22)
     f.side_label(S0, top, "4 m", center=foot, size=11)
     f.side_label(foot, top, "$h$", center=S0, size=11)
-    f.angle_label(S0, foot, top, r"$20^\circ$", dist=1.5, size=11)
+    f.arc(S0, foot, top, r=1.1)
+    f.text((1.7, 0.28), r"$20^\circ$", size=11, fixed=True)
     return f

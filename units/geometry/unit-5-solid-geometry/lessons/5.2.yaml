@@ -29,7 +29,7 @@ sections:
         type: cr
         demand: mem
         prompt:
-          - 'A block of cheese is a cylinder. You make one straight cut along each flat sheet.'
+          - 'A block of cheese is a cylinder. Each flat sheet shows one straight cut.'
           - 'What shape is the cut face? (circle, rectangle, or triangle)'
         figure: '5.2_warmup'
         fill:
@@ -78,7 +78,7 @@ sections:
           - ['b. Solid:', 'sphere']
         fill_cols: 1
         box_w: 1.9
-        answer: 'a. Same shape, getting bigger from a point. b. Circles grow, then shrink.'
+        answer: 'a. Same shape, getting bigger from a point. b. Circles grow, then shrink. Accept "pyramid" or "tetrahedron" for a.'
 
   - kind: notes
 
@@ -102,9 +102,9 @@ sections:
             work: 0
             answer: 'a triangle'
           - label: c.
-            prompt: 'a slanted plane'
+            prompt: 'a slanted plane that does not touch the base'
             work: 0
-            answer: 'a quadrilateral (often a trapezoid); a slant that also cuts the base can give a triangle or a pentagon'
+            answer: 'a quadrilateral (often a trapezoid)'
 
 quicknotes:
   - target: LT1
@@ -174,7 +174,7 @@ practice:
             - 'Figure $ABCD$ has right angles at $B$ and $C$. $ABCE$ is a rectangle.'
             - 'Find the perimeter of $ABCD$. Round to the nearest tenth.'
           figure: '5.2_p5'
-          fill: [['Perimeter $\approx$', '40.3']]
+          fill: [['Perimeter ≈ ', '40.3']]
           work: 0.6
           answer: '$DE = \dfrac{10}{\tan 70^\circ} \approx 3.64$, $CD \approx 11.64$, $AD = \dfrac{10}{\sin 70^\circ} \approx 10.64$. $8 + 10 + 11.64 + 10.64 \approx 40.3$.'
   selected: []

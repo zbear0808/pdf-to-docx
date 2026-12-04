@@ -105,6 +105,7 @@ def tube() -> Figure:
     flat_circle(f, 0, 3, 2, layer="answer", hidden=False)
     flat_circle(f, 0, 3, 1, layer="answer", hidden=False)
     flat_circle(f, 0, 0, 2, layer="answer")
+    f.poly(arc(0, 0, 1, T, 0, 2 * np.pi), closed=False, layer="answer", dashed=True, lw=THIN)
     return f
 
 
@@ -130,8 +131,8 @@ def profiles() -> Figure:
     flat_circle(f, 0, 3.0 + h1 + h2, r2, hidden=False)
     f.text((0, 2.45), "cake", size=11)
     # bagel: tube radius 0.45, 0.9 from the center
-    R, r = 0.9, 0.45
-    assert R - r > 0
+    R, r = 0.8, 0.45
+    assert R - r > 0 and R + r < 4.45 - 3.1 - 0.05   # clears the axis and the box edge
     bagel(f, 0, 0.75, R, r)
     f.text((0, -0.25), "bagel", size=11)
     ax = 3.1

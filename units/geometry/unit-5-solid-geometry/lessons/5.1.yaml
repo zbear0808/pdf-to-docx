@@ -4,7 +4,7 @@ title: 'Solids of rotation'
 notes_title: 'Solids of rotation'
 framing: >-
   What solid do you get when a flat shape spins around a line?
-materials: 'Pencil; a paper triangle and a pencil for the teacher demo'
+materials: 'Pencil'
 numbering: auto
 headings: warmup
 numbering_after_notes: continue
@@ -157,7 +157,7 @@ practice:
               box_w: 0.9
             - label: c.
               prompt: 'Do you get the same cylinder both times? Explain.'
-              work: 0.5
+              work: 0.7
               answer: 'No. In a, the cylinder is tall and thin. In b, it is short and wide.'
     - heading: 'SBA review'
       cells:
