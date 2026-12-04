@@ -174,6 +174,88 @@ def _box_issues(it: Item | Part, label: str) -> list[str]:
     return out
 
 
+def _grid_margin(c: int, cols: int) -> float:
+    """Left + right margins (in) of cell c in a practice or two-column grid (docbuilder.practice_grid)."""
+    return ((90 if c else 0) + (40 if c == cols - 1 else 90)) / 1440
+
+
+def box_fit_issues(lesson: LessonSpec, figures: dict | None, unit_dir: Path | None, where: str) -> list[str]:
+    """Fill and frame boxes must fit the column they print in (the text column beside a side figure, a grid
+    cell): the builder wraps labels and shrinks boxes to fit (docbuilder.fit_fill / fit_frame). ERROR when they
+    still don't fit or a box would print under the 0.9 in minimum; WARN when a box prints narrower than its
+    box_w."""
+    from .docbuilder import _measure_rich, fit_fill, fit_frame
+    from .space import figure_size
+    figures = figures or {}
+    out: list[str] = []
+    fix = "use a smaller fig_w, fewer fill_cols, or layout: stacked"
+
+    def column(it: Item, col: float, side: bool) -> tuple[float, bool]:
+        fig = figure_size(it.figure, it.width, figures, unit_dir) if side and it.layout == "side" else None
+        return (col - fig[0] - SIDE_GAP, True) if fig else (col, False)
+
+    def report(label, kind, set_w, got_w, need, room, beside, ok):
+        there = f"the text column beside the figure leaves {room:.2f} in" if beside else f"the column leaves {room:.2f} in"
+        if not ok or got_w < min(set_w, MIN_BOX_W) - 0.005:
+            out.append(f"ERROR {label}: {kind} needs at least {need:.2f} in (a "
+                       f"{min(set_w, MIN_BOX_W):g} in box and its label) but {there}; Word cuts the box border "
+                       f"off. {fix[0].upper() + fix[1:]}")
+        elif got_w < set_w - 0.005:
+            out.append(f"WARN  {label}: {kind} box_w {set_w:g} in prints {got_w:.2f} in wide: {there}; {fix}, or "
+                       f"a smaller box_w")
+
+    def check(it: Item, label: str, col: float, indent: float, size: float, beside: bool, frame_indent: float):
+        for p in [it] + list(it.parts):
+            plabel = label + (f" part {p.label}" if isinstance(p, Part) else "")
+            fi = indent + 0.25 if isinstance(p, Part) else indent
+            if p.fill:
+                lw = 0.2 + max(_measure_rich(str(r[0]), size) for r in p.fill)
+                room = col - fi
+                _, _, bw, _, ok = fit_fill(room, lw, p.box_w, p.fill_cols or 1)
+                report(plabel, "fill row", p.box_w, bw, min(lw, 0.4) + min(p.box_w, MIN_BOX_W) + 0.05, room,
+                       beside, ok)
+            for r in p.frame or []:
+                bw0 = float(r[3]) if len(r) > 3 and r[3] is not None else p.frame_box_w
+                before, after = (str(r[0]) if r[0] else ""), (str(r[2]) if len(r) > 2 and r[2] else "")
+                lw = _measure_rich(before, size) + 0.2 if before else 0.05
+                tail = min(_measure_rich(after, size) + 0.2 if after else 0.3, 1.2)
+                room = col - frame_indent
+                tmin = min(tail, 0.5) if after else 0.05
+                need = min(lw, 0.4) + min(bw0, MIN_BOX_W) + tmin
+                lw, bw, tail, ok = fit_frame(room, lw, bw0, tail, tmin)
+                report(plabel, "frame row", bw0, bw, need, room, beside, ok)
+                if not ok or bw < bw0 - 0.005:
+                    break   # one report per frame
+
+    for s in lesson.sections:
+        if s.kind == "notes":
+            continue
+        run = 0
+        for it in s.items:
+            label = f"{where} item {it.n or '(unnumbered)'}"
+            ind = 0.3 if it.n else 0
+            if it.draw:
+                run = 0
+                check(it, label, it.draw.steps_w - 60 / 1440, 0.3, 11, False, 0.55)
+            elif s.columns == 2 and not (it.table or it.columns):
+                check(it, label, PAGE_W / 2 - _grid_margin(run % 2, 2), 0.3, 11, False, 0.55)
+                run += 1
+            else:
+                run = 0
+                col, beside = column(it, PAGE_W, True)
+                check(it, label, col, ind, 11, beside, ind + 0.25)
+            if it.page_break_after:
+                run = 0
+    if lesson.practice:
+        size = lesson.practice.font_size
+        for row in lesson.practice.rows:
+            n = len(row.cells)
+            for c, it in enumerate(row.cells):
+                col, beside = column(it, PAGE_W / n - _grid_margin(c, n), n == 1)
+                check(it, f"{where} practice item {it.n or '(unnumbered)'}", col, 0.3, size, beside, 0.55)
+    return out
+
+
 def check_guide_text(md: str, where: str) -> list[str]:
     """Punctuation the guide renderer must never produce."""
     out = []
@@ -546,6 +628,7 @@ def check_spec(unit: UnitSpec, lesson: LessonSpec, figures: dict | None = None) 
     issues += _key_pattern(seqs[False], where) + _key_pattern(seqs[True], f"{where} practice")
     from .space import spec_space_issues
     issues += spec_space_issues(unit, lesson, figures)
+    issues += box_fit_issues(lesson, figures, unit.dir if unit is not None else None, where)
     if needs_answers:
         from .integrity import answer_cues
         from .render import guide_markdown
@@ -869,3 +952,59 @@ def check_outputs(student: Path, key: Path, max_pages: int, actual: list | None 
 def summarize(issues: list[str]) -> tuple[int, int]:
     errs = sum(i.startswith("ERROR") for i in issues)
     return errs, len(issues) - errs
+
+
+DEFAULT_CELL_MAR = 108   # twips: a cell with no tcMar gets the table style's left and right margins
+OVERFLOW_TOL = 29        # twips (0.02 in)
+
+
+def box_overflow(docx_path, tag: str) -> list[str]:
+    """Output check on the built DOCX: a bordered box (a nested table with a cell or table border: fill and
+    frame boxes, write-in boxes) whose right edge runs past the cell it sits in. Word and OnlyOffice cut the
+    box off at the cell edge, so its right border doesn't print."""
+    from docx import Document
+    from docx.oxml.ns import qn
+
+    def tw(el, attr="w:w", default=0):
+        return int(el.get(qn(attr))) if el is not None and el.get(qn(attr)) is not None else default
+
+    def bordered(el) -> bool:
+        return any(b.get(qn("w:val")) not in (None, "none", "nil") for b in el)
+
+    out, over = [], {}
+    body = Document(str(docx_path)).element.body
+    for tbl in body.iter(qn("w:tbl")):
+        tc = next((a for a in tbl.iterancestors() if a.tag == qn("w:tc")), None)
+        if tc is None:
+            continue
+        pr = tc.find(qn("w:tcPr"))
+        mar = pr.find(qn("w:tcMar")) if pr is not None else None
+        room = tw(pr.find(qn("w:tcW")) if pr is not None else None)
+        if not room:
+            continue
+        for side in ("left", "right"):
+            el = mar.find(qn(f"w:{side}")) if mar is not None else None
+            room -= tw(el, default=DEFAULT_CELL_MAR) if el is not None else DEFAULT_CELL_MAR
+        tpr = tbl.find(qn("w:tblPr"))
+        x = tw(tpr.find(qn("w:tblInd")) if tpr is not None else None)
+        tb = tpr.find(qn("w:tblBorders")) if tpr is not None else None
+        whole = tb is not None and bordered(tb)
+        right = 0
+        cols = [tw(g) for g in tbl.find(qn("w:tblGrid")).findall(qn("w:gridCol"))]
+        row = tbl.find(qn("w:tr"))
+        for k, cell in enumerate(row.findall(qn("w:tc")) if row is not None else []):
+            x += cols[k] if k < len(cols) else 0
+            cpr = cell.find(qn("w:tcPr"))
+            cb = cpr.find(qn("w:tcBorders")) if cpr is not None else None
+            if whole or (cb is not None and bordered(cb)):
+                right = x
+        if right and right > room + OVERFLOW_TOL:
+            over.setdefault(tc, []).append((right - room, right, room))
+    for tc, hits in over.items():
+        text = " ".join(t.text or "" for t in tc.iter(qn("w:t"))).strip()
+        past, right, room = max(hits)
+        n = f"{len(hits)} boxes run" if len(hits) > 1 else "a box runs"
+        out.append(f"ERROR {tag}: {n} up to {past / 1440:.2f} in past the column ({right / 1440:.2f} in wide in "
+                   f"{room / 1440:.2f} in), so the right border is cut off; near {text[:40]!r}. Use a smaller "
+                   "fig_w, fewer fill_cols, a smaller box_w, or layout: stacked")
+    return out

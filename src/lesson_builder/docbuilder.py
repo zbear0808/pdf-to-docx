@@ -488,6 +488,60 @@ def first_par(cell):
     return cell.paragraphs[0]
 
 
+def content_w(cell, default):
+    """Width (in) a table cell gives its contents: its width less its left and right margins (`default` when
+    there is no cell). A nested table wider than this runs past the cell edge, and Word cuts its border off."""
+    if cell is None or not cell.width:
+        return default
+    w = cell.width.inches
+    tcPr = cell._tc.tcPr
+    mar = tcPr.find(qn("w:tcMar")) if tcPr is not None else None
+    for side in ("left", "right"):
+        el = mar.find(qn(f"w:{side}")) if mar is not None else None
+        if el is not None:
+            w -= int(el.get(qn("w:w"))) / 1440
+    return w
+
+
+FILL_GAP = 0.25     # spacer after each fill box
+FIT_BOX_W = 0.9     # a fill or frame box squeezed into a narrow column shrinks to this before it gets narrower
+FIT_TOL = 0.01
+
+
+def fit_fill(avail, label_w, box_w, cols):
+    """Fit a fill row into `avail` inches: fewer columns first, then (one column) a smaller spacer, a wrapped
+    label (down to 0.8 in), a smaller box (down to 0.9 in), a narrower label (0.4 in), a narrower box (0.3 in).
+    Returns (cols, label_w, box_w, gap, ok); ok is False when even that is wider than `avail`."""
+    gap = FILL_GAP
+    while cols > 1 and cols * (label_w + box_w + gap) > avail + FIT_TOL:
+        cols -= 1
+    if label_w + box_w + gap > avail + FIT_TOL:
+        lab0, box0 = label_w, box_w
+        for gap, lab_min, box_min in ((FILL_GAP, 0.8, box0), (0.05, 0.8, box0), (0.05, 0.8, FIT_BOX_W),
+                                      (0.05, 0.4, FIT_BOX_W), (0.05, 0.4, 0.3)):   # 0.05: a lone box needs no spacer
+            room = avail - gap
+            label_w = min(lab0, max(lab_min, room - box0))
+            box_w = max(min(box0, box_min), min(box0, room - label_w))
+            if label_w + box_w <= room + FIT_TOL:
+                break
+    return cols, label_w, box_w, gap, label_w + box_w + gap <= avail + FIT_TOL
+
+
+def fit_frame(total, lw, bw, tail_w, tail_min):
+    """Fit a frame row (before-text, box, after-text) into `total` inches: wrap the before-text (to 0.8 in),
+    shrink the box (0.9 in), wrap the after-text (`tail_min`), wrap the before-text further (0.4 in), then a
+    narrower box (0.3 in). Returns (lw, bw, tail_w, ok)."""
+    lw0, bw0, tw0 = lw, bw, tail_w
+    for lab_min, box_min, tmin in ((0.8, bw0, tw0), (0.8, FIT_BOX_W, tw0), (0.8, FIT_BOX_W, tail_min),
+                                   (0.4, FIT_BOX_W, tail_min), (0.4, 0.3, tail_min)):
+        if lw + bw + tail_w <= total + FIT_TOL:
+            break
+        tail_w = min(tw0, max(tmin, total - lw0 - bw0))
+        lw = min(lw0, max(lab_min, total - bw0 - tail_w))
+        bw = max(min(bw0, box_min), min(bw0, total - lw - tail_w))
+    return lw, bw, tail_w, lw + bw + tail_w <= total + FIT_TOL
+
+
 # ----------------------------------------------------------------------------- document
 class Handout:
     def __init__(self, margins=0.6, size=SIZE, key=False):
@@ -854,7 +908,7 @@ class Handout:
         cell.paragraphs[-1].paragraph_format.line_spacing = Pt(2)
 
     def _inner_box(self, cell, height, indent=0.3, exact=True):
-        avail = (cell.width.inches if cell.width else self.width) - indent
+        avail = content_w(cell, self.width) - indent
         t = cell.add_table(rows=1, cols=1)
         table_borders(t, sz=6, inside=False)
         set_widths(t, [avail])
@@ -919,20 +973,15 @@ class Handout:
         cols = cols or len(items)
         if label_w is None:
             label_w = 0.2 + max(_measure_rich(lab, sz) for lab, _ in items)
-        # fewer columns if the row is wider than the space (e.g. next to a figure); otherwise boxes get cut off
-        avail = (container.width.inches if container is not None and container.width else self.width) - indent
-        while cols > 1 and cols * (label_w + box_w + 0.25) > avail + 0.01:
-            cols -= 1
-        if label_w + box_w + 0.25 > avail + 0.01:
-            # one box still doesn't fit (long label in a narrow cell): wrap the label, keep the whole box,
-            # or Word cuts the box column (and the key's answers) off at the cell edge
-            box_w = min(box_w, max(0.9, avail - 0.25 - 0.8))
-            label_w = max(0.6, avail - box_w - 0.25)
+        # the row must fit the space (e.g. the text column beside a figure), or Word cuts the boxes off at the
+        # cell edge: fewer columns, then a wrapped label and a smaller box (fit_fill)
+        avail = content_w(container, self.width) - indent
+        cols, label_w, box_w, gap, _ = fit_fill(avail, label_w, box_w, cols)   # not ok: check_spec ERRORs
         box_w = self._box_for([a for _, a in items], box_w, sz - 0.5, 80 / 1440,
-                              (avail + 0.01) / cols - label_w - 0.25, where, "box_w")
+                              (avail + FIT_TOL) / cols - label_w - gap, where, "box_w")
         widths = []
         for _ in range(cols):
-            widths += [label_w, box_w, 0.25]
+            widths += [label_w, box_w, gap]
         last = None
         for start in range(0, len(items), cols):
             chunk = items[start:start + cols]
@@ -979,8 +1028,7 @@ class Handout:
         Prints `before` [box] `after` on one line, left to right. The key puts `answer` in the box (bold red).
         Use it for scaffolded explanations so every blank is a real, labeled place to write."""
         sz = size or self.size
-        total = (width or ((container.width.inches if container is not None and container.width else self.width))) \
-            - indent
+        total = (width or content_w(container, self.width)) - indent
 
         def text_w(s):
             return _measure_rich(s, sz) + 0.2
@@ -993,11 +1041,12 @@ class Handout:
             bw = row[3] if len(row) > 3 else box_w
             lw = text_w(before) if before else 0.05
             tail_need = min(text_w(after) if after else 0.3, 1.2)
-            if lw + bw + tail_need > total:  # narrow cell (e.g. next to a figure): let the label wrap instead
-                lw = max(0.8, total - bw - tail_need)
+            # narrow cell (e.g. next to a figure): wrap the text, then shrink the box, so the box border stays whole
+            tail_min = min(tail_need, 0.5) if after else 0.05
+            lw, bw, tail_need, _ = fit_frame(total, lw, bw, tail_need, tail_min)
             bw = self._box_for([ans], bw, sz - 0.5, 60 / 1440, total - lw - tail_need, where,
                                "frame_box_w" if len(row) < 4 else "w")
-            aw = max(0.3, total - lw - bw)
+            aw = max(tail_min, total - lw - bw)
             widths = [lw, bw, aw]
             if container is None:
                 t = self._table(1, 3, widths)
@@ -1142,7 +1191,7 @@ def cell_problem(h, cell, num, lines, image=None, img_w=None, choices=None, choi
 def cell_problem_side(h, cell, num, lines, image, img_w=None, choices=None, choice_cols=1):
     """Problem with its figure to the right of the text, inside a grid cell (a one-cell practice row), as
     Handout.problem lays out a full-width item. Returns the text cell; the caller adds the body to it."""
-    cw = (cell.width.inches if cell.width else h.width) - 40 / 1440   # the grid cell's right margin
+    cw = content_w(cell, h.width)
     img_w = img_w or h._natural_w(image)
     tw = cw - img_w - 0.15
     t = cell.add_table(rows=1, cols=2)
