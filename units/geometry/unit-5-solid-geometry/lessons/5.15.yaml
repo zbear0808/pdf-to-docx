@@ -29,7 +29,7 @@ sections:
           - 'Prism or cylinder: $V = Bh$. Pyramid or cone: $V = \frac{1}{3}Bh$.'
           - 'Find each volume. Leave $\pi$ in your answers.'
         figure: '5.15_warmup'
-        fig_w: 3.0
+        fig_w: 3.5
         fill:
           - ['A:', '120']
           - ['B:', '$50\pi$']
@@ -51,7 +51,7 @@ sections:
         fill:
           - ['Missing measurement:', 'radius']
           - ['Find it with:', 'Pythagorean theorem']
-          - ['$r =$', '$\sqrt{15} \approx 3.9$']
+          - ['Its length:', '$\sqrt{15} \approx 3.9$']
           - ['Formula:', '$V = \frac{1}{3}Bh$']
           - ['$V \approx$', '110.0']
         fill_cols: 1
@@ -73,7 +73,7 @@ sections:
           - ['$V \approx$', '217.1 m³']
         fill_cols: 1
         box_w: 1.4
-        work: 0.9
+        work: 1.4
         answer: '$\tan 65^\circ = \frac{h}{3}$, so $h = 3\tan 65^\circ \approx 6.43$. $V = 7.5 \cdot 4.5 \cdot 6.43 \approx 217.1$.'
       - id: tri
         minutes: 3
@@ -160,15 +160,15 @@ practice:
           parts:
             - label: a.
               prompt: 'A prism and a pyramid have the same height. The pyramid''s base has 3 times the area of the prism''s base.'
-              work: 0.45
+              work: 0.6
               answer: 'Same. Pyramid: $\frac{1}{3}(3B)h = Bh$, the prism''s volume.'
             - label: b.
               prompt: 'A pyramid and a cylinder have bases with the same area. The cylinder is 3 times as tall as the pyramid.'
-              work: 0.45
+              work: 0.6
               answer: 'Different: the cylinder. $B(3h) = 3Bh$ vs. $\frac{1}{3}Bh$ (9 times as much).'
             - label: c.
               prompt: 'A cone and a cylinder have the same height. The cone''s radius is 3 times the cylinder''s radius.'
-              work: 0.45
+              work: 0.6
               answer: 'Different: the cone. $\frac{1}{3}\pi(3r)^2h = 3\pi r^2 h$ vs. $\pi r^2 h$ (3 times as much).'
     - cells:
         - id: pd
@@ -211,7 +211,7 @@ plan: |
   **With a partner (11 min).** {ref:oblique} (4 min), {ref:tri} (3 min), {ref:spin} (4 min). Turn and talk in any language, then share in English.
   - Assessing: "Which side of the triangle do you know? Which do you want? Opposite or adjacent to the 65° angle?" "Is the 73 cm side a leg or the hypotenuse?"
   - Advancing: "In {ref:spin}, what if the figure were 1 inch away from the line?" (a hole down the middle).
-  - Watch for: {ref:oblique} using the slanted edge as the height, or $\sin 65^\circ$; {ref:tri} using $\frac{1}{2} \cdot 48 \cdot 73$; {ref:spin} using radius 4 or forgetting the $\frac{1}{3}$ on the cone.
+  - Watch for: {ref:oblique} using the slanted edge as the height, or $\tan 65^\circ = \frac{3}{h}$ (angle read at the top); {ref:tri} using $\frac{1}{2} \cdot 48 \cdot 73$; {ref:spin} using radius 4 or forgetting the $\frac{1}{3}$ on the cone.
   - Share: one pair shows the triangle they used in {ref:oblique}.
   - MLL supports: point to the right triangle in each figure and trace it. "Slanted side" is the side that leans. "Oblique" means slanted. Students may write the triangle beside the solid.
 

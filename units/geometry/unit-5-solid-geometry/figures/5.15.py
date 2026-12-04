@@ -18,25 +18,27 @@ assert 0.5 * 8 * 3 * 10 == 120 and np.isclose(np.pi * 25 * 6 / 3, 50 * np.pi) an
 
 @figure(f"{S}_warmup")
 def warmup() -> Figure:
-    f = Figure(width_in=3.7, height_in=2.0)
-    u = 0.12
-    a = so.prism(f, [(0, 0), (8 * u, 0), (0, 3 * u)], 10 * u)
+    f = Figure(width_in=3.8, height_in=2.0)
+    u = 0.14
+    # A lies on a rectangular face: the right-triangle end is the front face (true shape), length 10 goes back.
+    a = so.prism(f, [(0, 0), (8 * u, 0), (0, 3 * u)], 10 * u, axis="back")
     b0, b1, b2 = a["bottom"]
-    f.side_label(b0, b1, "8", center=a["center_top"], size=FS)
-    f.side_label(b1, a["top"][1], "10", center=b0, size=FS)
-    so.depth_label(f, b0, b2, "3", center=b1, size=FS)
+    f.right_angle(b0, b1, b2, size=0.15)
+    f.side_label(b0, b1, "8", center=b2, size=FS)
+    f.side_label(b0, b2, "3", center=b1, size=FS)
+    so.depth_label(f, b1, a["top"][1], "10", center=b0, size=FS)
     f.text(a["top"][2] + (0, 0.3), "A", size=11)
     v = 0.15
-    c = so.cone(f, (2.2, 0), r=5 * v, h=6 * v)
-    so.radius_marker(f, c["base"], c["bottom_rim_right"], "5", size=FS)
-    so.height_marker(f, c["base"], c["apex"], "6", side=-1, size=FS)
+    c = so.cone(f, (2.9, 0), r=5 * v, h=6 * v)
+    so.radius_marker(f, c["base"], c["bottom_rim_right"], "5", side=(0, -1), size=FS)
+    so.height_marker(f, c["base"], c["apex"], "6", x=c["base"][0] - 5 * v - 0.2, side=-1, size=FS)
     f.text(c["apex"] + (0, 0.3), "B", size=11)
-    y = so.cylinder(f, (4.1, 0), r=5 * v, h=8 * v)
+    y = so.cylinder(f, (4.8, 0), r=5 * v, h=8 * v)
     so.radius_marker(f, y["base"], y["bottom_rim_right"], "5", size=FS)
     so.height_marker(f, y["bottom_right"], y["top_right"], "8", x=y["top_right"][0] + 0.2, side=1,
                      altitude=False, size=FS)
     f.text(y["top"] + (0, 0.45), "C", size=11)
-    p = so.pyramid(f, [(0, 0), (3 * v, 0), (3 * v, 4 * v), (0, 4 * v)], 6 * v, at=(6.1, 0, 0))
+    p = so.pyramid(f, [(0, 0), (3 * v, 0), (3 * v, 4 * v), (0, 4 * v)], 6 * v, at=(7.1, 0, 0))
     so.height_marker(f, p["foot"], p["apex"], "6", x=p["base"][0][0] - 0.2, size=FS)
     f.side_label(p["base"][0], p["base"][1], "3", center=p["foot"], size=FS)
     so.depth_label(f, p["base"][1], p["base"][2], "4", center=p["foot"], size=FS)
@@ -54,7 +56,7 @@ def cone_fig() -> Figure:
     f = Figure(width_in=1.2, height_in=1.9)
     s = 0.2
     c = so.cone(f, (0, 0), r=R1 * s, h=7 * s)
-    so.height_marker(f, c["base"], c["apex"], "7", side=-1, size=FS)
+    so.height_marker(f, c["base"], c["apex"], "7", x=-R1 * s - 0.2, side=-1, size=FS)
     f.seg(c["base"], c["bottom_rim_right"], dashed=True, lw=so.THIN)
     f.right_angle(c["base"], c["apex"], c["bottom_rim_right"], size=0.1)
     f.side_label(c["bottom_right"], c["apex"], "8", center=c["base"], size=FS)
@@ -80,7 +82,8 @@ def oblique() -> Figure:
     f.side_label(X, (10.5 * s, 0), "7.5 m", center=(1.4, 1), size=FS)
     back = so.CABINET.pt((10.5 * s, 4.5 * s, 0))
     so.depth_label(f, (10.5 * s, 0), back, "4.5 m", center=(1.4, 0.6), size=FS)
-    f.angle_label(X, T, O, r"$65^\circ$", size=9)
+    f.arc(X, O, T, r=0.18)
+    f.angle_label(X, T, O, r"$65^\circ$", dist=0.42, size=9)
     return f
 
 
@@ -131,13 +134,13 @@ def seeds() -> Figure:
     f = Figure(width_in=2.2, height_in=1.7)
     s = 0.14
     c = so.cone(f, (0, 0), r=2.5 * s, h=10 * s)
-    so.radius_marker(f, c["base"], c["bottom_rim_right"], "2.5", size=FS)
-    so.height_marker(f, c["base"], c["apex"], "10", side=-1, size=FS)
+    so.radius_marker(f, c["base"], c["bottom_rim_right"], "2.5", side=(0, -1), size=FS)
+    so.height_marker(f, c["base"], c["apex"], "10", x=-2.5 * s - 0.2, side=-1, size=FS)
     f.text(c["apex"] + (0, 0.25), "A", size=11)
     b = so.box(f, 5 * s, 5 * s, 2.5 * s, at=(1.3, 0, 0))
     k = b["corner"]
     f.side_label(k[(0, 0, 0)], k[(1, 0, 0)], "5", center=k[(0, 0, 1)], size=FS)
-    f.side_label(k[(1, 0, 0)], k[(1, 0, 1)], "2.5", center=k[(0, 0, 0)], size=FS)
+    f.side_label(k[(0, 0, 0)], k[(0, 0, 1)], "2.5", center=k[(1, 0, 0)], size=FS)
     so.depth_label(f, k[(1, 0, 0)], k[(1, 1, 0)], "5", center=k[(0, 0, 0)], size=FS)
     f.text(k[(0, 1, 1)] + (0.2, 0.3), "B", size=11)
     return f
@@ -162,10 +165,13 @@ assert 5 ** 2 + 12 ** 2 == 13 ** 2 and 100 * 12 / 3 == 400
 
 @figure(f"{S}_p2")
 def p2() -> Figure:
-    f = Figure(width_in=1.4, height_in=1.6)
-    p = so.pyramid(f, [(0, 0), (1.0, 0), (1.0, 1.0), (0, 1.0)], 1.2)
+    f = Figure(width_in=1.7, height_in=1.9)
+    p = so.pyramid(f, [(0, 0), (1.5, 0), (1.5, 1.5), (0, 1.5)], 1.8)
     m = (p["base"][0] + p["base"][1]) / 2
-    f.seg(p["apex"], m, dashed=True, lw=so.THIN)
+    f.seg(p["apex"], m, lw=so.THIN)
+    f.dots([m], size=8)
+    f.ticks(p["base"][0], m, n=1, size=0.05)
+    f.ticks(m, p["base"][1], n=1, size=0.05)
     f.side_label(p["base"][0], p["base"][1], "10", center=p["apex"], size=FS)
-    so.depth_label(f, m, p["apex"], "13", center=p["base"][1], size=FS)
+    so.depth_label(f, m, p["apex"], "13", center=p["base"][0], offset_pt=6, size=FS)
     return f

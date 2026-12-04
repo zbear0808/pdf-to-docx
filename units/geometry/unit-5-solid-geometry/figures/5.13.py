@@ -7,7 +7,6 @@ at half length). Loop: uv run lesson-builder figs units/geometry/unit-5-solid-ge
 import numpy as np
 
 from lesson_builder.figures import Figure, P, figure
-from lesson_builder.figures import solids as so
 
 S = '5.13'
 DEPTH = 0.5 * np.array((np.cos(np.radians(30)), np.sin(np.radians(30))))
@@ -177,17 +176,16 @@ def tetra(f, names, dx):
 
 @figure(f"{S}_split")
 def split() -> Figure:
-    f = Figure(width_in=4.6, height_in=1.35)
+    f = Figure(width_in=5.2, height_in=1.35)
     names = "ABCDEF"
     verts = [XYZ[n] for n in names]
     Q = solid(f, verts, [(0, 1, 2), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (0, 2, 5, 3)])
     ctr = np.mean(Q, axis=0)
     for q, n in zip(Q, names):
         f.label(q, n, direction=q - ctr, offset_pt=8, size=10)
-    f.right_angle(pt(*PB), pt(*PC), pt(*PA), size=0.16)
     f.text(pt(0.85, -0.55), "prism", size=10)
     for i, (pn, nm) in enumerate(PIECES):
-        dx = 3.3 + 2.6 * i
+        dx = 3.4 + 3.0 * i
         tetra(f, nm, dx)
         f.text(pt(dx + 0.85, -0.55), pn, size=10)
     return f
@@ -221,36 +219,6 @@ def p3() -> Figure:
     pyramid(f, sq, sq_apex)
     for x in (1.0, 3.55):
         f.text((x, -0.45), "$B = 8$", size=10)
-    return f
-
-
-# Practice 4 (IL PP 7): zigzag vase, cross-sections 12 by 6, height 20 (1 unit = 10 cm).
-# Inside with 1 cm walls and bottom: 10 * 4 * 19 = 760.
-assert 12 * 6 * 20 == 1440 and (12 - 2) * (6 - 2) * (20 - 1) == 760
-ZX = [0, 0.35, 0, 0.35, 0]
-ZY = [0, 0.5, 1.0, 1.5, 2.0]
-
-
-@figure(f"{S}_p4")
-def p4() -> Figure:
-    f = Figure(width_in=1.5, height_in=2.3)
-    w, d = 1.2, 0.6
-    left = [pt(x, y) for x, y in zip(ZX, ZY)]
-    right = [pt(x + w, y) for x, y in zip(ZX, ZY)]
-    f.poly(left + right[::-1])
-    back_r = [pt(x + w, y, d) for x, y in zip(ZX, ZY)]
-    back_l = [pt(x, y, d) for x, y in zip(ZX, ZY)]
-    f.poly(back_r, closed=False)
-    f.poly(back_l, closed=False, dashed=True, lw=THIN)
-    f.seg(back_l[-1], back_r[-1])
-    f.seg(back_l[0], back_r[0], dashed=True, lw=THIN)
-    f.seg(left[-1], back_l[-1])
-    for a, b in zip(right, back_r):
-        f.seg(a, b, lw=THIN)
-    f.seg(left[0], back_l[0], dashed=True, lw=THIN)
-    f.side_label(left[0], right[0], "12 cm", center=pt(0.6, 1), size=10)
-    so.dim(f, (-0.3, 0.0), (-0.3, 2.0), "20 cm", side=(-1, 0), size=10)
-    so.depth_label(f, right[-1], back_r[-1], "6 cm", center=pt(0.6, 1.0), size=10)
     return f
 
 

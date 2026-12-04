@@ -27,16 +27,16 @@ sections:
         demand: pwoc
         prompt:
           - 'Prism: $V = Bh$. Pyramid: $V = \frac{1}{3}Bh$.'
-          - 'Find each volume. Which solids have the same volume as the pyramid?'
+          - 'Find each volume. B has a right-triangle base. Which solids have the same volume as the pyramid?'
         figure: '5.14_warmup'
-        fig_w: 3.0
+        fig_w: 2.6
         fill:
           - ['Pyramid:', '40']
           - ['A:', '40']
           - ['B:', '40']
-          - ['Same as the pyramid:', 'A and B']
-        fill_cols: 1
-        box_w: 1.1
+          - ['Same volume:', 'A and B']
+        fill_cols: 2
+        box_w: 0.9
   - kind: together
     target: LT1
     items:
@@ -56,7 +56,7 @@ sections:
             prompt: 'A cone has volume $16\pi$ cubic units and radius 3 units. Find its height.'
             fill: [['$h =$', '$\frac{16}{3} \approx 5.3$ units']]
             box_w: 1.5
-            work: 0.7
+            work: 0.5
             answer: '$16\pi = \frac{1}{3}\pi \cdot 9 \cdot h = 3\pi h$, so $h = \frac{16}{3}$.'
 
   - kind: partner
@@ -70,7 +70,7 @@ sections:
         prompt: 'Another cone has volume $16\pi$ cubic units and height 3 units. Find its radius.'
         fill: [['$r =$', '4 units']]
         box_w: 1.3
-        work: 0.8
+        work: 0.6
         answer: '$16\pi = \frac{1}{3}\pi r^2 \cdot 3 = \pi r^2$, so $r^2 = 16$ and $r = 4$.'
       - id: bases
         minutes: 3
@@ -88,8 +88,8 @@ sections:
           - 'a hexagon with area 36 square inches'
         choice_cols: 2
         key: 'A, C, F'
-        work: 0.5
-        answer: '$60 = \frac{1}{3}B \cdot 5$, so $B = 36$. A, C, F have area 36. B is 12; D is $16\pi \approx 50.3$; E has legs 5 and 12, area 30.'
+        work: 0.3
+        answer: '$B = 36$. B is 12; D is $16\pi \approx 50.3$; E has legs 5 and 12, area 30.'
       - id: ice
         minutes: 5
         target: LT1
@@ -100,17 +100,15 @@ sections:
           - 'Give the dimensions of 2 different pyramids that work.'
         figure: '5.14_ice'
         fill:
-          - ['$B \cdot h =$', '2,160']
           - ['Pyramid 1 base:', '12 in by 12 in']
-          - ['Pyramid 1 height:', '15 in']
+          - ['height:', '15 in']
           - ['Pyramid 2 base:', '10 in by 18 in']
-          - ['Pyramid 2 height:', '12 in']
-        fill_cols: 1
-        box_w: 1.5
-        answer: 'Answers vary: any base area and height with $Bh = 3 \cdot 720 = 2{,}160$.'
+          - ['height:', '12 in']
+        fill_cols: 2
+        box_w: 1.3
+        answer: 'Answers vary: $Bh = 3 \cdot 720 = 2{,}160$.'
 
   - kind: notes
-    new_page: false
 
   - kind: apply
     target: LT1
@@ -131,7 +129,7 @@ sections:
         type: cr
         demand: pwc
         prompt: 'Give the dimensions of a pyramid with volume 36 cubic units. Show how you know.'
-        box: 1.1
+        box: 1.6
         answer: 'Answers vary. Example: square base 6 by 6, height 3. $\frac{1}{3} \cdot 36 \cdot 3 = 36$. (Any $Bh = 108$.)'
 
 quicknotes:
@@ -158,37 +156,35 @@ practice:
           box_w: 1.9
           answer: 'Prism: $16$ in³. Need $Bh = 48$. Answers vary.'
         - id: pc
-          prompt: 'A cone and a cylinder have the same radius and height. The cone has volume $100\pi$ cubic feet. Find the volume of the cylinder. (Lesson 5.13)'
-          fill: [['Cylinder:', '$300\pi$ ft³']]
-          box_w: 1.3
-          answer: 'The cone is $\frac{1}{3}$ of the cylinder, so $3 \cdot 100\pi$.'
+          target: LT1
+          prompt: 'A cone has volume $48\pi$ cubic centimeters and height 9 centimeters. Find its radius.'
+          fill: [['$r =$', '4 cm']]
+          box_w: 1.1
+          work: 0.6
+          answer: '$48\pi = \frac{1}{3}\pi r^2 \cdot 9 = 3\pi r^2$, so $r^2 = 16$ and $r = 4$.'
     - cells:
         - id: pb
           target: LT1
-          prompt: 'Select **all** the solids with volume 40 cubic units.'
+          prompt: 'Select **all** the solids with volume 60 cubic units.'
           figure: '5.14_p2'
           select_all: true
           choices: ['rectangular prism', 'rectangular pyramid', 'cone', 'cylinder']
           choice_cols: 2
           key: 'A, C, D'
-          answer: 'A: 40. B: $\frac{1}{3} \cdot 8 \cdot 5 \approx 13.3$. C: 40. D: $4\pi \cdot \frac{10}{\pi} = 40$.'
+          answer: 'A: 60. B: $\frac{1}{3} \cdot 8 \cdot 5 \approx 13.3$. C: $\frac{1}{3} \cdot 15 \cdot 12 = 60$. D: $4\pi \cdot \frac{15}{\pi} = 60$.'
     - cells:
-        - id: pd
-          prompt: 'The base of this oblique cylinder has radius 3. The top is the base translated along $\overline{AB}$. $AB = 6\sqrt{2}$, and $\overline{AB}$ makes a $45^\circ$ angle with the base. What is the volume? (Lesson 5.11)'
-          figure: '5.14_p4'
-          choices: ['$18\pi$', '$18\pi\sqrt{2}$', '$36\pi$', '$54\pi$']
-          choice_cols: 2
-          key: D
-          distractors:
-            A: 'used $\frac{1}{3}Bh$ (a cone)'
-            B: 'used $\frac{1}{3}B$ times the slanted length $AB$'
-            C: 'used the circumference $2\pi r$ instead of the area'
-          answer: 'Height $= 6\sqrt{2} \sin 45^\circ = 6$, so $V = 9\pi \cdot 6 = 54\pi$.'
+        - id: pf
+          target: LT1
+          prompt: 'A pyramid has a square base. Its height is 12 inches and its volume is 196 cubic inches. How long is each side of the base?'
+          fill: [['Side:', '7 in']]
+          box_w: 1.1
+          work: 0.8
+          answer: '$196 = \frac{1}{3}B \cdot 12 = 4B$, so $B = 49$ and the side is $\sqrt{49} = 7$.'
         - id: pe
           prompt: 'A box holds 7 cubic inches. A scaled copy holds 448 cubic inches. Mai says the scale factor is 4. Andre says 16. Lin says 64. Who is right? Explain. (Lesson 5.6)'
           fill: [['Who is right:', 'Mai']]
           box_w: 1.1
-          work: 1.6
+          work: 0.8
           answer: '$448 \div 7 = 64$. Volume is multiplied by $k^3$, and $4^3 = 64$.'
   selected: []
 
@@ -220,15 +216,15 @@ plan: |
   - Share: two pairs put their {ref:ice} pyramids on the board. "Both work. Why?" Revoice: "$B$ times $h$ is 2,160 for both."
   - MLL supports: 3-Reads on {ref:ice} (what is it about, what do we find, what numbers matter). "Base" can be any shape. "Dimensions" means the lengths of the solid.
 
-  **QuickNotes (3 min).** Read together after the {ref:ice} share; the notes give $Bh = 3V$, the step pairs found in {ref:ice}. Connect the last bullet to {ref:coneh}.
+  **QuickNotes (3 min).** Students turn to page 2 after the {ref:ice} share; the notes give $Bh = 3V$, the step pairs found in {ref:ice}. Connect the last bullet to {ref:coneh}.
 
   **In-class practice (5 min, on their own).** {ref:sqh}: $h = 6$ (watch for 2, from $50 \div 25$). {ref:dims}: any $Bh = 108$, for example a 6 by 6 base and height 3. Collect page 2.
 
 guide_notes: |
-  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 14 for a 30-minute class. Front: warm-up and Problems {num:coneh}-{num:bases}. Back: {ref:ice}, the QuickNotes, {ref:sqh}, {ref:dims}.
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 14 for a 30-minute class. Front: warm-up and Problems {num:coneh}-{num:ice}. Back: the QuickNotes, {ref:sqh}, {ref:dims}.
 
   **Kept and changed.** Warm-up as written (boxes for the three volumes). IL Activity 1 #2 is {ref:coneh} and {ref:coner}. IL Activity 2 (ice sculpture) is {ref:ice}, as dimensions in boxes instead of two drawings. IL practice 1 moved into class as {ref:bases}; IL practice 4 moved into class as {ref:sqh} (fill, not MC). The cool-down is {ref:dims}. Cut: Activity 1 #1 A-D (four forward volumes: 5.13 Problem 4 and today's warm-up do this) and the Giza extension.
 
-  **Practice.** IL 2, 3 (four of the six solids), 5, 7, 8. Cut IL 1 and 4 (moved into class), the triangular-pyramid and hexagonal-prism panels of IL 3 (same move as the kept panels), IL 6 (naming the solid: 5.13 practice has it). Answers to selected problems dropped to keep one page.
+  **Practice.** IL 2, 3 (four of the six solids, target volume changed to 60 so it isn't the warm-up's 40), and 8, plus two new backward items (cone, $48\pi$, height 9: find the radius; square pyramid, $V = 196$, height 12: find the side) since IL 1 and 4 moved into class. Cut IL 1 and 4 (moved into class), the triangular-pyramid and hexagonal-prism panels of IL 3 (same move as the kept panels), IL 5 (cone to cylinder: 5.13 practice 2 makes the same move), IL 6 (naming the solid: 5.13 practice has it), IL 7 (oblique cylinder at 45°: repeats 5.11 practice). Answers to selected problems dropped to keep one page.
 
   **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. In {ref:ice}, {ref:dims}, and practice 1 any dimensions that give the volume earn credit; accept $\frac{16}{3}$ or 5.3, answers in terms of $\pi$, and decimal commas.

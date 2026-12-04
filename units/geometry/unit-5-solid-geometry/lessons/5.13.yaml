@@ -94,7 +94,7 @@ sections:
         target: LT1
         type: cr
         demand: pwoc
-        prompt: 'Use $V = \frac{1}{3}Bh$ and your warm-up answers. Find the volumes of pyramid A and cone B. Round to the nearest tenth.'
+        prompt: 'Use $V = \frac{1}{3}Bh$ and your warm-up answers. Find the volumes of A and B. Round to the nearest tenth.'
         fill:
           - ['Pyramid A:', '5,333.3 cm³']
           - ['Cone B:', '513.1 ft³']
@@ -120,13 +120,13 @@ sections:
         parts:
           - label: a.
             prompt: 'Do you agree with Diego, Kiran, both, or neither? Explain.'
-            work: 0.9
+            work: 1.3
             answer: 'Both. The prism has volume $Bh$, and dividing by 3 gives $\frac{1}{3}Bh$, the same as Kiran''s formula.'
           - label: b.
             prompt: 'Find the volume of the pyramid.'
             fill: [['Volume:', '320 cm³']]
             box_w: 1.3
-            work: 0.6
+            work: 0.9
             answer: '$B = 10 \cdot 12 = 120$, so $V = \frac{1}{3} \cdot 120 \cdot 8 = 320$.'
 
 quicknotes:
@@ -181,29 +181,13 @@ practice:
           parts:
             - label: a.
               prompt: 'Do the two pyramids have the same volume? Explain.'
-              work: 0.5
+              work: 0.7
               answer: 'Yes. Same base area and same height, so the cross-sections at every height have the same area ($8k^2$).'
             - label: b.
               prompt: 'Find the volume of each pyramid.'
               fill: [['Volume:', '$\frac{32}{3} \approx 10.7$']]
               box_w: 1.3
               answer: '$\frac{1}{3} \cdot 8 \cdot 4 = \frac{32}{3}$.'
-    - cells:
-        - id: pd
-          prompt: 'This zigzag glass vase is 20 cm tall. Every cross-section parallel to the base is a rectangle, 12 cm by 6 cm. (Lesson 5.10)'
-          figure: '5.13_p4'
-          parts:
-            - label: a.
-              prompt: 'Suppose the glass has no thickness. What is the volume of the vase?'
-              fill: [['Volume:', '1,440 cm³']]
-              box_w: 1.3
-              answer: '$12 \cdot 6 \cdot 20 = 1{,}440$ (Cavalieri: same as a 12 by 6 by 20 box).'
-            - label: b.
-              prompt: 'The glass is really 1 cm thick on each side and on the bottom. How much space is inside the vase? Explain.'
-              fill: [['Space inside:', '760 cm³']]
-              box_w: 1.3
-              work: 0.5
-              answer: 'Inside cross-sections are $10$ by $4$ and the inside height is $19$: $10 \cdot 4 \cdot 19 = 760$.'
   selected: []
 
 plan: |
@@ -234,7 +218,7 @@ plan: |
   - Share: one pair explains {ref:split}. Revoice as "P1 = P3, P2 = P3, so all three are equal, and together they make the prism."
   - MLL supports: labeled 3-D drawings (dashed lines are hidden edges), the 5.12 paper pyramids on the table if you still have them. "Apex" is the top point. "Base" is the face the height is measured to, not always the bottom.
 
-  **QuickNotes (3 min).** Students turn to page 2 only now (the notes state the volume reason and $\frac{1}{3}Bh$, the answers to {ref:same} and {ref:split}). Read together; tie bullet 2 to {ref:same} and bullet 3 to {ref:split}.
+  **QuickNotes (3 min).** Read together after {ref:use}. The notes state the answers to {ref:same} and {ref:split}, which are on the front. Tie bullet 2 to {ref:same} and bullet 3 to {ref:split}.
 
   **In-class practice (5 min, on their own).** {ref:cool}. Key: both are right; $\frac{1}{3} \cdot 120 \cdot 8 = 320$ cm³. Watch for $10 \cdot 12 \cdot 8 = 960$ (forgot $\frac{1}{3}$) or $\frac{1}{3}(10 + 12) \cdot 8$. Collect page 2.
 
@@ -243,6 +227,6 @@ guide_notes: |
 
   **Kept and changed.** Warm-up: students find the prism and cylinder volumes instead of drawing them (drawing takes too long; {ref:use} reuses the numbers). IL Activity 2 #1-3 is {ref:xs} and {ref:same}; #4 (the three volumes, all 20) folded into {ref:use}. IL Activity 1 (prism split) is {ref:split}: the 3-D coordinate grid and the five "how do they compare" parts are replaced by two printed facts and four frames. Cut: the octahedron extension and the summary's cube of three square pyramids (5.12). The cool-down is {ref:cool}.
 
-  **Practice.** IL 1, 2, 3b (with a volume part), 5, 6, 7. Cut IL 3a (cross-section areas: repeats {ref:xs} with new numbers), IL 4 (a second 5.12 naming item), IL 8 (area scale factor, 5.5 review; room). Answers to selected problems dropped to keep one page.
+  **Practice.** IL 1, 2, 3b (with a volume part), 5, 6. Cut IL 3a (cross-section areas: repeats {ref:xs} with new numbers), IL 4 (a second 5.12 naming item), IL 7 (zigzag vase: repeats 5.10 practice), IL 8 (area scale factor, 5.5 review; room). Answers to selected problems dropped to keep one page.
 
   **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers in terms of $\pi$ or rounded, decimal commas, "the same" for $=$, and everyday explanations ("the slices match all the way up").
