@@ -203,3 +203,25 @@ def test_one_cell_side_figure_room_and_last_row_keep(tmp_path):
              .startswith(("1.", "2.", "4."))]
     last = grids[-1]._tbl
     assert not list(last.iter(qn("w:keepNext")))   # the heading row can't drag the answers table along
+
+
+def test_draw_box_prints_at_its_yaml_height(tmp_path):
+    from docx import Document
+    from docx.oxml.ns import qn
+
+    from lesson_builder.render import DRAW_MIN_H, render_handout
+
+    class U:
+        dir = tmp_path
+        def footer(self, *a, **k):
+            return "f"
+
+    def heights(h):
+        doc = _doc([{"n": "1", "prompt": "Sketch the triangle.", "steps": ["Sketch it."], "answer": "5.4",
+                     "draw": {"height": h, "steps_w": 3.6}}])
+        out = render_handout(U(), doc, False, Figures(U(), {}), tmp_path / f"d{h}.docx")
+        return [int(t.get(qn("w:val"))) / 1440 for t in Document(out).element.body.iter(qn("w:trHeight"))
+                if t.get(qn("w:hRule")) == "exact"]
+
+    assert 1.5 in heights(1.5)                 # was raised to a 2.2 in floor
+    assert DRAW_MIN_H in heights(0.5)          # a sketch keeps a real minimum

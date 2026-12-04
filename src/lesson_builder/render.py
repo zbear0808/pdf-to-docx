@@ -119,6 +119,10 @@ def _body(h: Handout, cell, it: Item | Part, scale: float, indent: float, width:
         _body(h, cell, p, scale, indent, width, f"{where} part {p.label}")
 
 
+# smallest drawing box: draw.height below this is raised (a sketch still needs real room)
+DRAW_MIN_H = 1.2
+
+
 def _draw(h: Handout, it: Item, figs: Figures, scale: float):
     d = it.draw
     t = h._table(1, 2, [d.steps_w, h.width - d.steps_w])
@@ -147,10 +151,10 @@ def _draw(h: Handout, it: Item, figs: Figures, scale: float):
         with Image.open(kf) as im:
             kw = kw or im.width / 300
             need += kw * im.height / im.width + 4 / 72
-    if need > max(2.2, d.height * scale) + 0.02:
-        h.grown.append((f"item {it.n or '(unnumbered)'}", "draw.height", max(2.2, d.height * scale), need))
+    if need > max(DRAW_MIN_H, d.height * scale) + 0.02:
+        h.grown.append((f"item {it.n or '(unnumbered)'}", "draw.height", max(DRAW_MIN_H, d.height * scale), need))
     # one exact height on both copies, tall enough for the key drawing, so later items line up
-    box = h._inner_box(b, max(2.2, d.height * scale, need), indent=0.1)
+    box = h._inner_box(b, max(DRAW_MIN_H, d.height * scale, need), indent=0.1)
     if h.key and kf:
         h.key_image(box, kf, kw, before=4)
     if d.key_note:
