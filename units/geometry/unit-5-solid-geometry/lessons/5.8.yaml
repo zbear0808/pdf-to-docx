@@ -1,71 +1,228 @@
-# Lesson 5.8 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.8'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.8'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Speaking of scaling'
+notes_title: 'Length, surface area, and volume factors'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  If a container holds 27 times as much, how much more material does it need?
+materials: 'Scientific calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 8 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'The length, surface area, and volume factors of one dilation are $k$, $k^2$, and $k^3$, so any one of them gives the other two: go back to $k$ with a root, then square or cube it.'
+    able_to: 'Find the length, surface area, and volume factors from any one of them, and decide which factor a quantity in a context follows.'
+    standard: 'G-MG.A.1, G-MG.A.3'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: warmup
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt:
+          - 'A cone''s base has area $36\pi$ cm². The cone is dilated with its top point as the center. The new base has area $729\pi$ cm². The base area is multiplied by $k^2$.'
+          - 'Find the scale factor.'
+        figure: '5.8_warmup'
+        fig_w: 1.45
+        fill:
+          - ['Area factor:', '20.25']
+          - ['$k =$', '4.5']
+        fill_cols: 2
+        box_w: 0.9
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: tank
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.8_example'
-        answer: TODO
-  - kind: partner
-    items:
-      - minutes: 11
-        target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
-  - kind: apply
-    items:
-      - minutes: 5
-        target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'A 5-gallon fish tank is 10 in by 10 in by 14 in. A museum wants a 135-gallon tank with the same shape. Gallons measure volume.'
+        figure: '5.8_tank'
+        fig_w: 1.5
+        fill:
+          - ['Volume factor:', '27']
+          - ['$k =$', '3']
+          - ['Surface area factor:', '9']
+        fill_cols: 2
+        box_w: 0.9
 
+  - kind: partner
+    target: LT1
+    items:
+      - id: factors
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'Each row is a different dilation. Find the other two factors.'
+        fill:
+          - ['Surface area $\times 16$: $k =$', '4']
+          - ['Volume $\times$', '64']
+          - ['Volume $\times \frac{1}{8}$: $k =$', '$\frac{1}{2}$']
+          - ['Surface area $\times$', '$\frac{1}{4}$']
+          - ['Volume $\times 1000$: $k =$', '10']
+          - ['Surface area $\times$', '100']
+        fill_cols: 2
+        box_w: 0.9
+      - id: can
+        minutes: 6
+        target: LT1
+        type: cr
+        demand: dm
+        prompt:
+          - 'A juice company spends 4 cents on metal for each can and 27 cents on the juice inside. The can is a cylinder.'
+          - 'A jumbo can will be a dilation of the can. The company can spend at most 16 cents on metal for it.'
+        figure: '5.8_can'
+        fig_w: 1.7
+        parts:
+          - label: a.
+            prompt: 'By what factor do the height and the radius grow? Explain.'
+            fill: [['$k =$', '2']]
+            box_w: 0.9
+            work: 0.5
+            answer: 'Metal covers the outside (surface area): $16 \div 4 = 4 = k^2$.'
+          - label: b.
+            prompt: 'What is the total cost of metal and juice for the jumbo can?'
+            fill: [['Total:', '232 cents']]
+            box_w: 1.1
+            work: 0.5
+            answer: 'Juice: $27 \cdot 2^3 = 216$ cents. $216 + 16 = 232$ cents.'
+
+  - kind: notes
+
+  - kind: apply
+    target: LT1
+    items:
+      - id: dogfood
+        minutes: 5
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A small bag holds 2 pounds of dog food. A large bag is a dilation of the small bag and holds 40 pounds. Both bags are full. By about what factor does the surface area of the bag grow? Round to the nearest tenth.'
+        fill: [['Surface area factor $\approx$', '7.4']]
+        box_w: 1.0
+        work: 1.6
+        answer: 'Volume factor: $40 \div 2 = 20$. $k = \sqrt[3]{20} \approx 2.71$. Surface area factor $k^2 \approx 7.4$.'
+
+notes_height: 1.6
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can find the scale factors for length, surface area, and volume if I know any one of them.'
+    bullets:
+      - 'A dilation by $k$: lengths $\times k$, surface area $\times k^2$, volume $\times k^3$.'
+      - 'Go through $k$. From a surface area factor, take the square root to get $k$. From a volume factor, take the cube root. Then square or cube $k$.'
+      - 'In {ref:tank}: volume $\times 27$, so $k = \sqrt[3]{27} = 3$, and surface area $\times 3^2 = 9$.'
+      - 'What covers the outside (metal, paper, paint, plastic wrap) follows surface area. What fills the inside (juice, water, food) follows volume.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Speaking of scaling: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pr1
+          target: LT1
+          prompt: 'A baker makes muffins that serve 1 person. For a party, the baker makes one big muffin with the same shape that serves 100 people. Round to the nearest tenth.'
+          parts:
+            - label: a.
+              prompt: 'By what scale factor is the muffin dilated?'
+              fill: [['$k \approx$', '4.6']]
+              box_w: 0.9
+              answer: '$\sqrt[3]{100} \approx 4.64$'
+            - label: b.
+              prompt: 'How many times as much paper does the big muffin''s liner need?'
+              fill: [['about', '21.5']]
+              box_w: 0.9
+              answer: '$4.64^2 \approx 21.5$ (21.2 from the rounded 4.6 is fine)'
+        - id: pr2
+          target: LT1
+          prompt: 'A game box is 8 cm tall and uses 1,408 cm² of plastic wrap. A travel box is a dilation of it and uses 198 cm² of wrap. How tall is the travel box?'
+          fill: [['Height:', '3 cm']]
+          box_w: 1.0
+          work: 0.6
+          answer: '$198 \div 1408 = 0.140625 = k^2$, $k = 0.375$, $8 \cdot 0.375 = 3$.'
+    - cells:
+        - id: pr3
+          target: LT1
+          prompt: 'A cone has surface area $360\pi$ in² and volume $800\pi$ in³. It is dilated, and the new surface area is $2250\pi$ in². Find the new volume.'
+          fill: [['Volume:', '$12500\pi$ in³']]
+          box_w: 1.2
+          work: 0.6
+          answer: '$2250 \div 360 = 6.25 = k^2$, $k = 2.5$, $800 \cdot 2.5^3 = 12500$.'
+        - id: pr4
+          prompt: 'A model oil truck holds 1 gallon. The real truck is a dilation of the model and holds 8,000 gallons. What scale factor turns the model into the real truck?'
+          fill: [['$k =$', '20']]
+          box_w: 0.9
+          work: 0.4
+          answer: '$\sqrt[3]{8000} = 20$'
+    - cells:
+        - id: pr5
+          prompt: 'A cube has edges 3 inches long.'
+          parts:
+            - label: a.
+              prompt: 'Find its surface area and volume.'
+              fill: [['Surface area:', '54 in²'], ['Volume:', '27 in³']]
+              fill_cols: 2
+              box_w: 0.9
+            - label: b.
+              prompt: 'The cube is dilated by scale factor 0.5. Find the new surface area and volume.'
+              fill: [['Surface area:', '13.5 in²'], ['Volume:', '3.375 in³']]
+              fill_cols: 2
+              box_w: 0.9
+              answer: '$54 \cdot 0.25$ and $27 \cdot 0.125$'
+        - id: pr6
+          prompt: 'A circle with area $100\pi$ cm² is dilated. The image has area $25\pi$ cm². What is the scale factor?'
+          choices: ['4', '2', '$\frac{1}{2}$', '$\frac{1}{4}$']
+          choice_cols: 4
+          key: C
+          distractors:
+            A: 'divided original by new and did not take the root'
+            B: 'took the root of $100 \div 25$, so the circle grows instead of shrinks'
+            D: 'used the area factor $\frac{25}{100}$ as $k$'
+          answer: '$25 \div 100 = \frac{1}{4} = k^2$, so $k = \frac{1}{2}$.'
+  selected: [[1, '4.6; 21.5'], [3, '$12500\pi$ in³'], [5, '54, 27; 13.5, 3.375']]
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** 5.6 went forward (length factor to $k^2$ and $k^3$). 5.7 went backward (volume or surface area to $k$). Today students chain the two: from any one factor, get the other two. Lesson 5.9 starts cylinder volumes. Calculators with a cube-root key.
+
+  **Core idea.** Students see that to move between a surface area factor and a volume factor they go through $k$ (root back to $k$, then square or cube it), and that the context tells them which factor they have: what covers the outside follows surface area, what fills the inside follows volume. Spend whole-class time on the {ref:tank} chain and on the {ref:can} share. Printed so you can move past them: "multiplied by $k^2$" and the area-factor label in the warm-up, "Gallons measure volume." and a label for every step in {ref:tank}, which factor is given in each row of {ref:factors}, all costs in {ref:can}. The in-class practice, {ref:dogfood}, is the IL cool-down: volume to $k$ to surface area, alone.
+
+  **Objective.** Students will find the length, surface area, and volume factors of a dilation from any one of them and use them in context. **Standards.** G-MG.A.1, G-MG.A.3. SMP 4 (model with the solid), SMP 7.
 
   **Quick look (30 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
-  | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:tank} | Teacher + class |
+  | 8-20 | With a partner: Problems {num:factors}-{num:can} | Students (pairs), 2 min share |
+  | 20-23 | QuickNotes | Teacher + class |
+  | 23-28 | In-class practice: Problem {num:dogfood} | Students, on their own |
+  | 28-30 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Review of 5.5 and 5.7. The base is a circle, an area, so it grows by $k^2$: $729 \div 36 = 20.25$ and $\sqrt{20.25} = 4.5$. Ask "Why can we cancel the $\pi$?"
+
+  **Together (5 min, doc camera).** {ref:tank}. Read it once for the story, once for the question, once for the numbers (3-Reads; no calculating until the third read). "Gallons tell us volume, so the volume factor is $135 \div 5 = 27$." "Which number cubed is 27?" (3.) Every edge triples: 30 by 30 by 42. "The glass covers the outside. That is surface area, so it grows by $3^2 = 9$." Optional check: $2(100 + 140 + 140) = 760$ in² and $760 \cdot 9 = 6840$ in².
+
+  **With a partner (12 min).** {ref:factors} (4 min), {ref:can} (6 min), 2 min share. Turn and talk in any language, then share in English.
+  - {ref:factors}: Assessing: "Which root gets you back to $k$?" Row b shrinks: $k = \frac{1}{2}$, and $\left(\frac{1}{2}\right)^2 = \frac{1}{4}$. Watch for: volume factor $16 \cdot 1.5$ or $16^{3/2}$ attempts without finding $k$ first; ask "What is $k$?"
+  - {ref:can}: 3-Reads first. Act out "metal" (tap the outside of a can) and "juice" (pour). Assessing: "Does the metal cover the can or fill it?" Advancing: "If the company could spend 36 cents on metal, what would the juice cost?" ($k = 3$, $27 \cdot 27 = 729$ cents.) Watch for: $16 \div 4 = 4$ used as $k$ (then juice $27 \cdot 64$), and $27 \cdot 4$ for the juice (used the surface area factor).
+  - Share: one pair explains part a. Revoice as "outside, so surface area, so square root".
+  - Talk only (IL #6): "What else could change the real cost?" (thicker metal, labels, shipping.)
+  - MLL supports: the labeled can figure, the tank figure, talk in any language. "Factor" means "times as much". "Scale" here is a dilation, not a bathroom scale.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now. Read together. Tie "go through $k$" to {ref:tank} and {ref:factors}, and the outside/inside bullet to {ref:can}.
+
+  **In-class practice (5 min, on their own).** {ref:dogfood} with the QuickNotes, no partner. The bags are full, so the weight of food follows volume: $40 \div 2 = 20$, $k = \sqrt[3]{20} \approx 2.71$, surface area $\times k^2 \approx 7.4$. Watch for: 20 (the volume factor as the answer), $\sqrt{20} \approx 4.5$ (square root of a volume factor), and $2.7^2 = 7.3$ from the rounded $k$ (accept it). Collect page 2.
+
+guide_notes: |
+  **Source changes (Dec 3).** Built from IL Geometry Unit 5 Lesson 8, cut to 30 minutes (requirements.md §4). The Information Gap (Activity 1) is cut: its cards are not in the source and the routine takes 15+ minutes; {ref:factors} is new and practices the same "any one factor" move in 4 minutes. Jumbo Can (Activity 2): parts 1 and 2 (height and radius factors) are merged into {ref:can}a, part 5 (total cost) is {ref:can}b; part 3 (draw the cans) and part 6 (other cost factors) are cut (the plan keeps #6 as talk); part 4 is printed ("The can is a cylinder."). Money is written in cents. Are You Ready for More? cut. The Lesson Summary aquarium is {ref:tank}; the cool-down is {ref:dogfood}.
+
+  **Practice.** IL practice problems 1, 2, 3, 4, 6, 7 (renumbered 1-6). Cut IL 5 ($k = \sqrt[3]{V/4}$, list two points): it repeats 5.7 practice 3 (points on $k = \sqrt[3]{V/7}$). Practice 6 distractors are in the key.
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept home-language words, decimal commas, answers in dollars or cents, and answers from a rounded $k$ when the method is right.

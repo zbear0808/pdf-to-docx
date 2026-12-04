@@ -1,71 +1,247 @@
-# Lesson 5.9 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.9'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.9'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Cylinder volumes'
+notes_title: 'Volume of prisms and cylinders'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  Why does "area of the base times height" work for both a box and a can?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 9 (Student Task Statements, Cool-down, Practice Problems, Additional Practice 6); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'The volume of a prism or a cylinder is the area of its base times its height, $V = Bh$. For a cylinder the base is a circle, so $V = \pi r^2 h$.'
+    able_to: 'Explain why $V = Bh$ and $V = \pi r^2 h$ both give a cylinder''s volume, and use $V = Bh$ to find a volume or a height.'
+    standard: 'G-GMD.A.1, G-GMD.A.3'
+  - id: LT2
+    understand: 'A solid made by rotating rectangles around an axis is built from cylinders, so its volume is a sum or a difference of cylinder volumes.'
+    able_to: 'Find the volume of stacked cylinders and of a hollow cylinder from a rotated grid figure.'
+    standard: 'G-GMD.A.3, G-GMD.B.4'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
-  - kind: together
-    items:
-      - id: together_1
-        minutes: 5
+      - id: warmup
+        minutes: 3
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.9_example'
-        answer: TODO
-  - kind: partner
-    items:
-      - minutes: 11
-        target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
-  - kind: apply
-    items:
-      - minutes: 5
-        target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: mem
+        prompt: 'Find the area of the base of each container. Leave $\pi$ in your answers.'
+        figure: '5.9_containers'
+        fig_w: 2.3
+        fill:
+          - ['Cylinder base:', '$9\pi$ cm²']
+          - ['Prism base:', '$36\pi$ cm²']
+        fill_cols: 1
+        box_w: 1.0
+        answer: '$\pi \cdot 3^2$ and $4\pi \cdot 9$'
 
+  - kind: together
+    target: LT1
+    items:
+      - id: water1
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'The prism holds water 1 cm deep. The water is poured into the empty cylinder. How deep is the water in the cylinder?'
+        fill:
+          - ['Volume of water:', '$36\pi$ cm³']
+          - ['Depth in the cylinder:', '4 cm']
+        fill_cols: 2
+        box_w: 1.0
+        answer: '$36\pi \cdot 1 = 36\pi$; $36\pi \div 9\pi = 4$'
+
+  - kind: partner
+    target: LT1
+    items:
+      - id: water3
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'Now the prism holds water 3 cm deep. All of it is poured into the empty cylinder.'
+        fill: [['Depth the water needs:', '12 cm']]
+        box_w: 1.0
+        frame:
+          - ['The water (fits / overflows) because', 'overflows: 12 cm is more than the 10 cm cylinder', '.', 3.3]
+        answer: '$36\pi \cdot 3 = 108\pi$, and $108\pi \div 9\pi = 12$'
+      - id: rotA
+        minutes: 4
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt:
+          - 'Figure A is rotated around the vertical axis. Each square is 1 cm long. The solid is a wide cylinder with a narrow cylinder on top.'
+          - 'Find the volume of the solid.'
+        figure: '5.9_figA'
+        fig_w: 1.25
+        fill:
+          - ['Bottom: $r =$', '5 cm']
+          - ['$h =$', '3 cm']
+          - ['Top: $r =$', '2 cm']
+          - ['$h =$', '3 cm']
+          - ['Volume:', '$87\pi$ cm³']
+        fill_cols: 2
+        box_w: 1.0
+        answer: '$\pi \cdot 5^2 \cdot 3 + \pi \cdot 2^2 \cdot 3 = 75\pi + 12\pi$'
+      - id: rotB
+        minutes: 4
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt: 'Figure B is rotated around the vertical axis.'
+        figure: '5.9_figB'
+        fig_w: 1.25
+        parts:
+          - label: a.
+            prompt: 'Describe the solid.'
+            work: 0.45
+            answer: 'A cylinder (radius 5, height 6) with a cylinder-shaped hole (radius 3) through the middle.'
+          - label: b.
+            prompt: 'Find its volume.'
+            fill: [['Volume:', '$96\pi$ cm³']]
+            box_w: 1.0
+            work: 0.3
+            answer: '$150\pi - 54\pi$'
+
+  - kind: notes
+
+  - kind: apply
+    target: LT1
+    items:
+      - id: strategies
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt:
+          - 'Three students found the volume of a cylinder. Jada used $V = Bh$. Andre found the area of a circle cross-section and multiplied it by the height. Han used $V = \pi r^2 h$.'
+          - 'Do you agree with each strategy? Explain.'
+        frame:
+          - ['I (agree / disagree) with Jada because', 'agree: $B$ is the area of the base, and the base of a cylinder is a circle', '.', 4.3]
+          - ['I (agree / disagree) with Andre because', 'agree: every cross-section parallel to the base is the same circle as the base', '.', 4.3]
+          - ['I (agree / disagree) with Han because', 'agree: the circle has area $\pi r^2$, so $Bh = \pi r^2 h$', '.', 4.3]
+        answer: 'All three are the same calculation: (area of the circle) $\times$ height.'
+
+notes_figure: '5.9_notes'
+notes_fig_w: 1.3
+notes_height: 1.6
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can explain how the volume of a prism relates to the volume of a cylinder.'
+    bullets:
+      - 'Prism or cylinder: $V = Bh$. $B$ is the area of the base, and $h$ is the height.'
+      - 'A cylinder''s base is a circle, so $B = \pi r^2$ and $V = \pi r^2 h$.'
+      - 'Every cross-section parallel to the base is a copy of the base.'
+      - 'To find a height, divide: $h = V \div B$.'
+  - target: LT2
+    title: 'I can find volumes of solids made of cylinders.'
+    bullets:
+      - 'Stacked cylinders: add their volumes.'
+      - 'A cylinder with a hole: outer cylinder minus the hole. In the picture: $\pi \cdot 4^2 \cdot 5 - \pi \cdot 1^2 \cdot 5 = 80\pi - 5\pi = 75\pi$.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Cylinder volumes: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pr1
+          target: LT2
+          prompt: 'Each small square is 1 cm long. The rectangle is rotated around the horizontal axis.'
+          figure: '5.9_p1'
+          fig_w: 3.1
+          parts:
+            - label: a.
+              prompt: 'Sketch and label the solid in the space beside the grid.'
+              work: 0.2
+              answer: 'Red sketch: radius 3 cm, length 6 cm.'
+            - label: b.
+              prompt: 'Find its volume.'
+              fill: [['$V =$', '$54\pi$ cm³']]
+              box_w: 1.0
+        - id: pr4
+          prompt: 'A bagel shop makes bagels that serve 1 person. For a party, it makes one big bagel with the same shape that serves 25 people. Cream cheese covers the top in a layer of the same thickness. Round to the nearest tenth.'
+          fill:
+            - ['Scale factor $k \approx$', '2.9']
+            - ['Times as much cream cheese:', '8.5']
+          fill_cols: 1
+          box_w: 0.9
+          work: 0.4
+          answer: '$\sqrt[3]{25} \approx 2.92$; the top is an area: $2.92^2$'
+    - cells:
+        - id: pr2
+          target: LT2
+          prompt: 'Match each figure with the solid it makes when it is rotated around the thick axis.'
+          figure: '5.9_p2'
+          fig_w: 5.4
+          fill:
+            - ['A:', 'Solid 3']
+            - ['B:', 'Solid 2']
+            - ['C:', 'Solid 4']
+            - ['D:', 'Solid 1']
+          fill_cols: 1
+          box_w: 0.9
+    - cells:
+        - id: pr3
+          target: LT1
+          prompt: 'Find the volume of each solid.'
+          fill:
+            - ['Cylinder: $r = 4$ in, $h = 3$ in', '$48\pi$ in³']
+            - ['Cylinder: $r = 3$ in, $h = 4$ in', '$36\pi$ in³']
+            - ['Hexagonal prism: $B = 30.5$ cm², $h = 6.5$ cm', '198.25 cm³']
+            - ['Prism, base a right triangle with legs 6 ft and 7 ft, $h = 5$ ft', '105 ft³']
+          fill_cols: 1
+          box_w: 1.1
+        - id: pr5
+          prompt: 'A solid with volume 135 cubic units is dilated by scale factor $k$. The image has volume 5 cubic units. Find $k$.'
+          choices: ['27', '$\frac{1}{3}$', '$\frac{1}{9}$', '$\frac{1}{27}$']
+          choice_cols: 4
+          key: B
+          distractors:
+            A: 'divided original by image and did not take the cube root'
+            C: 'gave the surface area factor $k^2$ instead of $k$'
+            D: 'used the volume factor $\frac{5}{135}$ as $k$'
+          answer: '$5 \div 135 = \frac{1}{27} = k^3$'
+  selected: [[1, '$54\pi$ cm³'], [4, '$48\pi$, $36\pi$, 198.25, 105'], [5, 'B']]
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** 5.1 made solids by rotating figures; 5.6-5.8 scaled solids. Today starts the volume section: prisms and cylinders share one rule, $V = Bh$, and rotated solids made of rectangles are stacked or hollow cylinders. Lesson 5.10 links $V = Bh$ to cross-sections (Cavalieri). Answers stay in terms of $\pi$ unless a problem says to round.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that a cylinder's volume, like a prism's, is (area of the base) × (height), so the same water fills the same volume in either container, and that a rotated solid made of cylinders has a volume found by adding (stacked) or subtracting (hollow) cylinder volumes. Spend whole-class time on the {ref:water1} model (forward $V = Bh$, then backward $h = V \div B$) and the {ref:rotB} share. Printed so you can move past them: every dimension on the containers, the base areas (the warm-up, on the same page as {ref:water1}), the description of the solid in {ref:rotA} (rotating is 5.1's move), and a label for each radius and height there. The in-class practice, {ref:strategies}, is the IL cool-down: why $V = Bh$, cross-section × height, and $\pi r^2 h$ are the same.
+
+  **Objective.** Students will explain why $V = Bh$ gives the volume of prisms and cylinders and find volumes of solids made of cylinders. **Standards.** G-GMD.A.1, G-GMD.A.3, G-GMD.B.4. SMP 2, 7.
+
+  **Quick look (29 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-7 | Together: Problem {num:water1} | Teacher + class |
+  | 7-19 | With a partner: Problems {num:water3}-{num:rotB} | Students (pairs), 1 min share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 22-27 | In-class practice: Problem {num:strategies} | Students, on their own |
+  | 27-29 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Review of circle and rectangle area. The diameter is 6, so the radius is 3: $\pi \cdot 3^2 = 9\pi$. The prism's base is $4\pi$ by 9: $36\pi$. Ask "What else do you need to find each volume?" (the height).
+
+  **Together (4 min, doc camera).** {ref:water1}. Sketch 1 cm of water in the prism. "The water is a short prism: base $36\pi$, height 1, so $36\pi$ cm³." Pour (gesture) into the cylinder: "Same water, same volume. The base is now $9\pi$. What height makes $9\pi \cdot h = 36\pi$?" (4 cm.) Write $V = Bh$ for both containers.
+
+  **With a partner (12 min).** {ref:water3} (3 min), {ref:rotA} (4 min), {ref:rotB} (4 min), 1 min share. Turn and talk in any language, then share in English.
+  - {ref:water3}: Assessing: "How much water is there now?" ($108\pi$.) Watch for: 12 cm written with no check against the 10 cm cylinder. Ask "How tall is the cylinder?"
+  - {ref:rotA}: point at the grid: the 2-wide column spins into the narrow top cylinder (radius 2), the bottom row of 5 squares spins into the wide cylinder (radius 5). Watch for: radius 3 for the bottom (the width of the step, not the distance to the axis). Accept the other split ($\pi \cdot 2^2 \cdot 6 + (\pi \cdot 5^2 - \pi \cdot 2^2) \cdot 3$); it is also $87\pi$.
+  - {ref:rotB}: Assessing: "What is in the 3 cm gap next to the axis after the spin?" (nothing: a hole.) Advancing: "Without the gap, what would the volume be?" ($150\pi$.) Watch for: radius 2 (the rectangle's width) used as the radius of a solid cylinder.
+  - Share: one pair shows {ref:rotB}: outer cylinder minus the hole.
+  - MLL supports: labeled containers, the grid figures, gestures for "pour" and "spin", talk in any language. "Base" is the bottom face, not a baseball base; "hole" for the hollow part.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now. Read together. Tie $V = Bh$ to {ref:water1}, the cross-section bullet to 5.2's slices, and the hollow-cylinder picture to {ref:rotB}.
+
+  **In-class practice (5 min, on their own).** {ref:strategies} with the QuickNotes, no partner. All three agree: $B$ is the circle's area $\pi r^2$, and every slice parallel to the base is that circle. Watch for: "disagree with Andre" because a cross-section isn't the base (it is the same size). Collect page 2.
+
+guide_notes: |
+  **Source changes (Dec 3).** Built from IL Geometry Unit 5 Lesson 9, cut to 30 minutes (requirements.md §4). The warm-up's two open questions are replaced by the base areas of the Activity 1 containers, so the warm-up sets up {ref:water1} on the same figure. Activity 1 #1a (draw the water) is the teacher's sketch in Together. Activity 2 keeps both figures: Figure A's solid is described in the prompt (rotating is 5.1), and Figure B's is left for students to describe. Are You Ready for More? cut. The Lesson Summary's hollow cylinder (outer radius 4, hole radius 1, height 5) is the QuickNotes picture; the cool-down is {ref:strategies}.
+
+  **Practice.** IL practice problems 1-4 plus Additional Practice 6, laid out in two-cell rows to fit one page: 1 rotation sketch and volume (IL 1), 2 bagel (IL 4, review of 5.8), 3 matching (IL 2), 4 four volumes (IL 3), 5 MC (Additional 6, review of 5.7). Cut IL 5 (toothpaste box: same move as 5.8 practice 2), IL 6 (32 to 4: same move and answer as 5.7 practice 1), IL 7 (cube edge 4 with $k = 0.25$: same move as 5.8 practice 5). Additional Practice 6 (135 to 5, $k = \frac{1}{3}$) keeps a 5.7 review with a new answer.
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept home-language words, decimal answers for $\pi$ answers, and everyday descriptions ("a donut", "a pipe", "a tube") for the hollow cylinder.

@@ -1,71 +1,230 @@
-# Lesson 5.7 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.7'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.7'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'The root of the problem'
+notes_title: 'Working backward to a scale factor'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  A solid's volume got 64 times bigger. How much longer did its edges get?
+materials: 'Scientific calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 7 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'Dilating a solid by $k$ multiplies its volume by $k^3$ and its surface area by $k^2$, so to go backward you divide new by original and take a cube root (volume) or a square root (surface area).'
+    able_to: 'Find the scale factor from an original and a dilated volume or surface area.'
+    standard: 'G-MG.A.1, 8.EE.A.2'
+  - id: LT2
+    understand: 'The scale factor for volume $V$ is $k = \sqrt[3]{V \div \text{original volume}}$. Its graph starts at $(0, 0)$, rises fast, and then flattens.'
+    able_to: 'Complete a table, read a graph of volume and scale factor, and decide whether a point is on the graph.'
+    standard: 'F-IF.B.4'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: warmup
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt: 'A cube with edges 1 unit long is dilated by scale factor $k$. The new cube has volume $k^3$ cubic units. Find $k$.'
+        figure: '5.7_warmup'
+        fill:
+          - ['Volume 27: $k =$', '3']
+          - ['Volume 1,000: $k =$', '10']
+          - ['Volume 7: $1 < k <$', '2']
+        fill_cols: 3
+        box_w: 0.9
+        answer: '$3^3 = 27$, $10^3 = 1000$, $\sqrt[3]{7} \approx 1.9$.'
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: prism
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A prism has volume 5 cubic units. It is dilated, and the image has volume 320 cubic units. Find the scale factor.'
+        fill:
+          - ['Volume factor $= 320 \div 5 =$', '64']
+          - ['$k^3 =$ volume factor, so $k =$', '$\sqrt[3]{64} = 4$']
+        fill_cols: 2
+        box_w: 1.1
+        answer: '$4^3 = 64$'
+
+  - kind: partner
+    target: LT2
+    items:
+      - id: boxes
+        minutes: 4
+        target: LT2
+        type: cr
+        demand: pwoc
+        prompt: 'A company makes cube-shaped boxes. The basic box has 1-foot edges, so its volume is 1 cubic foot. Find the scale factor for each new box. Round to the nearest hundredth.'
+        table:
+          header: ['Volume $V$ (cubic feet)', '8', '10', '20', '27']
+          row_label: 'Scale factor $k$'
+          answers: ['2', '2.15', '2.71', '3']
+          first_w: 1.6
+          height: 0.36
+      - id: graph
+        minutes: 4
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt: 'The graph shows $k = \sqrt[3]{V}$ for the boxes in {ref:boxes}.'
+        figure: '5.7_graph'
+        fig_w: 2.1
+        parts:
+          - label: a.
+            prompt: 'From $V = 1$ to $V = 5$, about how much does $k$ go up?'
+            fill: [['about', '0.7']]
+            box_w: 0.9
+          - label: b.
+            prompt: 'From $V = 21$ to $V = 25$, about how much does $k$ go up?'
+            fill: [['about', '0.2']]
+            box_w: 0.9
+          - label: c.
+            prompt: 'Both changes add 4 cubic feet. Why does $k$ go up less for the bigger box?'
+            work: 0.6
+            answer: 'From 1 to 5 the volume is 5 times as big; from 21 to 25 only about 1.2 times. Smaller volume factor, smaller change in $k$.'
+      - id: satellite
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A satellite design has surface area 5.4 square feet and volume 1.2 cubic feet. Find the scale factor for each dilated design.'
+        fill:
+          - ['Design A has surface area 21.6 square feet. $k =$', '2']
+          - ['Design B has volume 4.05 cubic feet. $k =$', '1.5']
+        fill_cols: 1
+        box_w: 0.9
+        work: 0.5
+        answer: 'A: $21.6 \div 5.4 = 4 = k^2$. B: $4.05 \div 1.2 = 3.375 = k^3$.'
+
+  - kind: notes
+
+  - kind: apply
+    target: LT1
+    items:
+      - id: action
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.7_example'
-        answer: TODO
-  - kind: partner
-    items:
-      - minutes: 11
-        target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
-  - kind: apply
-    items:
-      - minutes: 5
-        target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'An action figure has volume 1,500 cm³. A store display is a dilation of the figure with volume 45,000 cm³. Find the scale factor. Round to the nearest tenth.'
+        fill: [['$k \approx$', '3.1']]
+        work: 2.0
+        answer: 'Volume factor: 45,000 ÷ 1,500 = 30 $= k^3$, so $k = \sqrt[3]{30} \approx 3.1$.'
 
+notes_height: 1.6
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can work backward from a volume or surface area to find a scale factor.'
+    bullets:
+      - 'Divide: new $\div$ original. For volume this number is $k^3$. For surface area it is $k^2$.'
+      - 'Volume: $k = \sqrt[3]{\text{volume factor}}$. In {ref:prism}, $320 \div 5 = 64$ and $k = \sqrt[3]{64} = 4$.'
+      - 'Surface area: $k = \sqrt{\text{surface area factor}}$.'
+      - 'Check: $k > 1$ makes the solid bigger, and $k < 1$ makes it smaller.'
+  - target: LT2
+    title: 'I can describe graphs of volume and scale factor.'
+    bullets:
+      - 'For a solid with volume 5, $k = \sqrt[3]{V \div 5}$. The graph goes through $(0, 0)$ and $(5, 1)$.'
+      - 'The graph rises fast and then flattens. Adding the same volume changes $k$ less for a bigger solid.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'The root of the problem: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pr1
+          target: LT1
+          prompt: 'A solid with volume 8 cubic units is dilated by scale factor $k$. Find $k$ for each new volume.'
+          fill:
+            - ['216 cubic units: $k =$', '3']
+            - ['1 cubic unit: $k =$', '$\frac{1}{2}$']
+            - ['1,000 cubic units: $k =$', '5']
+          fill_cols: 1
+          box_w: 0.9
+          answer: 'Cube roots of 27, $\frac{1}{8}$, 125.'
+        - id: pr3
+          target: LT1
+          prompt: 'A solid with surface area 8 square units is dilated by scale factor $k$. Find $k$ for each new surface area.'
+          fill:
+            - ['512 square units: $k =$', '8']
+            - ['$\frac{1}{2}$ square unit: $k =$', '$\frac{1}{4}$']
+            - ['8 square units: $k =$', '1']
+          fill_cols: 1
+          box_w: 0.9
+          answer: 'Square roots of 64, $\frac{1}{16}$, 1.'
+    - cells:
+        - id: pr2
+          target: LT2
+          prompt: 'A solid has volume 7 cubic units. The equation $k = \sqrt[3]{\dfrac{V}{7}}$ gives the scale factor $k$ that makes an image with volume $V$. Select **all** the points $(V, k)$ on the graph of this equation.'
+          select_all: true
+          choices: ['$(0, 0)$', '$(1, 1)$', '$(1, 7)$', '$(7, 1)$', '$(14, 2)$', '$(49, 2)$', '$(56, 2)$', '$(27, 3)$']
+          choice_cols: 4
+          key: 'A, D, G'
+          distractors:
+            B: 'used $k = \sqrt[3]{V}$ and forgot to divide by 7'
+            E: 'doubled the volume for $k = 2$ instead of multiplying by $2^3 = 8$'
+            F: 'used $7^2 = 49$ instead of $7 \cdot 2^3 = 56$'
+            H: 'used $k = \sqrt[3]{V}$'
+          answer: '$\sqrt[3]{0} = 0$, $\sqrt[3]{1} = 1$, $\sqrt[3]{8} = 2$.'
+    - cells:
+        - id: pr4
+          target: LT1
+          prompt: 'It takes $\frac{1}{20}$ of a roll of wrapping paper to cover all 6 sides of a box shaped like a rectangular prism. The box has volume 10 cubic inches. Every edge of the box is doubled.'
+          fill:
+            - ['Rolls of paper for the new box:', '$\frac{4}{20} = \frac{1}{5}$']
+            - ['Volume of the new box:', '80 in³']
+          fill_cols: 1
+          box_w: 1.0
+          answer: 'Paper: $\times 2^2$. Volume: $\times 2^3$.'
+        - id: pr5
+          prompt: 'In $\triangle STU$, $\angle S = 90^\circ$ and $\angle T = 45^\circ$. Side $ST$ is 3 feet. How long is side $SU$?'
+          fill: [['$SU =$', '3 feet']]
+          work: 0.6
+          answer: '$\angle U = 45^\circ$, so $SU = ST$.'
+  selected: [[1, '3, $\frac{1}{2}$, 5'], [3, 'A, D, G'], [5, '3 feet']]
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** In 5.6 students dilated solids forward: surface area times $k^2$, volume times $k^3$. Today they go backward: from two volumes (or two surface areas) to the scale factor. Lesson 5.8 chains the two directions (volume to $k$ to surface area). Calculators with a cube-root key (or $x^{1/3}$). Answers round to the nearest tenth or hundredth as stated.
+
+  **Core idea.** Students see that to find $k$ from two volumes they divide (new ÷ original $= k^3$) and take the cube root, and from two surface areas they take the square root. Spend whole-class time on the {ref:prism} model and on the {ref:satellite} share, where pairs have to pick the root. Printed so you can move past them: $k^3$ in the warm-up prompt, the box labels that name each step in {ref:prism}, the table frame and volumes in {ref:boxes}, the drawn graph in {ref:graph}, and every given number. Calculators do the roots. The in-class practice, {ref:action}, is the IL cool-down: one box, open space, the QuickNotes only.
+
+  **Objective.** Students will find the scale factor of a dilation from the original and image volumes (cube root) or surface areas (square root), and describe the graph of $k = \sqrt[3]{V}$. **Standards.** G-MG.A.1, 8.EE.A.2, F-IF.B.4. SMP 7 (structure: $k^3$ undone by $\sqrt[3]{\ }$).
 
   **Quick look (30 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
-  | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-7 | Together: Problem {num:prism} | Teacher + class |
+  | 7-20 | With a partner: Problems {num:boxes}-{num:satellite} | Students (pairs), 1 min share |
+  | 20-23 | QuickNotes | Teacher + class |
+  | 23-28 | In-class practice: Problem {num:action} | Students, on their own |
+  | 28-30 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Review of cubing. Point at the two cubes: the small one has volume $1^3$, the big one $k^3$. Volume 7: $1^3 = 1$ is too small and $2^3 = 8$ is too big, so $k$ is between 1 and 2. Show the cube-root key: $\sqrt[3]{7} \approx 1.91$.
+
+  **Together (4 min, doc camera).** {ref:prism}: "How many times bigger is the volume?" $320 \div 5 = 64$. "Volume grows by $k^3$, so which number cubed is 64?" Try $3^3 = 27$, $4^3 = 64$. Write $k = \sqrt[3]{64} = 4$ and say "cube root" out loud. Ask "Does $k = 4$ make sense?" ($5 \cdot 4^3 = 320$.)
+
+  **With a partner (13 min).** {ref:boxes} (4 min), {ref:graph} (4 min), {ref:satellite} (4 min), 1 min share. Turn and talk in any language, then share in English.
+  - {ref:boxes}: the basic box has volume 1, so the volume factor is just $V$. Ask "What is $k$ when $V = 0$? When $V = 1$?" (0 and 1.) The equation is $k = \sqrt[3]{V}$.
+  - {ref:graph}: students read the graph, not compute. Accept 0.6 to 0.8 for a and 0.1 to 0.2 for b. Advancing: "Where on the graph would $V = 64$ be? What is $k$?" (4.)
+  - {ref:satellite}: Assessing: "Is 21.6 a surface area or a volume? Which root undoes $k^2$?" Watch for: $\sqrt[3]{4} \approx 1.6$ for Design A (cube root on a surface area) and $\sqrt{3.375} \approx 1.8$ for Design B.
+  - Share: one pair shows {ref:satellite}. Revoice it as divide, then the root that matches the power.
+  - MLL supports: the warm-up cubes, the labeled table and graph, talk in any language. "Root" here is a math word (square root, cube root), not part of a plant. "Factor" means "times as big".
+
+  **QuickNotes (3 min).** Students turn to page 2 only now. Read together. Tie the volume bullet to {ref:prism} and the surface area bullet to {ref:satellite}; tie "the graph flattens" to {ref:graph}c.
+
+  **In-class practice (5 min, on their own).** {ref:action} with the QuickNotes, no partner. 45,000 ÷ 1,500 = 30, $\sqrt[3]{30} \approx 3.1$. Watch for: $\sqrt{30} \approx 5.5$ (square root on a volume) and $30 \div 3 = 10$ (dividing by 3 instead of a cube root). Collect the handout: page 2 shows who can go backward from volumes alone before 5.8.
+
+guide_notes: |
+  **Source changes (Dec 3).** Built from IL Geometry Unit 5 Lesson 7, cut to 30 minutes around the core idea (requirements.md §4). Warm-up #3 (1,001 cubic units) cut as a repeat of #2. Activity 1: the table keeps four volumes (8, 10, 20, 27); plotting the points by hand is cut, and the graph is printed in {ref:graph} so the time goes to reading its shape. Activity 2 (satellite): function notation and "graph this function" dropped; the same numbers are in {ref:satellite} as plain surface area and volume, one root each. Are You Ready for More? cut. The cool-down is the in-class practice, {ref:action}. The Lesson Summary's prism (5 to 320) is {ref:prism} and the QuickNotes example.
+
+  **Practice.** From the IL practice problems 1, 2, 3, 4, 8 (renumbered 1-5 by layout: volume to $k$, surface area to $k$, points on $k = \sqrt[3]{V/7}$, the 5.6 wrapping-paper review, the Unit 4 review). Cut: IL 5 (forward $k^3$, 5.6's move, practice 4 already reviews it), IL 6 (points on $y = \sqrt{x/9}$, the same select-all move as practice 3), IL 7 (forward $k^2$, 5.4).
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept home-language words, decimal commas, exact roots ($\sqrt[3]{30}$), and answers rounded differently when the method is right.
