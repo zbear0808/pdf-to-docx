@@ -1,71 +1,229 @@
-# Lesson 5.15 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.15'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.15'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Putting all the solids together'
+notes_title: 'Finding the missing measurement'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  The solid is drawn, but a measurement the formula needs is missing. Where is it hiding?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 15 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'Before using a volume formula, pick the right one ($V = Bh$ or $V = \frac{1}{3}Bh$) and find every measurement it needs. A missing height, radius, or side is often a side of a right triangle inside the solid, so the Pythagorean theorem or trigonometry finds it.'
+    able_to: 'Find a missing measurement with the Pythagorean theorem or trigonometry, then find the volume of a prism, cylinder, pyramid, cone, or solid of rotation.'
+    standard: 'G-GMD.A.3, G-SRT.C.8'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: talk
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt:
+          - 'Prism or cylinder: $V = Bh$. Pyramid or cone: $V = \frac{1}{3}Bh$.'
+          - 'Find each volume. Leave $\pi$ in your answers.'
+        figure: '5.15_warmup'
+        fig_w: 3.0
+        fill:
+          - ['A:', '120']
+          - ['B:', '$50\pi$']
+          - ['C:', '$200\pi$']
+          - ['D:', '24']
+        fill_cols: 2
+        box_w: 0.9
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: cone
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.15_example'
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'This cone has height 7 and a slanted side of 8. Round to the nearest tenth.'
+        figure: '5.15_cone'
+        fill:
+          - ['Missing measurement:', 'radius']
+          - ['Find it with:', 'Pythagorean theorem']
+          - ['$r =$', '$\sqrt{15} \approx 3.9$']
+          - ['Formula:', '$V = \frac{1}{3}Bh$']
+          - ['$V \approx$', '110.0']
+        fill_cols: 1
+        box_w: 1.7
+        answer: '$7^2 + r^2 = 8^2$, so $r^2 = 15$. $V = \frac{1}{3}\pi \cdot 15 \cdot 7 = 35\pi \approx 110.0$.'
+
   - kind: partner
+    target: LT1
     items:
-      - minutes: 11
+      - id: oblique
+        minutes: 4
         target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
+        type: cr
+        demand: pwc
+        prompt: 'The base of this oblique prism is a 7.5 m by 4.5 m rectangle. Find the height and the volume. Round to the nearest tenth.'
+        figure: '5.15_oblique'
+        fill:
+          - ['Height:', '6.4 m']
+          - ['$V \approx$', '217.1 m³']
+        fill_cols: 1
+        box_w: 1.4
+        work: 0.9
+        answer: '$\tan 65^\circ = \frac{h}{3}$, so $h = 3\tan 65^\circ \approx 6.43$. $V = 7.5 \cdot 4.5 \cdot 6.43 \approx 217.1$.'
+      - id: tri
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'The base of this right prism is a right triangle. Find the volume.'
+        figure: '5.15_triprism'
+        fill: [['$V =$', '40,920 cm³']]
+        box_w: 1.5
+        work: 1.0
+        answer: '$48^2 + b^2 = 73^2$, so $b = 55$. $B = \frac{1}{2} \cdot 48 \cdot 55 = 1{,}320$ and $V = 1{,}320 \cdot 31 = 40{,}920$.'
+      - id: spin
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: dm
+        prompt:
+          - 'This figure is rotated $360^\circ$ around the thick vertical line. Each grid square is 1 inch.'
+          - 'Name the two solids it makes. Find the volume. Round to the nearest tenth.'
+        figure: '5.15_spin'
+        fill:
+          - ['Top:', 'cone']
+          - ['Bottom:', 'cylinder']
+          - ['$V \approx$', '75.4 in³']
+        fill_cols: 1
+        box_w: 1.3
+        answer: '$\pi \cdot 2^2 \cdot 5 + \frac{1}{3}\pi \cdot 2^2 \cdot 3 = 20\pi + 4\pi = 24\pi \approx 75.4$.'
+
+  - kind: notes
+    new_page: false
+
   - kind: apply
+    target: LT1
     items:
-      - minutes: 5
+      - id: seeds
+        minutes: 4
         target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'Brand A sunflower seeds come in a cone. Brand B seeds come in a square prism. The measurements are in centimeters. Which package holds more seeds? Show your reasoning.'
+        figure: '5.15_seeds'
+        box: 1.3
+        answer: 'A: $\frac{1}{3}\pi \cdot 2.5^2 \cdot 10 \approx 65.4$ cm³. B: $5 \cdot 5 \cdot 2.5 = 62.5$ cm³. Brand A holds more.'
 
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can use the Pythagorean theorem and trigonometry to help find volumes of prisms, cylinders, cones, and pyramids, including solids of rotation.'
+    bullets:
+      - 'Pick the formula. Prism or cylinder: $V = Bh$. Pyramid or cone: $V = \frac{1}{3}Bh$.'
+      - 'List what the formula needs: the base area $B$ (and the lengths for it) and the height $h$.'
+      - 'A missing length is often a side of a right triangle inside the solid. Use the Pythagorean theorem or trig (Unit 4).'
+      - 'The height meets the base at a right angle. In an oblique solid, the height is not the slanted edge.'
+      - 'Example: a cone has radius 6 and a slanted side of 16. $6^2 + h^2 = 16^2$, so $h = \sqrt{220}$ and $V = \frac{1}{3} \cdot 36\pi \cdot \sqrt{220} \approx 559$.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Putting all the solids together: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pa
+          target: LT1
+          prompt: 'A right cone has a base with diameter 10 units. Its volume is $100\pi$ cubic units. Find the length of a segment from the apex to the edge of the base.'
+          figure: '5.15_p1'
+          fill:
+            - ['Height:', '12 units']
+            - ['Apex to edge:', '13 units']
+          fill_cols: 1
+          box_w: 1.2
+          answer: '$100\pi = \frac{1}{3}\pi \cdot 25 \cdot h$, so $h = 12$. $5^2 + 12^2 = 13^2$.'
+        - id: pb
+          target: LT1
+          prompt: 'A right pyramid has a square base with sides of 10 units. The segment from the apex to the middle of a base edge is 13 units. Find the volume.'
+          figure: '5.15_p2'
+          fill:
+            - ['Height:', '12 units']
+            - ['Volume:', '400 cubic units']
+          fill_cols: 1
+          box_w: 1.4
+          answer: '$5^2 + h^2 = 13^2$, so $h = 12$. $V = \frac{1}{3} \cdot 100 \cdot 12 = 400$.'
+    - cells:
+        - id: pc
+          target: LT1
+          prompt: 'For each pair, are the volumes the same or different? If they are different, which solid has the greater volume? Explain.'
+          parts:
+            - label: a.
+              prompt: 'A prism and a pyramid have the same height. The pyramid''s base has 3 times the area of the prism''s base.'
+              work: 0.45
+              answer: 'Same. Pyramid: $\frac{1}{3}(3B)h = Bh$, the prism''s volume.'
+            - label: b.
+              prompt: 'A pyramid and a cylinder have bases with the same area. The cylinder is 3 times as tall as the pyramid.'
+              work: 0.45
+              answer: 'Different: the cylinder. $B(3h) = 3Bh$ vs. $\frac{1}{3}Bh$ (9 times as much).'
+            - label: c.
+              prompt: 'A cone and a cylinder have the same height. The cone''s radius is 3 times the cylinder''s radius.'
+              work: 0.45
+              answer: 'Different: the cone. $\frac{1}{3}\pi(3r)^2h = 3\pi r^2 h$ vs. $\pi r^2 h$ (3 times as much).'
+    - cells:
+        - id: pd
+          prompt: 'A pyramid has height 8 inches and volume 120 cubic inches. Give 2 possible shapes, with dimensions, for the base. (Lesson 5.14)'
+          fill:
+            - ['Base 1:', 'rectangle, 9 in by 5 in']
+            - ['Base 2:', 'right triangle, legs 9 in and 10 in']
+          fill_cols: 1
+          box_w: 2.0
+          answer: '$120 = \frac{1}{3}B \cdot 8$, so $B = 45$. Any base with area 45.'
+        - id: pe
+          prompt: 'A monster truck wheel has area $324\pi$ square inches. A toy is a scaled copy with wheel area $9\pi$ square inches. What scale factor makes the toy? (Lesson 5.5)'
+          fill: [['$k =$', '$\frac{1}{6}$']]
+          box_w: 1.0
+          work: 0.5
+          answer: 'Area ratio $\frac{9\pi}{324\pi} = \frac{1}{36} = k^2$, so $k = \frac{1}{6}$.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** Students know $V = Bh$ (5.10-5.11) and $V = \frac{1}{3}Bh$ (5.13-5.14). Today the solids are drawn without every measurement, and the missing one sits in a right triangle: Pythagorean theorem or trig from Unit 4. 5.16 starts spheres. Calculators out (degree mode).
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that the measurement a volume formula needs is often missing, but it is a side of a right triangle inside the solid, so they find it before they use $Bh$ or $\frac{1}{3}Bh$. Spend whole-class time on {ref:cone} and the {ref:oblique} share. Printed so you can move past them: both formulas and all measurements (warm-up), the five labeled steps in {ref:cone}, the base rectangle's size in {ref:oblique}, the grid units in {ref:spin}. Open: which measurement is missing, how to find it, and every volume. The labeled steps fade: five in {ref:cone}, two in {ref:oblique}, one in {ref:tri}.
+
+  **Objective.** Students will find a missing measurement with the Pythagorean theorem or trigonometry and then the volume. **Standards.** G-GMD.A.3, G-SRT.C.8. SMP 1, 7.
+
+  **Quick look (28 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:cone} | Teacher + class |
+  | 8-19 | With a partner: Problems {num:oblique}-{num:spin} | Pairs, short share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 22-26 | In-class practice: Problem {num:seeds} | Students, on their own |
+  | 26-28 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** IL Math Talk, written. Ask "Which ones did you divide by 3? Why?" (B and D: a cone and a pyramid.)
+
+  **Together (5 min, doc camera).** {ref:cone}. "What do we need for $\frac{1}{3}Bh$? The base area needs the radius. Where is it?" Trace the right triangle: height 7, radius, slanted side 8 (the hypotenuse). $r^2 = 64 - 49 = 15$. Keep $r^2 = 15$ for $B = 15\pi$, no rounding until the end.
+
+  **With a partner (11 min).** {ref:oblique} (4 min), {ref:tri} (3 min), {ref:spin} (4 min). Turn and talk in any language, then share in English.
+  - Assessing: "Which side of the triangle do you know? Which do you want? Opposite or adjacent to the 65° angle?" "Is the 73 cm side a leg or the hypotenuse?"
+  - Advancing: "In {ref:spin}, what if the figure were 1 inch away from the line?" (a hole down the middle).
+  - Watch for: {ref:oblique} using the slanted edge as the height, or $\sin 65^\circ$; {ref:tri} using $\frac{1}{2} \cdot 48 \cdot 73$; {ref:spin} using radius 4 or forgetting the $\frac{1}{3}$ on the cone.
+  - Share: one pair shows the triangle they used in {ref:oblique}.
+  - MLL supports: point to the right triangle in each figure and trace it. "Slanted side" is the side that leans. "Oblique" means slanted. Students may write the triangle beside the solid.
+
+  **QuickNotes (3 min).** After the {ref:spin} share. The notes give the method only; tie bullet 4 to {ref:oblique}.
+
+  **In-class practice (4 min, on their own).** {ref:seeds}: A about 65.4 cm³, B 62.5 cm³, so A. Watch for leaving off the $\frac{1}{3}$ (A would be 196). Collect page 2.
+
+guide_notes: |
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 15 for a 30-minute class. Front: warm-up, {ref:cone}, {ref:oblique}. Back: {ref:tri}, {ref:spin}, the QuickNotes, {ref:seeds}.
+
+  **Kept and changed.** Warm-up as written (Math Talk as four boxes). IL Activity 1 Solid A is {ref:cone} (the a-d questions as labeled boxes); Solid B is {ref:oblique} (two boxes). IL Activity 2 A is {ref:tri}. IL Activity 3 is {ref:spin}: "name the two solids" instead of drawing them; the key shows the solid. Cut: Activity 2 B (cone with a 30° angle: repeats the trig of {ref:oblique} and the cone of {ref:cone}), the sheet-metal bowl extension (spheres are 5.16-5.17), and the dog-toy summary example on the page. The cool-down is {ref:seeds}.
+
+  **Practice.** IL 1, 2, 3, 4, 7. Cut IL 5 (clay prism to pyramid: the same move as IL 4, and 5.14 practice has the cheese version) and IL 6 (three pyramids make a cube: 5.12). Answers to selected problems dropped to keep one page.
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers in terms of $\pi$, small rounding differences (217.0 to 217.2 in {ref:oblique}), "Pythagoras" or "a² + b² = c²" for the method, decimal commas, and any base with area 45 in practice 4.

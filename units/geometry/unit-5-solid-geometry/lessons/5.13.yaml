@@ -1,71 +1,248 @@
-# Lesson 5.13 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.13'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.13'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Building a volume formula for a pyramid'
+notes_title: 'Volume of a pyramid or cone'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  Why is the volume of a pyramid one third of the volume of a prism?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 13 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'Pyramids and cones with the same base area $B$ and height have equal cross-sections at every height, so they have the same volume. A triangular prism cuts into 3 such pyramids, so every pyramid or cone has $\frac{1}{3}$ the volume of the prism or cylinder with the same base and height: $V = \frac{1}{3}Bh$.'
+    able_to: 'Explain why $V = \frac{1}{3}Bh$ and use it to find the volume of a pyramid or cone.'
+    standard: 'G-GMD.A.1, G-GMD.A.3'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: bases
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt:
+          - 'Volume of a prism or cylinder: $V = Bh$'
+          - 'Find the volume of the prism with the same base and height as pyramid A. Then find the volume of the cylinder with the same base and height as cone B. Round to the nearest tenth.'
+        figure: '5.13_warmup'
+        fig_w: 2.4
+        fill:
+          - ['Prism:', '16,000 cm³']
+          - ['Cylinder:', '1,539.4 ft³']
+        fill_cols: 2
+        box_w: 1.4
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: xs
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.13_example'
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt:
+          - 'Each solid has height 6 and base area $B = 10$. Each cross-section is a dilation of the base. The center is the top point (the apex), and the scale factor is $k$.'
+          - 'A dilation multiplies area by $k^2$ (Lesson 5.4). Find the area of each cross-section.'
+        figure: '5.13_xsec'
+        fig_w: 2.6
+        fill:
+          - ['$k = 0.5$:', '2.5']
+          - ['any $k$:', '$10k^2$']
+        fill_cols: 2
+        box_w: 1.0
+        answer: '$10 \cdot 0.5^2 = 2.5$ for all three.'
+
   - kind: partner
+    target: LT1
     items:
-      - minutes: 11
+      - id: same
+        minutes: 3
         target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
+        type: cr
+        demand: pwc
+        prompt:
+          - 'Cut the three solids in {ref:xs} at the same height. What can you say about the volumes of the three solids? Explain.'
+          - '*Optional start:* The cross-sections ...'
+        box: 0.9
+        answer: '... at every height have the same area ($10k^2$), and the solids have the same height. So the three volumes are equal (Cavalieri''s principle).'
+      - id: split
+        minutes: 5
+        target: LT1
+        type: cr
+        demand: dm
+        prompt:
+          - 'This triangular prism is cut into three pyramids. P1 and P3: the bases are $\triangle DEF$ and $\triangle ABC$, the two ends of the prism. Both heights are the height of the prism.'
+          - 'P2 and P3: the bases are $\triangle BDE$ and $\triangle ABD$, the two halves of rectangle $ABED$. Both have apex $C$, so they have the same height.'
+          - 'Compare the volumes (write $=$, $>$, or $<$). Each pyramid is what fraction of the prism? The prism has volume $Bh$. What is the volume of each pyramid?'
+        figure: '5.13_split'
+        layout: stacked
+        layout_ok: 'the four pieces need the width; the boxes run in two rows under them'
+        fill:
+          - ['P1 and P3:', '$=$']
+          - ['P2 and P3:', '$=$']
+          - ['Fraction of the prism:', '$\frac{1}{3}$']
+          - ['Volume of each:', '$\frac{1}{3}Bh$']
+        fill_cols: 2
+        box_w: 0.9
+        answer: 'Same base area and height ({ref:same}); three equal pieces fill the prism.'
+      - id: use
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: pwoc
+        prompt: 'Use $V = \frac{1}{3}Bh$ and your warm-up answers. Find the volumes of pyramid A and cone B. Round to the nearest tenth.'
+        fill:
+          - ['Pyramid A:', '5,333.3 cm³']
+          - ['Cone B:', '513.1 ft³']
+        fill_cols: 2
+        box_w: 1.4
+        answer: '$\frac{1}{3} \cdot 16{,}000$ and $\frac{1}{3} \cdot 490\pi$.'
+
+  - kind: notes
+    new_page: false
   - kind: apply
+    target: LT1
     items:
-      - minutes: 5
+      - id: cool
+        minutes: 5
         target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt:
+          - 'Diego and Kiran found the volume of this rectangular pyramid.'
+          - 'Diego: "I drew a prism with the same base and height as the pyramid. I found the volume of the prism, then divided by 3."'
+          - 'Kiran: "I used the formula $V = \frac{1}{3}Bh$."'
+        figure: '5.13_cool'
+        parts:
+          - label: a.
+            prompt: 'Do you agree with Diego, Kiran, both, or neither? Explain.'
+            work: 0.9
+            answer: 'Both. The prism has volume $Bh$, and dividing by 3 gives $\frac{1}{3}Bh$, the same as Kiran''s formula.'
+          - label: b.
+            prompt: 'Find the volume of the pyramid.'
+            fill: [['Volume:', '320 cm³']]
+            box_w: 1.3
+            work: 0.6
+            answer: '$B = 10 \cdot 12 = 120$, so $V = \frac{1}{3} \cdot 120 \cdot 8 = 320$.'
 
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can explain why the volume formula for pyramids and cones is $V = \frac{1}{3}Bh$.'
+    bullets:
+      - 'A cross-section at scale factor $k$ has area $Bk^2$ (Lessons 5.3 and 5.4).'
+      - 'Two pyramids or cones with the same base area and the same height have equal cross-sections at every height. So they have the same volume (Cavalieri''s principle, Lesson 5.10).'
+      - 'A triangular prism cuts into 3 pyramids with equal volumes. Each pyramid is $\frac{1}{3}$ of the prism.'
+      - 'Pyramid or cone: $V = \frac{1}{3}Bh$. Prism or cylinder with the same base and height: $V = Bh$.'
+      - 'Example: base area 12, height 5. $V = \frac{1}{3} \cdot 12 \cdot 5 = 20$.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Volume of a pyramid or cone: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pa
+          target: LT1
+          prompt: 'A pyramid has a square base with sides of 6 units. Its height is 8 units. Find its volume.'
+          fill: [['Volume:', '96 cubic units']]
+          box_w: 1.5
+          answer: '$\frac{1}{3} \cdot 36 \cdot 8 = 96$.'
+        - id: pf
+          prompt: 'A solid is made of 4 triangles and 1 rectangle. What is the name of this solid? (Lesson 5.12)'
+          choices: ['rectangular pyramid', 'triangular pyramid', 'right triangular prism', 'rectangular prism']
+          choice_cols: 2
+          key: A
+          answer: 'The rectangle is the base and the 4 triangles meet at the apex.'
+    - cells:
+        - id: pb
+          target: LT1
+          prompt: 'A cylinder has radius 9 inches and height 15 inches. A cone has the same radius and height. Leave $\pi$ in your answers.'
+          fill:
+            - ['Volume of the cylinder:', '$1{,}215\pi$ in³']
+            - ['Volume of the cone:', '$405\pi$ in³']
+            - ['The cone is what fraction of the cylinder?', '$\frac{1}{3}$']
+          fill_cols: 1
+          box_w: 1.2
+          answer: '$\pi \cdot 81 \cdot 15 = 1{,}215\pi$; $\frac{1}{3} \cdot 1{,}215\pi = 405\pi$.'
+        - id: pe
+          prompt: 'Each grid square is 1 unit. The rectangle is rotated around the thick line. Find the volume of the solid. Round to the nearest tenth.'
+          figure: '5.13_p5'
+          fill: [['Volume:', '150.8 cubic units']]
+          box_w: 1.5
+          work: 0.5
+          answer: 'A tube: outer radius 3, inner radius 1, length 6. $\pi \cdot 3^2 \cdot 6 - \pi \cdot 1^2 \cdot 6 = 48\pi \approx 150.8$.'
+    - cells:
+        - id: pc
+          target: LT1
+          prompt: 'Each pyramid has height 4 and base area 8.'
+          figure: '5.13_p3'
+          parts:
+            - label: a.
+              prompt: 'Do the two pyramids have the same volume? Explain.'
+              work: 0.5
+              answer: 'Yes. Same base area and same height, so the cross-sections at every height have the same area ($8k^2$).'
+            - label: b.
+              prompt: 'Find the volume of each pyramid.'
+              fill: [['Volume:', '$\frac{32}{3} \approx 10.7$']]
+              box_w: 1.3
+              answer: '$\frac{1}{3} \cdot 8 \cdot 4 = \frac{32}{3}$.'
+    - cells:
+        - id: pd
+          prompt: 'This zigzag glass vase is 20 cm tall. Every cross-section parallel to the base is a rectangle, 12 cm by 6 cm. (Lesson 5.10)'
+          figure: '5.13_p4'
+          parts:
+            - label: a.
+              prompt: 'Suppose the glass has no thickness. What is the volume of the vase?'
+              fill: [['Volume:', '1,440 cm³']]
+              box_w: 1.3
+              answer: '$12 \cdot 6 \cdot 20 = 1{,}440$ (Cavalieri: same as a 12 by 6 by 20 box).'
+            - label: b.
+              prompt: 'The glass is really 1 cm thick on each side and on the bottom. How much space is inside the vase? Explain.'
+              fill: [['Space inside:', '760 cm³']]
+              box_w: 1.3
+              work: 0.5
+              answer: 'Inside cross-sections are $10$ by $4$ and the inside height is $19$: $10 \cdot 4 \cdot 19 = 760$.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** In 5.12 students built a prism from three pyramids and guessed that each pyramid is one third of the prism. Today they show why, for every pyramid and cone, and get $V = \frac{1}{3}Bh$. 5.14 works the formula backward. Calculators out.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that pyramids and cones with the same base area and height have equal cross-sections at every height, so they have the same volume, and three equal pyramids fill a prism, so each is $\frac{1}{3}Bh$. Spend whole-class time on {ref:xs} and the {ref:split} share. Printed so you can move past them: $V = Bh$ and every measurement (warm-up), "a dilation multiplies area by $k^2$" ({ref:xs}), and which faces are the bases and why the heights match ({ref:split}, so no one reads 3-D coordinates). Open: the cross-section areas, the volume claim and its reason ({ref:same}), the $=$ signs, $\frac{1}{3}$, and the formula. {ref:use} reuses the warm-up numbers.
+
+  **Objective.** Students will explain why the volume of a pyramid or cone is $\frac{1}{3}Bh$ and use the formula. **Standards.** G-GMD.A.1, G-GMD.A.3. SMP 3, 7.
+
+  **Quick look (29 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:xs} | Teacher + class |
+  | 8-19 | With a partner: Problems {num:same}-{num:use} | Pairs, short share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 22-27 | In-class practice: Problem {num:cool} | Students, on their own |
+  | 27-29 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Review of $V = Bh$ from 5.10-5.11. Ask for A first: the base is 20 by 32, so $B = 640$, and $640 \cdot 25 = 16{,}000$. Then ask "Is the pyramid bigger or smaller than this prism? About how much?" Leave it open; {ref:split} answers it.
+
+  **Together (5 min, doc camera).** {ref:xs}. Point to the dashed slice in each solid: "Halfway down, $k = 0.5$. Area is multiplied by $k^2$: $10 \cdot 0.25 = 2.5$." Class says it for the other two. Then any $k$: $10k^2$. "The base shape doesn't matter. Only the base area does."
+
+  **With a partner (11 min).** {ref:same} (3 min), {ref:split} (5 min), {ref:use} (3 min). Turn and talk in any language, then share in English.
+  - Assessing: "Where have we seen two solids with equal cross-sections at every height?" (5.10, the coin stacks). "Which faces are the bases of P2 and P3?"
+  - Advancing: "Why do three equal pieces mean one third?" "Does this work for a cone? Why?" (same base area and height as a pyramid, so same volume).
+  - Watch for: in {ref:same}, "same volume because same shape" (press for the cross-sections); in {ref:split}, thinking P2 is bigger because it looks bigger in the drawing; in {ref:use}, dividing the prism by 2.
+  - Share: one pair explains {ref:split}. Revoice as "P1 = P3, P2 = P3, so all three are equal, and together they make the prism."
+  - MLL supports: labeled 3-D drawings (dashed lines are hidden edges), the 5.12 paper pyramids on the table if you still have them. "Apex" is the top point. "Base" is the face the height is measured to, not always the bottom.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now (the notes state the volume reason and $\frac{1}{3}Bh$, the answers to {ref:same} and {ref:split}). Read together; tie bullet 2 to {ref:same} and bullet 3 to {ref:split}.
+
+  **In-class practice (5 min, on their own).** {ref:cool}. Key: both are right; $\frac{1}{3} \cdot 120 \cdot 8 = 320$ cm³. Watch for $10 \cdot 12 \cdot 8 = 960$ (forgot $\frac{1}{3}$) or $\frac{1}{3}(10 + 12) \cdot 8$. Collect page 2.
+
+guide_notes: |
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 13 for a 30-minute class. One double-sided sheet: warm-up and Problems {num:xs}-{num:split} on the front; {ref:use}, the QuickNotes, and {ref:cool} on the back. Order changed: the cross-section activity (IL Activity 2) comes first so the prism split can use its result.
+
+  **Kept and changed.** Warm-up: students find the prism and cylinder volumes instead of drawing them (drawing takes too long; {ref:use} reuses the numbers). IL Activity 2 #1-3 is {ref:xs} and {ref:same}; #4 (the three volumes, all 20) folded into {ref:use}. IL Activity 1 (prism split) is {ref:split}: the 3-D coordinate grid and the five "how do they compare" parts are replaced by two printed facts and four frames. Cut: the octahedron extension and the summary's cube of three square pyramids (5.12). The cool-down is {ref:cool}.
+
+  **Practice.** IL 1, 2, 3b (with a volume part), 5, 6, 7. Cut IL 3a (cross-section areas: repeats {ref:xs} with new numbers), IL 4 (a second 5.12 naming item), IL 8 (area scale factor, 5.5 review; room). Answers to selected problems dropped to keep one page.
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers in terms of $\pi$ or rounded, decimal commas, "the same" for $=$, and everyday explanations ("the slices match all the way up").
