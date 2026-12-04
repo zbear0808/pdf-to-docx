@@ -23,7 +23,7 @@ def pillow() -> Figure:
     c = b["corner"]
     mid = (c[(0, 0, 0)] + c[(1, 1, 1)]) / 2
     f.side_label(c[(0, 0, 0)], c[(1, 0, 0)], "0.66 m", center=mid, size=9, offset_pt=7)
-    f.side_label(c[(0, 0, 0)], c[(0, 0, 1)], "0.07 m", center=mid, size=9, offset_pt=8)
+    so.height_marker(f, c[(0, 0, 0)], c[(0, 0, 1)], "0.07 m", x=-0.25, side=-1, altitude=False, size=9)
     so.depth_label(f, c[(1, 0, 0)], c[(1, 1, 0)], "0.51 m", center=mid, size=9, offset_pt=8)
     return f
 
@@ -41,7 +41,7 @@ def anchor() -> Figure:
     bs = p["base"]
     mid = p["foot"]
     f.side_label(bs[0], bs[1], "0.2 m", center=mid + (0, 1), size=9, offset_pt=7)
-    so.depth_label(f, bs[1], bs[2], "0.2 m", center=mid, size=9, offset_pt=8)
+    so.depth_label(f, bs[1], bs[2], "0.2 m", center=mid, size=9, offset_pt=16)
     return f
 
 
@@ -68,7 +68,7 @@ def p1() -> Figure:
     assert round(v, 4) == 0.0982 and round(5 * 0.285 * v, 2) == 0.14
     s = 4.0
     R, r, h = R * s, r * s, h * s
-    t = 0.45
+    t = 0.3
     f = Figure(width_in=1.5, height_in=1.3)
     so.cylinder(f, (0, 0), R, h, t=t)
     top = np.array((0.0, h))

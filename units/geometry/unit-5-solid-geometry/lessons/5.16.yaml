@@ -83,17 +83,19 @@ sections:
         type: cr
         demand: pwc
         prompt:
-          - 'Model an elephant as a sphere and a snake as a cylinder. $\text{SA} \div V$ (surface area ÷ volume) tells how many square feet of skin there are for each cubic foot of body. A snake gets its heat from the sun through its skin.'
-          - 'Elephant: $V \approx 381.7$ ft³, $\text{SA} \approx 254.5$ ft². Snake: $V \approx 0.094$ ft³, $\text{SA} \approx 1.95$ ft².'
+          - 'Model an elephant as a sphere and a snake as a cylinder. The surface area to volume ratio, $\text{SA} \div V$, tells how many square feet of skin there are for each cubic foot of body. A snake gets its heat from the sun through its skin.'
+          - 'Elephant: $V \approx 381.7$ ft³ and $\text{SA} \approx 254.5$ ft²'
+          - 'Snake: $V \approx 0.094$ ft³ and $\text{SA} \approx 1.95$ ft²'
+          - 'Find $\text{SA} \div V$ for each animal. Which animal has more skin for its size? How does that help the snake?'
         figure: '5.16_animals'
-        fig_w: 2.3
+        fig_w: 1.9
         fill:
           - ['Elephant $\text{SA} \div V \approx$', '0.67']
           - ['Snake $\text{SA} \div V \approx$', '20.7']
         fill_cols: 2
         box_w: 0.9
         frame:
-          - ['The snake''s shape helps because', 'about 31 times as much skin per ft³ as the elephant, so heat gets in fast', '.', 3.2]
+          - ['The snake''s shape helps because', 'about 31 times as much skin per ft³ as the elephant, so heat gets in fast', '.', 2.8]
 
   - kind: notes
 
@@ -108,7 +110,7 @@ sections:
         prompt: 'Each prism has volume 216 cubic units. Which prism has the least surface area? Explain or show your reasoning.'
         figure: '5.16_cool'
         fig_w: 2.7
-        box: 2.0
+        box: 2.4
         answer: 'Prism A. Surface areas: A $= 6(36) = 216$, B $= 2(16 + 54 + 54) = 248$, C $= 2(16 + 13.5 + 216) = 491$. A is a cube, the most compact shape.'
 
 notes_height: 1.9

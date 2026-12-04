@@ -112,7 +112,7 @@ quicknotes:
     bullets:
       - 'Density = mass ÷ volume. Units: kg/m³ or g/cm³.'
       - 'Example: a baseball and an apple each have volume 200 cm³. Baseball: $145 \div 200 = 0.725$ g/cm³. Apple: $100 \div 200 = 0.5$ g/cm³. The baseball is more dense.'
-  - target: LT2
+  - target: LT1
     title: 'I can solve problems involving density and volume.'
     bullets:
       - 'To find the density of a solid, first find its volume with the formula for its shape.'
@@ -155,15 +155,15 @@ practice:
           answer: 'The cube. Its edge is 8, so SA = 384. A sphere is more compact: $r \approx 4.96$, SA $\approx 309.5$.'
     - cells:
         - id: pr5
-          prompt: 'A right cone has a base with diameter 10 units. Its volume is $100\pi$ cubic units. How long is a segment from the apex to the edge of the base? (Lesson 5.15)'
-          choices: ['5 units', '12 units', '13 units', '15 units']
+          prompt: 'A right cone has a base with diameter 12 units. Its volume is $96\pi$ cubic units. How long is a segment from the apex to the edge of the base? (Lesson 5.15)'
+          choices: ['6 units', '8 units', '10 units', '14 units']
           choice_cols: 2
           key: C
           distractors:
             A: 'gave the radius'
             B: 'gave the height, not the slant segment'
-            D: 'added the radius and the diameter (5 + 10)'
-          answer: '$\frac{1}{3}\pi(25)h = 100\pi$, so $h = 12$; $\sqrt{5^2 + 12^2} = 13$.'
+            D: 'added the radius and the height (6 + 8)'
+          answer: '$\frac{1}{3}\pi(36)h = 96\pi$, so $h = 8$; $\sqrt{6^2 + 8^2} = 10$.'
         - id: pr6
           prompt: 'A pyramid has height 4 inches and volume 40 cubic inches. Select **all** the figures that could be its base. (Lesson 5.14)'
           select_all: true
@@ -171,10 +171,10 @@ practice:
             - 'a 5 in by 2 in rectangle'
             - 'a 3 in by 10 in rectangle'
             - 'a triangle with height 10 in and base 3 in'
-            - 'a right triangle with one leg 5 in and hypotenuse 13 in'
+            - 'a right triangle with legs 6 in and 10 in'
             - 'a heart shape with area 30 in²'
           key: 'B, D, E'
-          answer: '$40 = \frac{1}{3}B(4)$, so $B = 30$ in². D: the other leg is 12, area $\frac{1}{2}(5)(12) = 30$.'
+          answer: '$40 = \frac{1}{3}B(4)$, so $B = 30$ in². D: $\frac{1}{2}(6)(10) = 30$.'
   selected: [['1', '0.14 lb'], ['3', 'floats'], ['5', 'C']]
 
 plan: |

@@ -47,19 +47,20 @@ def animals() -> Figure:
     assert round(ve, 1) == 381.7 and round(se, 1) == 254.5
     assert round(vs, 3) == 0.094 and round(ss, 2) == 1.95
     assert round(se / ve, 2) == 0.67 and round(ss / vs, 1) == 20.7
-    f = Figure(width_in=2.5, height_in=1.45)
+    f = Figure(width_in=1.9, height_in=1.6)
     sp = so.sphere(f, (0, 0), 1.0)
     f.seg(sp["center"], sp["center"] + (0, 1.0), lw=0.9)
     f.dots([sp["center"]], size=8)
     f.text((0, -1.4), "elephant", size=9, fixed=True)
     f.text((0, -1.85), "radius 4.5 ft", size=9, fixed=True)
-    R, L, x0, y0 = 0.09, 2.2, 1.55, 0.0
+    R, L, x0, y0 = 0.07, 0.67, 2.0, 0.0
     so.ellipse(f, (x0, y0), R * 0.35, R, front="left", back="dashed")
     so.ellipse(f, (x0 + L, y0), R * 0.35, R, front="right", back="solid")
     f.seg((x0, y0 + R), (x0 + L, y0 + R))
     f.seg((x0, y0 - R), (x0 + L, y0 - R))
     f.text((x0 + L / 2, -1.4), "snake", size=9, fixed=True)
-    f.text((x0 + L / 2, -1.85), "3 ft long, radius 0.1 ft", size=9, fixed=True)
+    f.text((x0 + L / 2, -1.85), "3 ft long", size=9, fixed=True)
+    f.text((x0 + L / 2, -2.3), "radius 0.1 ft", size=9, fixed=True)
     return f
 
 

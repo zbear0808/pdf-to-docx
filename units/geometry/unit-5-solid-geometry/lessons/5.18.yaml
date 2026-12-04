@@ -4,7 +4,7 @@ title: 'Volume and graphing'
 notes_title: 'Scale factor graphs'
 framing: >-
   If a balloon gets twice as much helium, how much bigger can it be?
-materials: 'Calculator, pencil, ruler'
+materials: 'Calculator, pencil'
 numbering: auto
 headings: warmup
 numbering_after_notes: continue
@@ -34,8 +34,6 @@ sections:
         fig_w: 1.1
         fill:
           - ['Volume of the drum $\approx$', '3.4 ft³']
-          - ['Volume after a dilation by scale factor $k$: $V =$', '$3.4k^3$']
-        fill_cols: 1
         box_w: 1.1
 
   - kind: together
@@ -46,14 +44,17 @@ sections:
         target: LT1
         type: cr
         demand: pwc
-        prompt: 'A company makes a parade balloon that is a dilation of the drum. The balloon is filled with helium.'
+        prompt: 'A company makes a parade balloon that is a dilation of the drum, filled with helium. A dilation by scale factor $k$ multiplies the volume by $k^3$, so $V = V_0k^3$. $V_0$ is your answer to the warm-up.'
         figure: '5.18_graph'
         fig_w: 2.6
         parts:
           - label: a.
-            prompt: 'Solve $V = 3.4k^3$ for $k$.'
-            fill: [['$k =$', '$\sqrt[3]{V \div 3.4}$']]
-            box_w: 1.4
+            prompt: 'Write the equation with your warm-up volume. Then solve it for $k$.'
+            fill:
+              - ['$V =$', '$3.4k^3$']
+              - ['$k =$', '$\sqrt[3]{V \div 3.4}$']
+            fill_cols: 2
+            box_w: 1.3
           - label: b.
             prompt: 'The graph shows your equation. The point (1000, 6.7) is on the graph. What does it mean?'
             frame:
@@ -106,8 +107,8 @@ sections:
         type: cr
         demand: pwc
         prompt:
-          - 'A company''s circular logo has radius 1.25 feet and area about 5 square feet. The logo is dilated to paint on a billboard. The equation $k = \sqrt{A \div 5}$ gives the scale factor $k$ for an area $A$. The graph shows the equation.'
-          - 'The company has enough paint for 240 square feet. They want to use all of it. About what scale factor should they use? What is the radius of the dilated logo?'
+          - 'A company''s circular logo has radius 1.25 feet and area about 5 square feet. The logo is dilated for a billboard. The graph shows $k = \sqrt{A \div 5}$, the scale factor $k$ for an area $A$.'
+          - 'The company has paint for 240 square feet. About what scale factor should they use? What is the radius of the dilated logo?'
         figure: '5.18_logo'
         fig_w: 2.1
         fill:
@@ -162,18 +163,18 @@ practice:
           work: 0.5
           answer: '$V = 125$ cm³; $3 \cdot 125 = 375$'
         - id: pr4
-          prompt: 'A right pyramid has a square base with sides 10 units long. Each segment from the apex to the midpoint of a side of the base is 13 units long. What is the volume of the pyramid? (Lesson 5.15)'
-          choices: ['1,300 cubic units', '1,200 cubic units', '$\frac{1{,}300}{3}$ cubic units', '400 cubic units']
+          prompt: 'A right pyramid has a square base with sides 12 units long. Each segment from the apex to the midpoint of a side of the base is 10 units long. What is the volume of the pyramid? (Lesson 5.15)'
+          choices: ['1,440 cubic units', '1,152 cubic units', '480 cubic units', '384 cubic units']
           choice_cols: 2
           key: D
           distractors:
-            A: 'used 13 as the height and left out the $\frac{1}{3}$'
-            B: 'found the height 12 but left out the $\frac{1}{3}$'
-            C: 'used 13 as the height'
-          answer: 'Height: $\sqrt{13^2 - 5^2} = 12$; $\frac{1}{3}(100)(12) = 400$.'
+            A: 'used 10 as the height and left out the $\frac{1}{3}$'
+            B: 'found the height 8 but left out the $\frac{1}{3}$'
+            C: 'used 10 as the height'
+          answer: 'Height: $\sqrt{10^2 - 6^2} = 8$; $\frac{1}{3}(144)(8) = 384$.'
     - cells:
         - id: pr5
-          prompt: 'Juice container 1 is a cylinder with radius 2.5 cm and height 10.5 cm. Container 2 is a rectangular prism 4 cm by 6 cm by 10.5 cm. Which holds more juice? (Lesson 5.10)'
+          prompt: 'Juice container 1 is a cylinder with radius 2.5 cm and height 10.5 cm. Container 2 is a rectangular prism 4 cm by 6 cm by 10.5 cm. Which holds more juice? (Lesson 5.9)'
           fill:
             - ['Cylinder $\approx$', '206.2 cm³']
             - ['Prism:', '252 cm³']
@@ -181,15 +182,15 @@ practice:
           fill_cols: 1
           box_w: 1.1
         - id: pr6
-          prompt: 'A solid is made of 2 squares and 4 congruent parallelograms that are not rectangles. What is the solid? (Lesson 5.12)'
-          choices: ['cube', 'right rectangular prism', 'right square prism', 'oblique square prism']
+          prompt: 'A solid is made of 2 congruent hexagons and 6 rectangles. What is the solid? (Lesson 5.12)'
+          choices: ['hexagonal pyramid', 'right hexagonal prism', 'oblique hexagonal prism', 'right rectangular prism']
           choice_cols: 2
-          key: D
+          key: B
           distractors:
-            A: 'a cube has 6 squares'
-            B: 'a right prism has rectangle sides'
-            C: 'saw the square bases but missed that the sides lean'
-          answer: 'The bases are squares and the sides lean (parallelograms), so it is oblique.'
+            A: 'a pyramid has 1 base and triangle sides'
+            C: 'an oblique prism has parallelogram sides, not rectangles'
+            D: 'counted the rectangles as the bases'
+          answer: 'Two hexagon bases joined by rectangles: a right hexagonal prism.'
   selected: [['1', '$k \approx 7.1$, 10.6 ft'], ['3', '375 g'], ['5', 'the prism']]
 
 plan: |
@@ -209,7 +210,7 @@ plan: |
   | 22-27 | In-class practice: Problem {num:logo} | Students, on their own |
   | 27-29 | Collect, assign practice | Teacher |
 
-  **Warm-up (3 min).** $\pi \cdot 1^2 \cdot 1.08 \approx 3.4$ ft³. Watch for: radius 2 (the diameter). Second box: "A dilation by $k$ multiplies volume by what?" ($k^3$, from 5.6.)
+  **Warm-up (3 min).** $\pi \cdot 1^2 \cdot 1.08 \approx 3.4$ ft³. Watch for: radius 2 (the diameter). Then ask aloud: "A dilation by $k$ multiplies volume by what?" ($k^3$, from 5.6.) Problem {num:rearrange}a uses both.
 
   **Together (5 min, doc camera).** {ref:rearrange}. Divide by 3.4, then take the cube root: $k = \sqrt[3]{V \div 3.4}$. Check with the graph: put a finger on 1,000 on the volume axis, go up to the curve, then left: about 6.7. Say it in words: "1,000 cubic feet of helium makes a balloon 6.7 times as big in every direction."
 
@@ -226,6 +227,6 @@ plan: |
 guide_notes: |
   **Source changes (Dec 3).** Built from IL Geometry Unit 5 Lesson 18, cut to 30 minutes (requirements.md §4). Warm-up questions 1-2 kept with the width in feet; question 3 (why the real drum differs) cut. Activity 1: the graph is printed (no graphing technology); questions 4-6 are {ref:tanks} and {ref:limit}. Activity 2 (beach ball) is cut from the handout; its setup with new numbers is practice 1. Are You Ready for More? cut. The cool-down is {ref:logo}.
 
-  **Practice.** Practice 1 is new (beach ball from IL Activity 2, 5,000 ft³), since every IL practice problem for this lesson is review. Then IL practice problems 7, 1, 4, 6, 5. Cut IL 2 (repeats 5.16 practice: prism 5 by 5 by 6), IL 3 (cone slant: same move as 5.17 practice 5), IL 8 (slices, 5.2) and IL 9 (same-volume solids, 5.13) to keep one page.
+  **Practice.** Practice 1 is new (beach ball from IL Activity 2, 5,000 ft³), since every IL practice problem for this lesson is review. Then IL practice problems 7, 1, 4, 6, 5; practice 4 (pyramid) and 6 (solid from its faces) use new numbers and a new solid (Dec 3 audit: IL's versions repeat 5.15 and 5.12 practice). Cut IL 2 (repeats 5.16 practice: prism 5 by 5 by 6), IL 3 (cone slant: same move as 5.17 practice 5), IL 8 (slices, 5.2) and IL 9 (same-volume solids, 5.13) to keep one page.
 
   **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept home-language words, graph readings within one grid square, and a sketched curve that starts at (0, 0), passes near (1, 1), (4, 2), (9, 3), and bends.
