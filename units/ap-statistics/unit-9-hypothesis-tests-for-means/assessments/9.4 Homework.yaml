@@ -1,0 +1,75 @@
+# Lesson 9.4 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/9.4 Homework/bank/;
+# the table is the bank's crop, copied to assets/9.4 Homework/. Plan: _temp/specs/9.4 Homework/requirements.md.
+id: '9.4 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 9.4 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2026-Q4, mc-2015P-Q22'
+targets:
+  - id: 9.4-a
+    understand: 'a test for μ1 − μ2 follows the same 5C steps as every test, with a two-sample t statistic'
+    able_to: 'use the 5C method to perform a hypothesis test for a difference in population means, μ1 − μ2'
+    standard: 'AP CED DAT-3'
+  - id: 9.2-b
+    able_to: 'connect a hypothesis test and a confidence interval'
+    standard: 'AP CED UNC-4, DAT-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 9.4-a
+        type: cr
+        demand: pwc
+        minutes: 12
+        scoring: epi
+        source: '2026 AP Statistics FRQ Q4, bank frq-2026-Q4'
+        prompt:
+          - 'A farmer wants to know whether there is a difference in the mean number of oranges that grow on trees fertilized with the current fertilizer, Brand C, or a new fertilizer, Brand N. The farmer randomly assigns 58 trees to be treated with Brand C and 58 trees to be treated with Brand N. The number of oranges from each tree is recorded. The summary statistics by fertilizer brand are shown in the table.'
+          - '**Summary Statistics for the Number of Oranges by Fertilizer Brand**'
+        figure: 'assets/9.4 Homework/2026_Q4-fig1.png'
+        layout: stacked
+        fig_w: 3.6
+        parts:
+          - label: ''
+            prompt: 'At the $\alpha = 0.05$ significance level, do the data provide convincing statistical evidence that the mean number of oranges on trees fertilized with Brand C is different from the mean number of oranges on trees fertilized with Brand N for all trees similar to those in the study?'
+            work: 5.0
+            answer:
+              - 'Classify (Math Medic, not AP-scored): brand of fertilizer (categorical), number of oranges (quantitative); randomized experiment.'
+              - 'Choose: two-sample $t$-test for $\mu_C - \mu_N$, $\alpha = 0.05$. $\mu_C$, $\mu_N$ = the true mean number of oranges on all trees similar to those in the study when fertilized with Brand C and with Brand N. $H_0: \mu_C - \mu_N = 0$, $H_a: \mu_C - \mu_N \ne 0$. Statistic: $\bar{x}_C - \bar{x}_N = 141 - 148 = -7$.'
+              - 'Check: Random: trees were randomly assigned to the brands. Normal/Large Sample: 58 ≥ 30 in both groups, so the sampling distribution of $\bar{x}_C - \bar{x}_N$ is approximately normal.'
+              - 'Calculate: $t = \dfrac{(\bar{x}_C - \bar{x}_N) - 0}{\sqrt{s_C^2/n_C + s_N^2/n_N}} = \dfrac{(141 - 148) - 0}{\sqrt{15^2/58 + 19^2/58}} \approx \dfrac{-7}{3.179} \approx -2.20$, df ≈ 108.2.'
+              - 'p-value $= 2P(t \le -2.20) \approx 0.030$ (df 57: 0.032).'
+              - 'Conclude: Assuming $H_0$ is true, there is a 0.030 probability of getting a difference in sample means of 7 oranges or more in either direction purely by chance. Because 0.030 < 0.05, we reject $H_0$. We have convincing statistical evidence that the mean number of oranges on trees fertilized with Brand C is different from the mean for Brand N, for all trees similar to those in the study.'
+              - 'Full credit needs (3 sections, each E/P/I): test named + $H_0$ equal means and two-sided $H_a$ + context (brands and all trees like these); random assignment + both n > 30 + correct $t$ + a two-sided p-value; p-value compared with α, a decision, and a conclusion about means in context with nondefinitive language. Common errors: a one-sided p-value (0.015); "random sample" instead of random assignment; a matched-pairs test (Section 1 can''t be E); a conclusion about the samples or "proves". Source: 2026 AP Statistics FRQ Q4.'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 9.2-b
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2015 AP Statistics Practice Exam MC Q22, bank mc-2015P-Q22'
+        prompt:
+          - 'A two-sample $t$-test of the hypotheses $H_0: \mu_1 - \mu_2 = 0$ versus $H_a: \mu_1 - \mu_2 > 0$ produces a $p$-value of 0.03. Which of the following must be true?'
+          - 'I. A 90 percent confidence interval for the difference in means will contain the value 0.'
+          - 'II. A 95 percent confidence interval for the difference in means will contain the value 0.'
+          - 'III. A 99 percent confidence interval for the difference in means will contain the value 0.'
+        choices: ['I only', 'III only', 'I and II only', 'II and III only', 'I, II, and III']
+        choice_cols: 5
+        key: D
+        answer:
+          - 'A two-sided interval matches a two-sided test, so double the one-sided p-value: 0.06. Since 0.06 < 0.10, the 90% interval leaves out 0; since 0.06 > 0.05 and 0.06 > 0.01, the 95% and 99% intervals contain 0. Common error: (B), comparing the one-sided 0.03 with 0.05 without doubling it. Source: 2015 AP Statistics Practice Exam MC Q22.'
+        distractors:
+          A: 'doubled to 0.06 but reversed it: thinks rejecting means the interval contains 0'
+          B: 'compared the one-sided 0.03 with 0.10, 0.05 and 0.01 without doubling it'
+          C: 'did not double, and reversed which intervals contain 0'
+          E: 'thinks a one-sided test says nothing about a two-sided interval, so 0 is always in'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). The Lesson 9.4 target is the whole 5C test, so 2026 FRQ Q4 is used whole with no Given lines. It is a new case for the lesson: both handout problems (multivitamin, Starbucks) were one-sided, and this one is two-sided ("is different from"), so the p-value doubles the tail area. The bold table title is the released title line above the table. The optional review (9.2-b, 2015 Practice MC Q22) links the test to confidence intervals for $\mu_1 - \mu_2$, and it needs the same doubling of a one-sided p-value.
+
+  **Scoring notes.** Item 1 is scored in three sections with the College Board E/P/I criteria (hypotheses and test; conditions and mechanics; conclusion). The Math Medic Classify step is not on the AP rubric. Credit any valid method, including the 2-SampTTest output with the inputs shown, the df = 57 p-value (0.032), a pooled test (0.0297), or a 95% interval for $\mu_C - \mu_N$, (−13.3, −0.7), used to judge whether 0 is plausible. Score the statistics, not grammar or spelling.

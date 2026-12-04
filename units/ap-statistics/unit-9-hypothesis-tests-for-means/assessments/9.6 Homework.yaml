@@ -1,0 +1,76 @@
+# Lesson 9.6 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/9.6 Homework/bank/;
+# the table is the bank's crop, copied to assets/9.6 Homework/. Plan: _temp/specs/9.6 Homework/requirements.md.
+id: '9.6 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 9.6 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): mc-2013P-Q21, mc-2019P-Q23'
+targets:
+  - id: 9.6-a
+    understand: 'three questions pick the procedure: means or proportions, how many samples or groups, and interval or test'
+    able_to: 'identify an appropriate inference procedure for a given scenario'
+    standard: 'AP CED Skills 1.E, 1.F'
+  - id: 9.5-b
+    able_to: 'distinguish between one-sample paired data and two-sample data'
+    standard: 'AP CED Skill 1.F'
+
+sections:
+  - kind: plain
+    items:
+      - target: 9.6-a
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2013 AP Statistics Practice Exam MC Q21, bank mc-2013P-Q21'
+        prompt:
+          - 'Dan selected a random sample of 100 students from the 1,200 at his school to investigate preferences for making up school days lost due to emergency closings. The results are shown in the table below.'
+          - 'Dan incorrectly performed a large sample test of the difference in two proportions using $\frac{58}{100}$ and $\frac{42}{100}$ and calculated a $p$-value of 0.02. Consequently, he concluded that there was a significant difference in preference for the two options. Which of the following best describes his error in the analysis of these data?'
+        figure: 'assets/9.6 Homework/2013P_Q21-fig1.png'
+        layout: stacked
+        fig_w: 4.2
+        choices:
+          - 'No statistical test was necessary because 0.58 is clearly larger than 0.42.'
+          - 'The results of the test were invalid because less than 10% of the population was sampled.'
+          - 'Dan performed a two-tailed test and should have performed a one-tailed test.'
+          - 'A one-sample test for a proportion should have been performed because only one sample was used.'
+          - 'More options should have been included, and a chi-square test should have been performed.'
+        key: D
+        answer:
+          - 'One sample of 100 students, one categorical variable (which option each student prefers): the two proportions come from the same students and add to 1, so they are not two independent samples. The right procedure is a one-sample $z$-test for $p$ ($H_0: p = 0.5$), which gives $z = 1.6$ and p ≈ 0.11. Common error: (B), but sampling less than 10% of the population is the condition, not a flaw (100 < 120). Source: 2013 AP Statistics Practice Exam MC Q21.'
+        distractors:
+          A: 'thinks a big-looking difference needs no test'
+          B: 'reads the 10% condition backwards'
+          C: 'blames the alternative instead of the number of samples'
+          E: 'thinks two categories need a chi-square test'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 9.5-b
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2019 AP Statistics Practice Exam MC Q23, bank mc-2019P-Q23'
+        prompt: 'Two high schools have a similar number of students and parking lots of similar size. The safety officers at both schools want to investigate whether there is an average difference in the number of cars parked per day in the student parking lots for the school year. A random sample of 15 school days will be selected. For each selected day, the number of cars parked in the student parking lots will be counted at both schools and the difference will be recorded. Assuming all conditions for inference are met, which of the following is the appropriate test for the investigation?'
+        choices:
+          - 'A two-sample $z$-test for a difference between proportions'
+          - 'A two-sample $t$-test for a difference between means'
+          - 'A matched-pairs $t$-test for a mean difference'
+          - 'A chi-square test of homogeneity'
+          - 'A chi-square test of independence'
+        key: C
+        answer:
+          - 'The number of cars is quantitative (means), and both schools are counted on the same 15 days, so each day gives one difference: one sample of differences, a matched-pairs $t$-test. Common error: (B), treating the two schools as independent samples. Source: 2019 AP Statistics Practice Exam MC Q23.'
+        distractors:
+          A: 'a proportion test for a quantitative count'
+          B: 'missed the pairing by day: two independent samples'
+          D: 'chi-square tests need categorical data'
+          E: 'chi-square tests need categorical data'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). Lesson 9.6 has one target, so the homework is one item plus one optional review. Item 1 (2013 Practice MC Q21) asks the lesson's "how many samples?" question in a case built to fool it: two proportions, but from one sample of 100 students, so the right procedure is a one-sample $z$-test for $p$. The review (2019 Practice MC Q23, 9.5-b) is the means side of the same decision: two schools counted on the same days, so the data are paired. The 9.4 and 9.5 homework already practise the two-sample and paired $t$-tests in full. The table prints under the choices (the builder puts an MC figure after its choices).
+
+  **Scoring notes.** Both items are multiple choice. If students write a reason, look for the three QuickNotes questions: means or proportions, how many samples or groups, interval or test.

@@ -1,0 +1,85 @@
+# Lesson 9.5 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word.
+# No review item (the two targets fill about 15 minutes). Two pages (one sheet): the full paired test needs the front page.
+# Items copied from the AP item bank into _temp/specs/9.5 Homework/bank/; the tables and boxplots are the bank's crops,
+# copied to assets/9.5 Homework/. Plan: _temp/specs/9.5 Homework/requirements.md.
+id: '9.5 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 9.5 homework'
+numbering: auto
+max_pages: 2
+source: 'AP item bank (stats-archive/bank): frq-2023-Q4, frq-2025-Q6 (b)'
+targets:
+  - id: 9.5-a
+    understand: 'paired data give one sample of differences, so the test for μdiff is a one-sample t-test on the differences'
+    able_to: 'use the 5C method to perform a hypothesis test for a population mean difference, μdiff'
+    standard: 'AP CED DAT-3'
+  - id: 9.5-b
+    understand: 'paired data come from one sample (or matched units) measured twice; two-sample data come from two independent samples or groups'
+    able_to: 'distinguish between one-sample paired data and two-sample data'
+    standard: 'AP CED Skill 1.F'
+
+sections:
+  - kind: plain
+    items:
+      - target: 9.5-a
+        type: cr
+        demand: pwc
+        minutes: 12
+        scoring: epi
+        source: '2023 AP Statistics FRQ Q4, bank frq-2023-Q4'
+        prompt:
+          - 'A medical researcher completed a study comparing an omega-3 fatty acids supplement to a placebo in the treatment of irritability in patients with a certain medical condition. Nineteen patients with the medical condition volunteered to participate in the study. The study was conducted using the following weekly schedule.'
+          - '• Week 1: Each patient took a randomly assigned treatment, omega-3 supplement or placebo.'
+          - '• Week 2: The patients did not take either the omega-3 supplement or the placebo. This was necessary to reduce the possibility of any carryover effect from the assigned treatment taken during week 1.'
+          - '• Week 3: Each patient took the treatment, omega-3 supplement or placebo, that they did not take during week 1.'
+          - 'At the end of week 1 and week 3, each patient’s irritability was given a score on a scale of 0 to 10, with 0 representing no irritability and 10 representing the highest level of irritability.'
+          - 'For each patient, the two irritability scores and the difference in their scores (placebo minus omega-3) were recorded. The results are summarized in the table and boxplots.'
+        figure: 'assets/9.5 Homework/2023_Q4-table-boxplots.png'
+        layout: stacked
+        fig_w: 7.1
+        page_break_after: true
+        parts:
+          - label: ''
+            prompt: 'The researcher claims the omega-3 supplement will decrease the mean irritability score of all patients with the medical condition similar to the volunteers who participated in the study. Is there convincing statistical evidence to support the researcher’s claim at a significance level of $\alpha = 0.05$? Complete the appropriate inference procedure to support your answer.'
+            work: 4.0
+            answer:
+              - 'Classify (not AP-scored): difference in irritability score, placebo minus omega-3 (quantitative); randomized experiment.'
+              - 'Choose: paired $t$-test for $\mu_{diff}$, $\alpha = 0.05$. $\mu_{diff}$ = the true mean difference (placebo minus omega-3) in irritability score for all patients similar to the volunteers. $H_0: \mu_{diff} = 0$, $H_a: \mu_{diff} > 0$; $\bar{x}_{diff} = 1.789$.'
+              - 'Check: Random: the treatment order was randomly assigned. Normal: n = 19 < 30, but the boxplot of the differences is roughly symmetric with no outliers.'
+              - 'Calculate: $t = \dfrac{1.789 - 0}{2.485/\sqrt{19}} \approx 3.14$, df = 18, p-value $= P(t \ge 3.14) \approx 0.0028$.'
+              - 'Conclude: Assuming $H_0$ is true, there is a 0.0028 probability of a mean difference of 1.789 or more by chance alone. Because 0.0028 < 0.05, we reject $H_0$: there is convincing evidence that omega-3 lowers the mean irritability score for patients similar to the volunteers.'
+              - 'Full credit needs (3 sections, E/P/I): paired $t$-test + hypotheses about $\mu_{diff}$ in context; random assignment + boxplot of differences + $t$ and p-value; p-value vs α, decision, conclusion in context. Common errors (Chief Reader): difference of means instead of mean difference (two-sample $t \approx 2.26$); “random: check” with no reason; checking Normal with the placebo and omega-3 boxplots instead of the differences; no comparison with α. Source: 2023 AP Statistics FRQ Q4.'
+
+      - target: 9.5-b
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2025 AP Statistics FRQ Q6(b), bank frq-2025-Q6'
+        prompt:
+          - 'Stefan, a psychologist, conducted a study to investigate the effect of time of day on reading comprehension in children. One hundred children volunteered, with their parents’ consent, to participate in the study. Fifty of the children were randomly assigned to read a story at 9 a.m. and then answer 25 questions about it. The remaining 50 children were assigned to read the same story at 3 p.m. and answer the same 25 questions. The reading comprehension for each child was measured by a reading score, which was determined by the number of questions that were answered correctly about the story. Stefan is interested in comparing the mean reading scores for the two times of day. Table 1 shows the results of Stefan’s study.'
+          - '**Table 1: Summary Statistics of Reading Scores**'
+        figure: 'assets/9.5 Homework/2025_Q6-fig1.png'
+        layout: stacked
+        fig_w: 3.4
+        parts:
+          - label: ''
+            prompt: 'Stefan found the conditions for inference were met and conducted a two-sample $t$-test for the difference in two population means. Let $\mu_{AM}$ represent the mean reading score for all children, similar to those in the study, who would read the story at 9 a.m. Let $\mu_{PM}$ represent the mean reading score for all children, similar to those in the study, who would read the story at 3 p.m. Stefan’s hypotheses are as shown.'
+            work: 0
+            no_answer: true
+          - label: ''
+            prompt: '$H_0: \mu_{AM} = \mu_{PM}$        $H_a: \mu_{AM} \ne \mu_{PM}$'
+            work: 0
+            no_answer: true
+          - label: ''
+            prompt: 'Explain why it was appropriate for Stefan to conduct a two-sample $t$-test for the difference in two population means instead of a paired $t$-test for the population mean difference.'
+            work: 1.8
+            answer:
+              - 'The two groups are independent: the 100 children were randomly assigned to the 9 a.m. group or the 3 p.m. group, and each child read the story only once, so no child in one group is matched to a child in the other. A paired test would fit only if the data came in pairs, for example if each child read the story at both times of day, or if matched twins were split between the two times.'
+              - 'Full credit needs (E/P/I): (1) the groups are independent, or not paired in any meaningful way; (2) why: the random assignment of the 100 children to two groups, or a contrast with how the data could have been paired. "Different times" or "different treatments" alone is not enough. Common errors (Chief Reader): no mention of independence or random assignment; giving one pairing example as if it were the only way to pair. Source: 2025 AP Statistics FRQ Q6(b).'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 9.5 target, no review item (about 15 minutes already). Item 1 is 2023 FRQ Q4, whole: a crossover experiment, so each patient gives one difference. It is a new case for the lesson: the handout climate problem was an observational sample with n = 32, and here n = 19, so the Normal check uses the boxplot of the differences, and the Random check is the random order of the treatments. The released table and boxplots sit side by side in one image. Item 2 is 2025 FRQ Q6 cut to part (b): two randomly assigned groups of 50, each child measured once, the reverse case. Part (a) and its p-value sentence, and the Cohen's $d$ parts (c)-(d), are cut. Paired confidence intervals are in the 8.5 homework.
+
+  **Scoring notes.** Item 1 (2023 guideline): three sections, each E/P/I (hypotheses and test; conditions and mechanics; conclusion). The Math Medic Classify step is not on the AP rubric. Credit a paired interval approach, or the T-Test output on the differences with the inputs shown. Item 2 (2025 guideline): E needs both "independent / not paired" and the reason; P for one of the two. Score the statistics, not grammar or spelling.

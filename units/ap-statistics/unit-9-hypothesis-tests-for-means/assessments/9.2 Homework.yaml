@@ -1,0 +1,94 @@
+# Lesson 9.2 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/9.2 Homework/bank/.
+# Plan: _temp/specs/9.2 Homework/requirements.md.
+id: '9.2 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 9.2 homework'
+numbering: auto
+max_pages: 2
+source: 'AP item bank (stats-archive/bank): frq-2009B-Q5 (a), frq-2025-Q5 (c), mc-2019P-Q36'
+targets:
+  - id: 9.2-a
+    understand: 'a test for μ follows the same 5C steps as a test for p, with s in the standard error and a t distribution with n − 1 df'
+    able_to: 'use the 5C method to perform a hypothesis test for μ'
+    standard: 'AP CED DAT-3'
+  - id: 9.2-b
+    understand: 'a two-sided test at level α and a 1 − α confidence interval give the same decision: reject when the null value is not in the interval'
+    able_to: 'connect hypothesis tests and confidence intervals'
+    standard: 'AP CED UNC-4, DAT-3'
+  - id: 9.1-b
+    able_to: 'interpret a p-value and make a conclusion for a hypothesis test for μ'
+    standard: 'AP CED DAT-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 9.2-a
+        type: cr
+        demand: pwc
+        minutes: 8
+        scoring: epi
+        source: '2009 AP Statistics Form B FRQ Q5(a), bank frq-2009B-Q5'
+        prompt:
+          - 'A bottle-filling machine is set to dispense 12.1 fluid ounces into juice bottles. To ensure that the machine is filling accurately, every hour a worker randomly selects four bottles filled by the machine during the past hour and measures the contents. If there is convincing evidence that the mean amount of juice dispensed is different from 12.1 ounces or if there is convincing evidence that the standard deviation is greater than 0.05 ounce, the machine is shut down for recalibration. It can be assumed that the amount of juice that is dispensed into bottles is normally distributed.'
+          - 'During one hour, the mean number of fluid ounces of four randomly selected bottles was 12.05 and the standard deviation was 0.085 ounce.'
+          - 'Perform a test of significance to determine whether the mean amount of juice dispensed is different from 12.1 fluid ounces. Assume the conditions for inference are met.'
+        work: 4.8
+        page_break_after: true
+        answer:
+          - 'Choose: one-sample t-test for $\mu$, $\alpha = 0.05$. $\mu$ = true mean amount (fl oz) dispensed into all bottles filled in the past hour; $\bar{x} = 12.05$.'
+          - '$H_0: \mu = 12.1$, $H_a: \mu \neq 12.1$.'
+          - 'Check: given (random sample of bottles; amounts normally distributed).'
+          - 'Calculate: $t = \dfrac{\bar{x} - \mu_0}{s/\sqrt{n}} = \dfrac{12.05 - 12.1}{0.085/\sqrt{4}} = \dfrac{-0.05}{0.0425} \approx -1.176$, df = 3.'
+          - 'p-value $= 2P(t_3 \le -1.176) \approx 0.324$.'
+          - 'Conclude: Assuming $\mu = 12.1$, there is a 0.324 probability of a sample mean 0.05 oz or more from 12.1 purely by chance. Because 0.324 > 0.05, we fail to reject $H_0$. We do not have convincing evidence that the mean amount of juice dispensed is different from 12.1 fluid ounces.'
+          - 'Full credit needs (3 sections, E/I): hypotheses about $\mu$ with "≠"; the test named (or the formula) with t, df = 3 and a two-sided p-value; a conclusion in context linked to the p-value. Common errors: a z-test or df = 4, $\bar{x}$ in the hypotheses, "accept $H_0$". Source: 2009 Form B FRQ Q5(a).'
+
+      - target: 9.2-b
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2025 AP Statistics FRQ Q5(c), bank frq-2025-Q5; hypotheses from part (b)(i) of the 2025 scoring guideline'
+        prompt:
+          - 'According to a 2017 national survey in Country B, the mean number of bedrooms in newly built houses was 2.9. Rodney, a researcher, believes the mean number of bedrooms in newly built houses in the country was different in 2024 than it was in 2017. To investigate his belief, he took a large random sample of newly built houses in Country B in 2024 and recorded the number of bedrooms in each house.'
+          - 'Given: Rodney will use a one-sample $t$-test for a population mean to test his belief. His hypotheses are $H_0: \mu = 2.9$ and $H_a: \mu \neq 2.9$, where $\mu$ is the population mean number of bedrooms in newly built houses in Country B in 2024.'
+          - 'A different researcher, Keisha, suggests using a confidence interval to investigate whether the mean number of bedrooms in newly built houses in 2024 in Country B was different from 2.9.'
+          - 'Assume the conditions for inference have been met. Using Rodney’s data, Keisha calculated a one-sample 97 percent confidence interval to estimate the population mean as (3.01, 3.19). Based on the confidence interval, what conclusion can be made for Rodney’s hypothesis test above at $\alpha = 0.03$? Justify your answer.'
+        work: 1.6
+        answer:
+          - 'Reject $H_0$: a 97% interval matches a two-sided test at $\alpha = 0.03$, and 2.9 is not in (3.01, 3.19). There is convincing evidence that the population mean number of bedrooms in newly built houses in Country B in 2024 is different from 2.9.'
+          - 'Full credit needs: a conclusion about $H_a$ (non-definitive) and the reason, 2.9 is not in the interval; one of the two is P. Common errors: only interpreting the interval; "the mean is 3.1". Source: 2025 FRQ Q5(c).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 9.1-b
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2019 AP Statistics Practice Exam MC Q36, bank mc-2019P-Q36'
+        prompt:
+          - 'A researcher conducted a $t$-test of the hypotheses $H_0: \mu = 38$ versus $H_a: \mu \neq 38$.'
+          - 'The sample mean was 35 and the $p$-value for the test was 0.0627. What would the $p$-value have been if the researcher had used $H_a: \mu < 38$ as the alternative hypothesis?'
+        choices:
+          - '$1 - 0.0627$'
+          - '$1 - 2(0.0627)$'
+          - '$1 - \left(\frac{1}{2}\right)(0.0627)$'
+          - '$2(0.0627)$'
+          - '$\frac{1}{2}(0.0627)$'
+        choice_cols: 5
+        key: E
+        answer:
+          - '$\bar{x} = 35 < 38$, so the left tail only: half of 0.0627. Source: 2019 Practice Exam MC Q36.'
+        distractors:
+          A: 'subtracted from 1: the chance of a result less extreme'
+          B: 'doubled and subtracted from 1'
+          C: 'halved, then took the wrong tail'
+          D: 'doubled instead of halved'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 9.2 target, plus one optional review item (9.1-b). Item 1 is 2009 Form B FRQ Q5 cut to part (a), the only released College Board one-sample t test for a mean in the bank; part (b) (a simulation about the standard deviation) is cut, and the stem stays word for word. The stem says to assume the conditions are met, so the Check step is one line. New for the lesson: $n = 4$ (df = 3) from a population stated to be normal, and a fail-to-reject result. Item 2 is 2025 FRQ Q5 cut to part (c): the stem's first paragraph and part (c) word for word; the bedroom table and its lead-in sentence are cut (they serve only part (a)); part (b)(i)'s hypotheses print as a Given line, and "in part B" reads "above". The 97% / $\alpha = 0.03$ pairing is new (the handout used 90, 95, 99%). The review is the one-sided p-value from a two-sided one, the other half of "the connection needs a two-sided test".
+
+  **Scoring notes.** Items 1 and 2 use the College Board E/P/I criteria (the "Full credit needs:" line is E). On item 1, credit the T-Test calculator output with the inputs shown, any standard $\alpha$ with a matching decision, and a Classify line (variable: amount of juice, quantitative; random sample of bottles), which Math Medic asks for but AP does not score. Credit any valid method. Score the statistics, not grammar or spelling.

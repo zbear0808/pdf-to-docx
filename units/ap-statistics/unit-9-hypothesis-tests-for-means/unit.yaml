@@ -1,0 +1,12 @@
+# AP Statistics Unit 9: Hypothesis Tests for Means (Math Medic 26 AP Stats, Period 5)
+course: AP Statistics
+unit: 9
+unit_title: Hypothesis Tests for Means
+period: "Period 5"
+budget:
+  minutes: 40          # lesson-scope: every lesson fits a 40-minute period (homework is about 15)
+  handout_pages: 3
+  practice_pages: 2
+lessons: []            # Math Medic handouts are used as written (mathmedic-extractor export)
+assessments: [assessments/*.yaml]   # homework keys, quizzes, tests, reviews (one YAML per form)
+figures: figures       # per-document sources in figures/<stem>.py

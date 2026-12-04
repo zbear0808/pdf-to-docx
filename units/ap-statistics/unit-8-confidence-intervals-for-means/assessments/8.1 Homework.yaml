@@ -1,0 +1,97 @@
+# Lesson 8.1 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/8.1 Homework/bank/.
+# Plan: _temp/specs/8.1 Homework/requirements.md.
+id: '8.1 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 8.1 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): mc-2002MC-Q33, mc-2015MC-Q25, mc-2014P-Q25'
+targets:
+  - id: 8.1-a
+    understand: 'using s in place of an unknown σ adds variability, so a t distribution with df = n − 1 replaces the standard normal'
+    able_to: 'explain why the t-distribution is used instead of the standard normal distribution when the population standard deviation is unknown'
+    standard: 'AP CED UNC-4'
+  - id: 8.1-b
+    understand: 'a one-sample t interval is x̄ ± t*(s/√n), with t* from df = n − 1'
+    able_to: 'understand the specific formula for calculating a confidence interval for a mean'
+    standard: 'AP CED UNC-4'
+  - id: 6.2-a
+    able_to: 'interpret a confidence level in context'
+    standard: 'AP CED UNC-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 8.1-a
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2002 AP Statistics released MC Q33, bank mc-2002MC-Q33'
+        prompt: 'An engineer for the Allied Steel Company has the responsibility of estimating the mean carbon content of a particular day’s steel output, using a random sample of 15 rods from that day’s output. The actual population distribution of carbon content is not known to be normal, but graphic displays of the engineer’s sample results indicate that the assumption of normality is not unreasonable. The process is newly developed, and there are no historical data on the variability of the process. In estimating this day’s mean carbon content, the primary reason the engineer should use a $t$-confidence interval rather than a $z$-confidence interval is because the engineer'
+        choices:
+          - 'is estimating the population mean using the sample mean'
+          - 'is using the sample variance as an estimate of the population variance'
+          - 'is using data, rather than theory, to judge that the carbon content is normal'
+          - 'is using data from a specific day only'
+          - 'has a small sample, and a $z$-confidence interval should never be used with a small sample'
+        key: B
+        answer:
+          - '$\sigma$ is unknown (no historical data), so $s$ estimates it; that extra variability is why we use $t$. Common error: (E). Source: 2002 released MC Q33.'
+        distractors:
+          A: 'every interval uses a statistic to estimate a parameter, z or t'
+          C: 'checking normality with data is standard; it does not decide z vs t'
+          D: 'one day is the population of interest; unrelated to z vs t'
+          E: 'thinks small n is the reason; the reason is that σ is unknown'
+
+      - target: 8.1-b
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2015 AP Statistics released MC Q25, bank mc-2015MC-Q25'
+        prompt: 'A recent survey randomly sampled 25 high school students. One question asked “How many times per day do you access a social media site such as Facebook, Instagram, etc.?” The average number of times reported in the sample was 5.6 with a sample standard deviation of 2.6. A 90% confidence interval for the population mean number of times per day high school students visit social media sites is'
+        choices:
+          - '$5.6 \pm 1.96\left(\frac{2.6}{\sqrt{25}}\right)$'
+          - '$5.6 \pm 1.645\left(\frac{2.6}{\sqrt{24}}\right)$'
+          - '$5.6 \pm 1.711\left(\frac{2.6}{\sqrt{24}}\right)$'
+          - '$5.6 \pm 1.711\left(\frac{2.6}{\sqrt{25}}\right)$'
+          - '$5.6 \pm 2.064\left(\frac{2.6}{\sqrt{25}}\right)$'
+        choice_cols: 3
+        key: D
+        answer:
+          - '$t^*$ for 90%, df 24 = 1.711; the standard error uses $\sqrt{25}$. Common error: (C), df in the SE. Source: 2015 released MC Q25.'
+        distractors:
+          A: '$z^*$ for 95%, not $t^*$ for 90%'
+          B: '$z^*$ instead of $t^*$, and √(n − 1) in the standard error'
+          C: 'right $t^*$, but √(n − 1) in the standard error'
+          E: '$t^*$ for 95% (df 24), not 90%'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 6.2-a
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2014 AP Statistics Practice Exam MC Q25, bank mc-2014P-Q25'
+        prompt: 'A researcher constructed a 95 percent confidence interval for the mean number of alfalfa weevils on an alfalfa plant within a field. Based on 80 randomly selected alfalfa plants, the researcher found an average of 2.5 alfalfa weevils per plant and computed the 95 percent confidence interval to be 1.50 to 3.50. Which of the following statements is a correct interpretation of the 95 percent confidence level?'
+        choices:
+          - 'Approximately 95 percent of alfalfa fields sampled will have an average of 1.50 to 3.50 alfalfa weevils per plant, but nothing can be said about the sample mean number of alfalfa weevils for this or any other field.'
+          - 'Approximately 95 percent of alfalfa fields sampled will have an average of 1.50 to 3.50 alfalfa weevils per plant. The sample mean for this field was 2.50 alfalfa weevils per plant, but the sample means for other fields may be different.'
+          - 'If we repeatedly sampled this field, taking samples of 80 plants and constructing 95% confidence intervals, then, approximately 95 percent of these intervals would include 2.5, the mean for the sample described above.'
+          - 'If we repeatedly sampled this field, taking samples of 80 plants and constructing 95% confidence intervals, then, approximately 95 percent of these intervals would include the population mean number of alfalfa weevils on an alfalfa plant in this field.'
+          - 'If we repeatedly sampled this field, taking samples of 80 plants and constructing 95% confidence intervals, then, approximately 95 percent of these intervals would include the sample mean for that sample.'
+        key: D
+        answer:
+          - 'About 95% of intervals from repeated samples capture $\mu$. Common error: (C) or (E), a sample mean. Source: 2014 Practice Exam MC Q25.'
+        distractors:
+          A: 'applies the interval to other fields and to individual field averages'
+          B: 'same as A; the interval is about this field’s population mean'
+          C: '2.5 is the sample mean, not the parameter'
+          E: 'every interval contains its own sample mean (100%, not 95%)'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 8.1 target, plus one optional review item (6.2-a). Item 1 (2002 MC Q33) is LT1: the reason for $t$ is the estimated $\sigma$, and its distractor (E) is the "small sample" belief. Item 2 (2015 MC Q25) is LT2: every distractor is a formula error ($z^*$, $\sqrt{n-1}$, the 95% $t^*$). It reverses the handout CYU 2 (build the formula from the setting instead of reading one). The review is the meaning of "95% confidence" for a mean, the idea behind the barley simulation. Students need $t^* = 1.711$ for item 2: Desmos or invT.
+
+  **Scoring notes.** Selected response: one point each. Ask students who pick (E) on item 1 or (C) on item 2 what $\sigma$ and df do in the formula.

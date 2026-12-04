@@ -1,0 +1,69 @@
+# Lesson 8.3 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/8.3 Homework/bank/.
+# Plan: _temp/specs/8.3 Homework/requirements.md.
+id: '8.3 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 8.3 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2013-Q1 (b), mc-2012P-Q18'
+targets:
+  - id: 8.3-a
+    understand: 'a complete interval for μ names the procedure, checks the conditions (with the graph when n < 30), calculates x̄ ± t*(s/√n), and concludes in context'
+    able_to: 'use the 5C method to construct and interpret a confidence interval for μ'
+    standard: 'AP CED UNC-4'
+  - id: 8.2-a
+    able_to: 'check conditions for calculating a confidence interval for a population mean, μ'
+    standard: 'AP CED UNC-4'
+
+sections:
+  - kind: plain
+    items:
+      - target: 8.3-a
+        type: cr
+        demand: pwc
+        minutes: 9
+        scoring: epi
+        source: '2013 AP Statistics FRQ Q1(b), bank frq-2013-Q1'
+        prompt:
+          - 'An environmental group conducted a study to determine whether crows in a certain region were ingesting food containing unhealthy levels of lead. A biologist classified lead levels greater than 6.0 parts per million (ppm) as unhealthy. The lead levels of a random sample of 23 crows in the region were measured and recorded. The data are shown in the stemplot below.'
+          - 'The mean lead level of the 23 crows in the sample was 4.90 ppm and the standard deviation was 1.12 ppm. Construct and interpret a 95 percent confidence interval for the mean lead level of crows in the region.'
+        figure: 'assets/8.3 Homework/2013_Q1-fig1.png'
+        fig_w: 1.5
+        work: 4.2
+        answer:
+          - 'Classify: one quantitative variable (lead level), one random sample, observational study. Choose: one-sample $t$-interval for $\mu$, the mean lead level of all crows in the region, 95% confidence.'
+          - 'Check: Random: a random sample of 23 crows. 10%: 23 is less than 10% of all crows in the region. Normal: $n = 23 < 30$, but the stemplot shows no strong skew and no outliers.'
+          - 'Calculate: df = 22, $t^* = 2.074$, so $4.90 \pm 2.074\left(\frac{1.12}{\sqrt{23}}\right) = 4.90 \pm 0.484$, or (4.416, 5.384) ppm.'
+          - 'Conclude: We are 95% confident that the interval from 4.416 to 5.384 ppm captures the mean lead level of all crows in the region.'
+          - 'Full credit needs: (1) $t$-interval for a mean (name or formula) + random sample + normality from the stemplot; (2) the correct interval; (3) interpretation with a mean, the population of crows, 95% confidence, and context (lead, ppm). Common errors: a $z$-interval (4.442, 5.358) earns at most P on the interval; "n ≥ 30" or no look at the plot; interpreting for individual crows. Source: 2013 FRQ Q1(b).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 8.2-a
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2012 AP Statistics Practice Exam MC Q18, bank mc-2012P-Q18'
+        prompt: 'When using a one-sample $t$-procedure to construct a confidence interval for the mean of a finite population, a condition is that the population size be at least 10 times the sample size. The reason for the condition is to ensure that'
+        choices:
+          - 'the sample size is large enough'
+          - 'the central limit theorem is applicable for the sample mean'
+          - 'the sample standard deviation is a good approximation of the population standard deviation'
+          - 'the degree of dependence among observations is negligible'
+          - 'the sampling method is not biased'
+        key: D
+        answer:
+          - 'Sampling without replacement makes observations dependent; under 10% of the population, that dependence is negligible. Common error: (A) or (B). Source: 2012 Practice Exam MC Q18.'
+        distractors:
+          A: 'confuses the 10% condition with the large-sample condition'
+          B: 'the CLT is the Normal/Large Sample condition'
+          C: 'how well s estimates σ is why we use t, not the 10% condition'
+          E: 'bias is about the sampling method (the Random condition)'
+
+guide_notes: |
+  **Source decisions.** Released College Board item, word for word (teacher: "it's ok to use word for word problems."). Lesson 8.3 has one target, the full 5C interval, so item 1 is 2013 FRQ Q1 cut to part (b) with nothing given; part (a) (the proportion over 6.0 ppm) is off target. The stem and stemplot print because the normality check needs the plot (n = 23). The stemplot is the bank's crop with the released title "Lead Levels" added above it. The key follows the Math Medic 5C steps. The optional review (2012 Practice MC Q18) is the "so what?" of the 10% condition, which the 2013 guideline doesn't score.
+
+  **Scoring notes.** Item 1 is scored in three sections, E/P/I (2013 guideline sections 2-4; section 1 was part (a)): procedure + both conditions; the interval; the interpretation (mean, population, 95%, context). E = 1 point, P = ½ point. Raw-data calculator output (4.411, 5.380) is also E. Credit any valid method, including calculator output with the procedure named and conditions checked. Score the statistics, not grammar or spelling.

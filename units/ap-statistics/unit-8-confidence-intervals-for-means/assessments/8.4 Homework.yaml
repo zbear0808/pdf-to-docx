@@ -1,0 +1,82 @@
+# Lesson 8.4 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/8.4 Homework/bank/.
+# Plan: _temp/specs/8.4 Homework/requirements.md.
+id: '8.4 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 8.4 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2009-Q4 (a)-(b), mc-2007MC-Q25'
+targets:
+  - id: 8.4-a
+    understand: 'an interval for μ1 − μ2 follows the 5C steps, with two independent random samples (or groups) and the Normal/Large Sample check for each'
+    able_to: 'use the 5C method to construct and interpret a confidence interval for a difference in means, μ1 − μ2'
+    standard: 'AP CED UNC-4'
+  - id: 8.4-b
+    understand: 'an interval that contains 0 is not convincing evidence of a difference; an interval of all positive or all negative values is'
+    able_to: 'use a confidence interval for μ1 − μ2 to evaluate a claim'
+    standard: 'AP CED UNC-4'
+  - id: 8.1-a
+    able_to: 'explain why the t-distribution is used instead of the standard normal distribution when the population standard deviation is unknown'
+    standard: 'AP CED UNC-4'
+
+sections:
+  - kind: plain
+    items:
+      - target: 8.4-a
+        type: cr
+        demand: pwc
+        minutes: 10
+        scoring: epi
+        source: '2009 AP Statistics FRQ Q4, bank frq-2009-Q4'
+        prompt:
+          - 'One of the two fire stations in a certain town responds to calls in the northern half of the town, and the other fire station responds to calls in the southern half of the town. One of the town council members believes that the two fire stations have different mean response times. Response time is measured by the difference between the time an emergency call comes into the fire station and the time the first fire truck arrives at the scene of the fire.'
+          - 'Data were collected to investigate whether the council member’s belief is correct. A random sample of 50 calls selected from the northern fire station had a mean response time of 4.3 minutes with a standard deviation of 3.7 minutes. A random sample of 50 calls selected from the southern fire station had a mean response time of 5.3 minutes with a standard deviation of 3.2 minutes.'
+        parts:
+          - label: a.
+            target: 8.4-a
+            prompt: 'Construct and interpret a 95 percent confidence interval for the difference in mean response times between the two fire stations.'
+            work: 3.6
+            answer:
+              - 'Classify/choose: station (categorical) and response time (quantitative); two independent random samples (observational). Two-sample t-interval for $\mu_N - \mu_S$, the difference in mean response times of all calls (northern − southern), 95% confidence.'
+              - 'Check: Random: independent random samples of 50 calls from each station. 10%: 50 is less than 10% of all calls for each station. Normal/Large Sample: $n_N = 50 \geq 30$ and $n_S = 50 \geq 30$, so by the CLT the sampling distribution of $\bar{x}_N - \bar{x}_S$ is approximately normal.'
+              - 'Calculate: $(4.3 - 5.3) \pm 1.985\sqrt{\frac{3.7^2}{50} + \frac{3.2^2}{50}} = -1.0 \pm 1.373$, or (−2.37, 0.37) minutes (df = 96).'
+              - 'Conclude: We are 95% confident that the interval from −2.37 to 0.37 minutes captures the true difference in mean response times (northern − southern).'
+              - 'Full credit needs (a): a t-interval for a difference in means, by name or formula, with the sample sizes checked by a number (30) or the CLT; a correct interval (df 96, 49 or 40 are all E: about ±1.37 to ±1.40); an interpretation of the interval (not the confidence level) as a difference in mean response times. Common error: a z-interval (I).'
+          - label: b.
+            target: 8.4-b
+            prompt: 'Does the confidence interval in part (a) support the council member’s belief that the two fire stations have different mean response times? Explain.'
+            work: 1.0
+            answer:
+              - 'No. The interval contains 0, so 0 (no difference) is plausible: no convincing evidence that the mean response times differ. (It does not show they are equal.)'
+              - 'Full credit needs (b): the conclusion in context, because 0 is in the interval. Common error: saying the council member is wrong or the means are equal (P). Source: 2009 FRQ Q4(a)-(b).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 8.1-a
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2007 AP Statistics released MC Q25, bank mc-2007MC-Q25'
+        prompt: 'When performing a test of significance about a population mean, a $t$-distribution, instead of a normal distribution, is often utilized. Which of the following is the most appropriate explanation for this?'
+        choices:
+          - 'The sample size is not large enough to assume that the population distribution is normal.'
+          - 'The sample does not follow a normal distribution.'
+          - 'There is an increase in the variability of the test statistic due to estimation of the population standard deviation.'
+          - 'The sample standard deviation is unknown.'
+          - 'The population standard deviation is too large.'
+        key: C
+        answer:
+          - 'σ is unknown, so s takes its place; that adds variability, and the statistic follows a t-distribution (heavier tails). Source: 2007 released MC Q25.'
+        distractors:
+          A: 'mixes up the shape of the population with the reason for t'
+          B: 'the shape of the sample is a condition, not the reason for t'
+          D: 's is computed from the sample, so it is known; σ is the unknown one'
+          E: 'the size of σ does not matter'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). Item 1 is 2009 FRQ Q4, both parts: (a) is the full 5C interval for $\mu_1 - \mu_2$ (8.4-a), and (b) uses that interval to judge the claim (8.4-b). Nothing is given: every C is the target, and the stem already gives the summary statistics. The interval contains 0, the (−, +) case from today's QuickNotes; both handout intervals were all positive or all negative. The optional review (8.1-a) is why $t^*$ and not $z^*$: the 2009 guideline scores a z-interval as I.
+
+  **Scoring notes.** Item 1 is scored in four sections with the College Board E/P/I criteria: (a) procedure and conditions, mechanics, interpretation; (b) the conclusion. Any df from 40 to 96 (or pooled, 98) is E. The interpretation for (a) can appear in (b). The Math Medic Classify step is not on the AP rubric. Credit any valid method, including 2-SampTInt output with the procedure named and conditions checked. Score the statistics, not grammar or spelling.

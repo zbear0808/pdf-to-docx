@@ -1,0 +1,90 @@
+# Lesson 9.1 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/9.1 Homework/bank/.
+# Plan: _temp/specs/9.1 Homework/requirements.md.
+id: '9.1 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 9.1 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2009-Q6 (a), frq-2023-Q6 (b-ii), mc-2019P-Q29'
+targets:
+  - id: 9.1-a
+    understand: 'the hypotheses are about the population mean μ, and the alternative comes from the claim being tested'
+    able_to: 'write hypotheses for a hypothesis test for a population mean, μ'
+    standard: 'AP CED DAT-3'
+  - id: 9.1-b
+    understand: 'the p-value is the probability, assuming H0 is true, of a sample mean as extreme as the one observed purely by chance'
+    able_to: 'interpret a p-value and make a conclusion for a hypothesis test for μ'
+    standard: 'AP CED DAT-3'
+  - id: 7.6-a
+    able_to: 'identify and describe Type I and Type II errors'
+    standard: 'AP CED UNC-5'
+
+sections:
+  - kind: plain
+    items:
+      - target: 9.1-a
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2009 AP Statistics FRQ Q6(a), bank frq-2009-Q6'
+        prompt:
+          - 'A consumer organization was concerned that an automobile manufacturer was misleading customers by overstating the average fuel efficiency (measured in miles per gallon, or mpg) of a particular car model. The model was advertised to get 27 mpg. To investigate, researchers selected a random sample of 10 cars of that model. Each car was then randomly assigned a different driver. Each car was driven for 5,000 miles, and the total fuel consumption was used to compute mpg for that car.'
+          - 'Define the parameter of interest and state the null and alternative hypotheses the consumer organization is interested in testing.'
+        work: 1.2
+        answer:
+          - '$\mu$ = the true mean fuel efficiency (mpg) of all cars of this model. $H_0: \mu = 27$ and $H_a: \mu < 27$.'
+          - 'Full credit needs: $\mu$ defined as the population mean mpg for this model, and hypotheses with a lower-tailed alternative ("overstating" means the true mean is below 27); one of the two is P. Common errors: a two-sided alternative, or $\bar{x}$ in the hypotheses. Source: 2009 FRQ Q6(a).'
+
+      - target: 9.1-b
+        type: cr
+        demand: pwc
+        minutes: 3
+        scoring: epi
+        source: '2023 AP Statistics FRQ Q6(b)(ii), bank frq-2023-Q6; the (b)(i) probability from the 2023 scoring guideline'
+        prompt:
+          - 'A jewelry company uses a machine to apply a coating of gold on a certain style of necklace. The amount of gold applied to a necklace is approximately normally distributed. When the machine is working properly, the amount of gold applied to a necklace has a mean of 300 milligrams (mg) and standard deviation of 5 mg.'
+          - 'The jewelry company wants to make sure the machine is working properly. Each day, Cleo, a statistician at the jewelry company, will take a random sample of the necklaces produced that day. Each selected necklace will be melted down and the amount of the gold applied to that necklace will be determined. Because a necklace must be destroyed to determine the amount of gold that was applied, Cleo will use random samples of size $n = 2$ necklaces.'
+          - 'Cleo starts by considering the mean amount of gold being applied to the necklaces. After Cleo takes a random sample of $n = 2$ necklaces, she computes the sample mean amount of gold applied to the two necklaces.'
+          - 'Given: If the machine is working properly, the probability that the sample mean amount of gold applied to a random sample of $n = 2$ necklaces will be greater than 303 mg is about 0.198.'
+          - 'Suppose Cleo took a random sample of $n = 2$ necklaces that resulted in a sample mean amount of gold applied of 303 mg. Would that result indicate that the population mean amount of gold being applied by the machine is different from 300 mg? Justify your answer without performing an inference procedure.'
+        work: 1.3
+        answer:
+          - '**No.** If the machine works properly ($\mu = 300$), the probability of a sample mean at least 3 mg from 300 (either way) purely by chance is about $2(0.198) = 0.396$.'
+          - 'That is large, so 303 mg is not unusual: no convincing evidence that the population mean differs from 300 mg.'
+          - 'Full credit needs: "no", justified by the probability (0.198 or 0.396), not by the sample size; doubling is not required. Common errors: running a test anyway, or saying $n = 2$ is too small for the CLT. Source: 2023 FRQ Q6(b)(ii).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 7.6-a
+        type: sr
+        demand: pwoc
+        minutes: 1
+        source: '2019 AP Statistics Practice Exam MC Q29, bank mc-2019P-Q29'
+        prompt:
+          - 'A statistical test involves the following null and alternative hypotheses.'
+          - '$H_0: \mu = 64$'
+          - '$H_a: \mu > 64$'
+          - 'Which of the following describes a Type II error?'
+        choices:
+          - 'Failing to reject the null hypothesis when the population mean is 64'
+          - 'Failing to reject the null hypothesis when the population mean is greater than 64'
+          - 'Rejecting the null hypothesis when the population mean is 64'
+          - 'Rejecting the null hypothesis when the population mean is greater than 64'
+          - 'Failing to reject the null hypothesis when the p-value is less than the significance level'
+        key: B
+        answer:
+          - 'Type II: fail to reject $H_0$ when $H_a$ is true ($\mu > 64$). Source: 2019 Practice Exam MC Q29.'
+        distractors:
+          A: 'a correct decision ($H_0$ is true)'
+          C: 'a Type I error'
+          D: 'a correct decision ($H_a$ is true)'
+          E: 'a wrong use of the decision rule, not a Type I or II error'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 9.1 target, plus one optional review item (7.6-a). Item 1 is 2009 FRQ Q6 cut to part (a); parts (b)-(d) (skewness statistics) are cut. It is a "<" alternative, where the handout's was ">". Item 2 is 2023 FRQ Q6 cut to part (b)(ii): the stem and the (b) setup print word for word, and the (b)(i) answer (0.198, from the scoring guideline) prints as a Given line, because that sampling-distribution calculation is a Unit 5 skill. The student does the 9.1 step: judge the observed mean against the chance it happens when $H_0$ is true, with no inference procedure (the 9.1 simulation logic). It is two-sided and not convincing, a new case. The review is the Type II error with $\mu$ hypotheses.
+
+  **Scoring notes.** Items 1 and 2 use the College Board E/P/I criteria (the "Full credit needs:" line is E). On item 2, a p-value-style sentence ("assuming the machine works properly, there is a 0.396 probability of a sample mean at least 3 mg from 300 by chance") is the interpretation from the 9.1 QuickNotes and earns full credit. Credit any valid wording. Score the statistics, not grammar or spelling.

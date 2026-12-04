@@ -213,6 +213,15 @@ def latex_to_omml_inner(s, size, bar=False):
             if inner.strip() in (r"\circ", "°"):
                 buf.append("°")
             else:
+                flush_needed = not buf
+                if flush_needed and out and out[-1].startswith("<m:sSub><m:e>") and out[-1].endswith("</m:sub></m:sSub>"):
+                    # s_C^2: subscript then superscript on the same base -> one sSubSup
+                    sub = out.pop()
+                    e = sub[len("<m:sSub><m:e>"):sub.index("</m:e><m:sub>")]
+                    sb = sub[sub.index("<m:sub>") + len("<m:sub>"):-len("</m:sub></m:sSub>")]
+                    out.append(f"<m:sSubSup><m:e>{e}</m:e><m:sub>{sb}</m:sub>"
+                               f"<m:sup>{latex_to_omml_inner(inner, size)}</m:sup></m:sSubSup>")
+                    continue
                 base = _base_xml(buf, out, size, flush)
                 out.append(f'<m:sSup><m:e>{base}</m:e>'
                            f'<m:sup>{latex_to_omml_inner(inner, size)}</m:sup></m:sSup>')

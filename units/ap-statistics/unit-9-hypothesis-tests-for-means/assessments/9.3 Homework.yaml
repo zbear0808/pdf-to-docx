@@ -1,0 +1,91 @@
+# Lesson 9.3 homework (AP Statistics, Period 5). lesson-style §5b: one item per target, released items word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/9.3 Homework/bank/; the dotplots
+# are the bank crop, copied to assets/9.3 Homework/. Part (a) is an original prompt on the released stem (no released
+# part asks for μ1 − μ2 hypotheses). Plan: _temp/specs/9.3 Homework/requirements.md.
+id: '9.3 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 9.3 homework'
+numbering: auto
+max_pages: 1
+source: 'AP item bank (stats-archive/bank): frq-2013P-Q1 (b) + an original part (a) on its stem, mc-2007MC-Q27'
+targets:
+  - id: 9.3-a
+    understand: 'the hypotheses compare two population means, with the order of subtraction defined'
+    able_to: 'write hypotheses for a hypothesis test for μ1 − μ2'
+    standard: 'AP CED DAT-3'
+  - id: 9.3-b
+    understand: 'the conditions decide whether the t procedure and its conclusion can be trusted'
+    able_to: 'check conditions for a hypothesis test for μ1 − μ2'
+    standard: 'AP CED VAR-7'
+  - id: 9.2-b
+    able_to: 'connect hypothesis tests and confidence intervals'
+    standard: 'AP CED UNC-4, DAT-3'
+
+sections:
+  - kind: plain
+    items:
+      - minutes: 7
+        source: '2013 AP Statistics Practice Exam FRQ Q1, bank frq-2013P-Q1: stem and part (b); part (a) original'
+        prompt:
+          - 'A hospital administrator noticed that the first nonemergency surgery scheduled each day often started late. If the first scheduled surgery got delayed, then all of the other surgeries scheduled for that day also got delayed. For three weeks (a total of 15 days) the administrator recorded how many minutes past the scheduled time the first surgery began each weekday. The data are shown in the table below.'
+          - '**Minutes Past Scheduled Starting Time:** 25   45   73   50   81   40   56   40   45   14   30   63   50   39   45'
+          - 'The administrator sent a memo to the hospital’s entire surgical staff to ask that everyone work to reduce the delay in the starting time for the first nonemergency surgery each day. The administrator recorded how many minutes past the scheduled starting time the first scheduled surgery began each weekday for the three weeks after the memo was sent out. The data are shown in the table below. A negative number in the table indicates that the surgery started earlier than the scheduled time.'
+          - '**Minutes Past Scheduled Starting Time After the Memo Was Sent Out:** 64   43   20   −28   15   45   72   82   25   50   62   89   −10   45   50'
+          - 'The dotplots below display the distributions of minutes past the scheduled starting time before the memo went out and after the memo went out.'
+        figure: 'assets/9.3 Homework/2013P_Q1-fig1.png'
+        layout: stacked
+        fig_w: 4.6
+        parts:
+          - label: '(a)'
+            target: 9.3-a
+            type: cr
+            demand: pwc
+            scoring: epi
+            prompt: 'The hospital administrator wants to perform a two-sample $t$-test to determine whether the average number of minutes past the scheduled starting time changed after the memo was sent. State the hypotheses for that test. Define the parameters.'
+            work: 1.1
+            answer:
+              - '$\mu_B$, $\mu_A$ = true mean minutes past the scheduled start, first surgery, all weekdays before and after the memo. $H_0: \mu_B - \mu_A = 0$, $H_a: \mu_B - \mu_A \neq 0$.'
+              - 'Full credit needs: population means in context, a clear order, "≠". Common error: $\bar{x}$ in $H_0$. Source: Original item (modeled on AP FRQ style).'
+          - label: '(b)'
+            target: 9.3-b
+            type: cr
+            demand: pwc
+            scoring: epi
+            prompt: 'State the conditions for that test. For each condition, comment on whether it appears to be met.'
+            work: 1.6
+            answer:
+              - 'Random: **not met.** The days are consecutive weekdays, not random samples or random assignment; generalize with caution.'
+              - 'Independent samples: separate sets of days, so reasonable (10% does not apply without random sampling).'
+              - 'Normal/Large Sample: $n = 15 < 30$, so use the dotplots. Before: roughly symmetric, no outliers, OK. After: long left tail (−28, −10), less clear; proceed with caution.'
+              - 'Full credit needs: all three conditions, each judged from the context or dotplots; one or two is P. Common error: "random because recorded over time". Source: 2013 Practice FRQ Q1(b).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 9.2-b
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2007 AP Statistics released MC Q27, bank mc-2007MC-Q27'
+        prompt: 'A $t$-statistic was used to conduct a test of the null hypothesis $H_0$: $\mu = 0$ against the alternative $H_a$: $\mu \neq 0$. The $p$-value was 0.056. A two-sided confidence interval for $\mu$ is to be constructed. Of the following, which is the largest level of confidence for which the confidence interval will **not** contain 0?'
+        choices:
+          - '90% confidence'
+          - '93% confidence'
+          - '95% confidence'
+          - '98% confidence'
+          - '99% confidence'
+        choice_cols: 5
+        key: B
+        answer:
+          - 'The interval misses 0 exactly when $p < \alpha = 1 - C$, so $C < 0.944$: 93%. Source: 2007 released MC Q27.'
+        distractors:
+          A: 'misses 0, but not the largest such level'
+          C: 'assumed the usual 0.05 cutoff; 0.056 > 0.05, so the 95% interval contains 0'
+          D: 'α = 0.02 < 0.056: contains 0'
+          E: 'α = 0.01 < 0.056: contains 0'
+
+guide_notes: |
+  **Source decisions.** Item 1 is 2013 Practice Exam FRQ Q1. The stem prints word for word; its two one-row data tables print as one line of data each (same numbers and order), because an item takes one figure and the dotplots are the figure the parts need. The original part (a) (compare the dotplots) is cut. Part (b) is the released part (b), word for word; its first sentence (the administrator's two-sample t-test) now opens part (a), so both parts share it. Part (a) is an original prompt ("State the hypotheses for that test. Define the parameters."): no released College Board part asks students to write hypotheses for $\mu_1 - \mu_2$ (frq-2002-Q5 (a) asks for other pairs; the full two-sample tests belong to the 9.4 homework). New for the lesson: the Random condition fails (consecutive weekdays, no randomization), $n = 15$ in each group, and one dotplot has a long left tail. The review (9.2-b) is the test-interval connection from Lesson 9.2, from the other direction (a p-value to the largest confidence level whose interval misses 0). The NOT of the released stem prints as bold **not**.
+
+  **Scoring notes.** Part (b) uses the College Board E/P/I criteria (the "Full credit needs:" line is E). Credit the Math Medic names (Random, 10%, Normal/Large Sample) as well as the guideline's (independent samples, random samples, normality); either judgment on the after-memo shape earns credit when it is justified from the dotplot. Part (a) is scored E/P/I the same way (both parameters defined and correct hypotheses is E; one of the two is P). Score the statistics, not grammar or spelling.

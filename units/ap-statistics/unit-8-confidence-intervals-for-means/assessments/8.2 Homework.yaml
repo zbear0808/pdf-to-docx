@@ -1,0 +1,102 @@
+# Lesson 8.2 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/8.2 Homework/bank/.
+# Plan: _temp/specs/8.2 Homework/requirements.md.
+id: '8.2 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 8.2 homework'
+numbering: auto
+max_pages: 2   # one sheet, double-sided: item 1(b) needs about 2.4 in; on one page it got 1.2 in and the review still didn't fit
+source: 'AP item bank (stats-archive/bank): frq-2000-Q2 (a), (b), mc-2018P-Q20, mc-2018P-Q06'
+targets:
+  - id: 8.2-a
+    understand: 'a t interval needs a random sample from the population of interest, the 10% condition when sampling without replacement, and an approximately normal population or a large sample'
+    able_to: 'check conditions for calculating a confidence interval for a population mean, μ'
+    standard: 'AP CED UNC-4'
+  - id: 8.2-b
+    understand: 't* depends on the confidence level and on df = n − 1'
+    able_to: 'find a critical t* value for a confidence interval for μ'
+    standard: 'AP CED UNC-4'
+  - id: 6.2-b
+    able_to: 'describe how the margin of error is affected by the confidence level and the sample size'
+    standard: 'AP CED UNC-3'
+
+sections:
+  - kind: plain
+    items:
+      - target: 8.2-a
+        type: cr
+        demand: pwc
+        minutes: 6
+        source: '2000 AP Statistics FRQ Q2, bank frq-2000-Q2'
+        prompt:
+          - 'Anthropologists have discovered a prehistoric cave dwelling that contains a large number of adult human footprints. To study the size of the adults who used the cave dwelling, they randomly selected 20 of the footprints from the population of all footprints in the cave and measured the length of those footprints. Some statistics resulting from this random sample are as follows.'
+        figure: 'assets/8.2 Homework/2000_Q2-fig1.png'
+        layout: stacked
+        fig_w: 4.2
+        parts:
+          - label: '(a)'
+            prompt: 'The anthropologists would like to construct a 95 percent confidence interval for the mean foot length of the adults who used the cave dwelling. What assumptions are necessary in order for this confidence interval to be appropriate?'
+            work: 0.8
+            answer:
+              - '(1) The 20 lengths are a random sample from the population of adults who used the cave. (2) Adult foot length is normal or approximately normal (or the sample is large, $n \ge 30$). (10%: 20 is less than 10% of all the footprints, also fine.)'
+          - label: '(b)'
+            prompt: 'Discuss whether each of the assumptions listed in your response to (a) appears to be satisfied in this situation.'
+            work: 2.4
+            answer:
+              - 'Random: not met. They sampled footprints, not adults (one adult can leave several prints; some may be children’s).'
+              - 'Normal: not met. $n = 20 < 30$ and the data look skewed right: mean 24.8 > median 21.5; Q3 − median = 8.5 vs median − Q1 = 2.8. (A justified "skew is mild, so reasonable" also earns credit.)'
+              - 'Full credit needs: both assumptions with the population (adults who used the cave); random shown not met; normality judged from the statistics. Common errors: only “SRS”; “no outliers” as normality. Source: 2000 FRQ Q2.'
+
+      - target: 8.2-b
+        type: sr
+        demand: pwoc
+        minutes: 3
+        source: '2018 AP Statistics Practice Exam MC Q20, bank mc-2018P-Q20'
+        prompt: 'A medical center conducted a study to investigate cholesterol levels in people who have had heart attacks. A random sample of 16 people was obtained from the names of all patients of the medical center who had a heart attack in the previous year. Of the people in the sample, the mean cholesterol level was 264.70 milligrams per deciliter (mg/dL) with standard deviation 42.12 mg/dL. Assuming all conditions for inference were met, which of the following is a 90 percent confidence interval for the mean cholesterol level, in mg/dL, of all patients of the medical center who had a heart attack in the previous year?'
+        choices: ['(242.26, 287.14)', '(244.06, 285.34)', '(246.24, 283.16)', '(247.38, 282.02)', '(260.09, 269.31)']
+        choice_cols: 3
+        key: C
+        work: 0.4
+        answer:
+          - 'df = 15, $t^* = 1.753$: $264.70 \pm 1.753(42.12/\sqrt{16}) = 264.70 \pm 18.46$. Common error: $z^*$, (D). Source: 2018 Practice Exam MC Q20.'
+        distractors:
+          A: '$t^* = 2.131$, the 95% value for df 15'
+          B: '$z^* = 1.96$ (95% normal)'
+          D: '$z^* = 1.645$ instead of $t^*$'
+          E: 'divided s by n instead of √n'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 6.2-b
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2018 AP Statistics Practice Exam MC Q6, bank mc-2018P-Q06'
+        prompt: 'Two random samples, A and B, were selected from the same population to estimate the population mean. For each sample, the mean, standard deviation, and margin of error for a 95 percent confidence interval for the population mean are shown in the table.'
+        figure: 'assets/8.2 Homework/2018P_Q06-fig1.png'
+        layout: stacked
+        fig_w: 3.6
+        parts:
+          - label: ''
+            prompt: 'Which of the following could explain why the margin of error of sample A is greater than the margin of error of sample B?'
+            choices:
+              - 'The sample size of A is greater than the sample size of B.'
+              - 'The sample size of A is less than the sample size of B.'
+              - 'The sample size of A is equal to the sample size of B.'
+              - 'The mean of sample A is greater than the mean of sample B.'
+              - 'The standard deviation of sample A is less than the standard deviation of sample B.'
+            key: B
+            answer:
+              - 'ME = $t^* s/\sqrt{n}$: A has the smaller $s$ but the larger ME, so A has the smaller $n$. Common error: (E). Source: 2018 Practice Exam MC Q6.'
+            distractors:
+              A: 'larger n gives a smaller margin of error'
+              C: 'equal n with a smaller s would give A the smaller margin of error'
+              D: 'the sample mean does not enter the margin of error'
+              E: 'true, but a smaller s makes the margin of error smaller, not larger'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). One item per Lesson 8.2 target, plus one optional review item (6.2-b). Item 1 is 2000 FRQ Q2 (a) and (b): (b) refers to (a), so both stay. Both conditions fail (footprints aren't a sample of adults; n = 20 with right skew), the case the Oreo and engagement-ring problems don't show. The stem's last sentence ("The anthropologists would like to construct ...") prints at the start of part (a), after the table, as on the exam. Item 2 (2018 Practice MC Q20) has a critical-value error in every distractor, so it measures finding $t^*$ (df 15, 90%). The review links 6.2's margin-of-error idea to $s/\sqrt{n}$; its question prints under the table (an MC figure would print after the choices).
+
+  **Scoring notes.** Item 1 is scored holistically 4-3-2-1 (2000 guideline): 4 = both assumptions stated and both discussed, with random shown not met; 3 = both stated, one discussed correctly; 2 = one stated and discussed; 1 = stated but not discussed. Either normality verdict earns credit if it is justified from the statistics. Score the statistics, not grammar or spelling.

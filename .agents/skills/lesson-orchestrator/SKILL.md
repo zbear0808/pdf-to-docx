@@ -107,6 +107,8 @@ Always say "load and follow this repo's skills" by name. Pass teacher decisions 
 | 4 | `unit-4-right-triangle-trig-v2/` | new | `unit-4-right-triangle-trig/` |
 | AP Stats 6 | `ap-statistics/unit-6-confidence-intervals-for-proportions/` | homework only (`lesson-style` §5b); 6.1-6.2 pilot done, 6.3-6.5 Dec 3 | |
 | AP Stats 7 | `ap-statistics/unit-7-hypothesis-tests-for-proportions/` | homework only (`lesson-style` §5b), 7.1-7.10 Dec 3; wave brief `units/ap-statistics/_temp/homework_brief.md` | |
+| AP Stats 8 | `ap-statistics/unit-8-confidence-intervals-for-means/` | homework only, 8.1-8.5 Dec 3 | |
+| AP Stats 9 | `ap-statistics/unit-9-hypothesis-tests-for-means/` | homework only, 9.1-9.7 Dec 3 (9.7 has no released items: original) | |
 
 Update this table whenever you make a copy or the teacher retires one. "Faded" was the older name for the default scaffolding level.
 

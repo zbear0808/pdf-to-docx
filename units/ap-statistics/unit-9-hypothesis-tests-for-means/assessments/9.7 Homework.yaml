@@ -1,0 +1,66 @@
+# Lesson 9.7 homework (AP Statistics, Period 5). lesson-style §5b. No released AP item asks students to write an
+# investigative question, so item 1 is one short original item for 9.7-a (homework brief: "When the bank has nothing
+# good for a target"), modeled on the Lesson 9.7 handout and QuickNotes. Item 2 (optional review) is a released item
+# copied from the AP item bank into _temp/specs/9.7 Homework/bank/. Plan: _temp/specs/9.7 Homework/requirements.md.
+id: '9.7 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 9.7 homework'
+numbering: auto
+max_pages: 1
+source: 'Item 1: original (modeled on AP FRQ style and the Lesson 9.7 QuickNotes). Item 2: AP item bank (stats-archive/bank), mc-2008P-Q17'
+targets:
+  - id: 9.7-a
+    understand: 'a valid investigative question names the variables, the inference goal (estimate a parameter, or test a claim about it with a direction), and the scope of inference (the population, and whether cause and effect is allowed)'
+    able_to: 'write a valid investigative question for a statistical study'
+    standard: 'AP CED Skill 1.A'
+  - id: 9.6-a
+    able_to: 'identify an appropriate inference procedure for a given scenario'
+    standard: 'AP CED Skills 1.E, 1.F'
+
+sections:
+  - kind: plain
+    items:
+      - target: 9.7-a
+        type: cr
+        demand: pwc
+        minutes: 4
+        source: 'Original item (modeled on AP FRQ style)'
+        prompt:
+          - 'A researcher wants to know whether students at a large high school who have a part-time job spend less time on homework each week, on average, than students who do not have a part-time job. She selects a random sample of 60 students who have a part-time job and a separate random sample of 60 students who do not have a part-time job. Each student reports the number of hours they spent on homework last week.'
+          - 'Write a valid investigative question for the researcher’s study that includes all three components.'
+        work: 1.4
+        answer:
+          - 'Example: For all students at this high school, is there convincing statistical evidence that the mean number of hours spent on homework per week is less for students who have a part-time job than for students who do not?'
+          - 'Why it is valid: ① variables: part-time job or not (categorical) and hours of homework per week (quantitative); ② inference goal: test a claim about the true means ($\mu_J$ for students with a job, $\mu_N$ for students without one), $\mu_J - \mu_N < 0$, so “convincing statistical evidence” with the direction “less”; ③ scope: all students at this high school (two random samples from it), and no cause-and-effect wording, because there was no random assignment. (A two-sample $t$-test for $\mu_J - \mu_N$ answers it.)'
+          - 'Full credit needs: all three components: the response variable and the two groups; a mean, as a test with the direction “less”; the population (all students at this school) with association wording only. Common errors: “Does having a job cause less homework?” (no random assignment); a question about the 120 students in the samples; no parameter (“Do students with jobs do less homework?”); no direction, or an estimate (“What is the difference...”). Source: Original item (modeled on AP FRQ style).'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 9.6-a
+        type: sr
+        demand: pwc
+        minutes: 1
+        source: '2008 AP Statistics Practice Exam MC Q17, bank mc-2008P-Q17'
+        prompt: 'In a random sample of 60 shoppers chosen from the shoppers at a large suburban mall, 36 indicated that they had been to a movie in the past month. In an independent random sample of 50 shoppers chosen from the shoppers in a large downtown shopping area, 31 indicated that they had been to a movie in the past month. What significance test should be used to determine whether these data provide sufficient evidence to reject the hypothesis that the proportion of shoppers at the suburban mall who had been to a movie in the past month is the same as the proportion of shoppers in the large downtown shopping area who had been to a movie in the past month?'
+        choices:
+          - 'One proportion z-test'
+          - 'One sample z-test for a mean'
+          - 'One sample t-test for a mean'
+          - 'Two proportion z-test'
+          - 'Two sample t-test for means'
+        key: D
+        work: 0.8
+        answer:
+          - 'Proportions (movie in the past month: yes or no), two independent random samples, and a test ($H_0: p_S = p_D$): a two-sample $z$-test for $p_S - p_D$. Common error: (E), a two-sample test for means, but the response is categorical. Source: 2008 AP Statistics Practice Exam MC Q17.'
+        distractors:
+          A: 'missed that there are two samples'
+          B: 'the response is yes or no, so no mean'
+          C: 'the response is yes or no, and there are two samples'
+          E: 'right number of samples, but means instead of proportions'
+
+guide_notes: |
+  **Source decisions.** No released AP exam item asks students to write an investigative question (it is new in the 2026 course framework), and the item bank has no 9.7 entries. Item 1 is one short original item for 9.7-a, modeled on the Lesson 9.7 handout's "Write a valid investigative question that includes all three components" and the QuickNotes' three components (variables, inference goal, scope of inference). Its case is in neither the handout nor the CYU: two independent random samples, a quantitative response, a one-sided test, and no causation. The handout's part-by-part scaffold (a. variables, b. goal, c. population) is left off; the key checks the three components. The optional review (2008 Practice MC Q17, word for word) is the 9.6 skill that ends every 9.7 handout problem: name the procedure.
+
+  **Scoring notes.** Item 1: credit any wording that has all three components: the variables (homework hours, job or not), a mean with the direction "less", and all students at this school with no cause-and-effect wording. A question that says "cause" or asks only about the sampled students misses the scope component. Score the statistics, not grammar or spelling.

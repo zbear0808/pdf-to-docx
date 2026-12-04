@@ -1,0 +1,96 @@
+# Lesson 8.5 homework (AP Statistics, Period 5). lesson-style §5b: one released item per target, word for word,
+# plus one optional review item. Items copied from the AP item bank into _temp/specs/8.5 Homework/bank/; the
+# computer output is the bank's crop, copied to assets/8.5 Homework/. Plan: _temp/specs/8.5 Homework/requirements.md.
+id: '8.5 Homework'
+schema_version: 1
+doc_type: assessment
+title: 'Lesson 8.5 homework'
+numbering: auto
+max_pages: 2   # one sheet, double-sided: item 1's 5C gets the front page; item 2 and the optional review are on the back
+source: 'AP item bank (stats-archive/bank): frq-2005B-Q4 (a), mc-2019P-Q37, mc-2019P-Q30'
+targets:
+  - id: 8.5-a
+    understand: 'paired data are analyzed through the differences: the mean difference is the difference of the means, but the SD of the differences has to come from the differences themselves'
+    able_to: 'analyze the distribution of differences using a graph and summary statistics'
+    standard: 'AP CED UNC-4'
+  - id: 8.5-b
+    understand: 'an interval for a mean difference is a one-sample t-interval on the differences, with n the number of pairs'
+    able_to: 'use the 5C method to construct and interpret a confidence interval for a population mean difference, μdiff'
+    standard: 'AP CED UNC-4'
+  - id: 8.4-b
+    able_to: 'use a confidence interval for μ1 − μ2 to evaluate a claim'
+    standard: 'AP CED UNC-4'
+
+sections:
+  - kind: plain
+    items:
+      - target: 8.5-b
+        type: cr
+        demand: pwc
+        minutes: 8
+        scoring: epi
+        source: '2005 AP Statistics FRQ Form B Q4(a), bank frq-2005B-Q4'
+        prompt:
+          - 'A researcher believes that treating seeds with certain additives before planting can enhance the growth of plants. An experiment to investigate this is conducted in a greenhouse. From a large number of Roma tomato seeds, 24 seeds are randomly chosen and 2 are assigned to each of 12 containers. One of the 2 seeds is randomly selected and treated with the additive. The other seed serves as a control. Both seeds are then planted in the same container. The growth, in centimeters, of each of the 24 plants is measured after 30 days. These data were used to generate the partial computer output shown below. Graphical displays indicate that the assumption of normality is not unreasonable.'
+          - 'Construct a confidence interval for the mean difference in growth, in centimeters, of the plants from the untreated and treated seeds. Be sure to interpret this interval.'
+        figure: 'assets/8.5 Homework/2005B_Q4-fig1.png'
+        layout: stacked
+        fig_w: 4.2
+        work: 5.0
+        answer:
+          - 'Classify/choose: the difference in growth (control − treatment) for each container (quantitative); experiment with 12 matched pairs. One-sample t-interval for $\mu_{diff}$ (paired t-interval), the true mean difference in 30-day growth (untreated − treated), 95% confidence.'
+          - 'Check: Random: the additive is randomly assigned to one seed in each container. Normal: given (the differences look approximately normal), so the sampling distribution of $\bar{x}_{diff}$ is approximately normal.'
+          - 'Calculate: $-2.015 \pm 2.201\frac{1.163}{\sqrt{12}} = -2.015 \pm 0.739$, or (−2.754, −1.276) cm (df = 11).'
+          - 'Conclude: We are 95% confident that the interval from −2.754 to −1.276 cm captures the true mean difference in growth (untreated − treated): treated seeds grow about 1.3 to 2.8 cm more on average.'
+          - 'Full credit needs: the one-sample (paired) t-interval on the Difference row, by name or formula; correct mechanics (any level: 90% is (−2.618, −1.412), 99% is (−3.058, −0.972)); an interpretation of the interval (not the level) in context. Two of the three: P. The conditions may be omitted (given in the stem). Common error: a two-sample interval on the Control and Treatment rows, (−3.037, −0.993), which ignores the pairing (at most P). Source: 2005 FRQ Form B Q4(a).'
+
+      - target: 8.5-a
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2019 AP Statistics Practice Exam MC Q37, bank mc-2019P-Q37'
+        prompt: 'High school students from track teams in the state participated in a training program to improve running times. Before the training, the mean running time for the students to run a mile was 402 seconds with standard deviation 40 seconds. After completing the program, the mean running time for the students to run a mile was 368 seconds with standard deviation 30 seconds. Let $X$ represent the running time of a randomly selected student before training, and let $Y$ represent the running time of the same student after training. Which of the following is true about the distribution of $X - Y$?'
+        choices:
+          - 'The variables $X$ and $Y$ are independent; therefore, the mean is 34 seconds and the standard deviation is 10 seconds.'
+          - 'The variables $X$ and $Y$ are independent; therefore, the mean is 34 seconds and the standard deviation is 50 seconds.'
+          - 'The variables $X$ and $Y$ are not independent; therefore, the standard deviation is 50 seconds and the mean cannot be determined with the information given.'
+          - 'The variables $X$ and $Y$ are not independent; therefore, the mean is 34 seconds and the standard deviation cannot be determined with the information given.'
+          - 'The variables $X$ and $Y$ are not independent; therefore, neither the mean nor the standard deviation can be determined with the information given.'
+        key: D
+        answer:
+          - 'Same student before and after, so $X$ and $Y$ are dependent. Mean of $X - Y$ = 402 − 368 = 34 seconds either way; the SD needs the differences themselves. Source: 2019 Practice Exam MC Q37.'
+        distractors:
+          A: 'treats paired times as independent and subtracts the SDs (40 − 30)'
+          B: 'treats paired times as independent and adds the variances (50)'
+          C: 'uses the independent SD and thinks dependence blocks the mean'
+          E: 'the mean difference is always the difference of the means'
+
+  - kind: plain
+    title: 'Review (optional)'
+    items:
+      - target: 8.4-b
+        type: sr
+        demand: pwc
+        minutes: 2
+        source: '2019 AP Statistics Practice Exam MC Q30, bank mc-2019P-Q30'
+        prompt: 'The marketing director for an ice cream company investigated whether there was a difference in preference for two new ice cream flavors: cotton candy and mango. Each participant from a large group of people was randomly assigned to taste one of the two flavors. After tasting, each person rated the flavor on a numerical scale from 1 to 5, where 1 represented strongly dislike and 5 represented strongly like. A two-sample $t$-interval for a difference between means (cotton candy minus mango) was constructed. Based on the interval, there was convincing statistical evidence of a difference in population mean flavor ratings, with mango having the greater sample mean rating. Which of the following could be the constructed interval?'
+        choices:
+          - '(−20, −15)'
+          - '(−2.1, −1.3)'
+          - '(−1.4, 2.6)'
+          - '(1.5, 2.7)'
+          - '(15, 20)'
+        choice_cols: 5
+        key: B
+        answer:
+          - 'Mango higher makes cotton candy − mango negative, so the interval is all negative (no 0), and a 1-5 scale keeps the difference between −4 and 4. Source: 2019 Practice Exam MC Q30.'
+        distractors:
+          A: 'all negative, but impossible on a 1 to 5 scale'
+          C: 'contains 0: no convincing evidence of a difference'
+          D: 'all positive: cotton candy higher (direction reversed)'
+          E: 'all positive and impossible on a 1 to 5 scale'
+
+guide_notes: |
+  **Source decisions.** Released College Board items, word for word (teacher: "it's ok to use word for word problems."). Item 1 is 2005 FRQ Form B Q4 cut to part (a) (8.5-b); part (b), significance from the interval, is cut (the 8.4-b move, and the paired test belongs to 9.5). The output prints Control, Treatment and Difference rows, so the core step is choosing the Difference row: the guideline caps a two-sample interval at P. The prompt gives no confidence level; the key uses 95% and any level is E. Item 2 (8.5-a) is the summary-statistics side of the distribution of differences: the mean difference is the difference of the means, but the SD of the differences can't be built from the two SDs for paired data. The em dash in the review stem ("flavors—cotton candy") prints as a colon (house rule, no dashes in prose). Two pages (one sheet): on one page item 1 got only about 2.3 in for the 5C, so it has the front page and item 2 and the review print on the back. The optional review (8.4-b) is yesterday's claim rule with the sign of the difference: mango higher means cotton candy − mango is negative.
+
+  **Scoring notes.** Item 1 (2005 Form B guideline): part (a) is E if the procedure, the mechanics and the interpretation are all right, P with two of the three; conditions may be omitted because the stem gives them. The Math Medic Classify step is not on the AP rubric. Credit any valid method, including TInterval output on the differences with the procedure named. Score the statistics, not grammar or spelling.

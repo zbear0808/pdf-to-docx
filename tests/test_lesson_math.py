@@ -88,3 +88,8 @@ def test_percent_confidence_interval_is_not_drawing():
     from lesson_builder.check import DRAW
 
     assert not DRAW.search("Construct and interpret a 95 percent confidence interval for p.")
+
+
+def test_subscript_and_superscript_on_one_base():
+    x = latex_to_omml_inner(r"\frac{s_C^2}{n_C} + \frac{{s_T}^2}{n_T}", 22)
+    assert x.count("<m:sSubSup>") == 2
