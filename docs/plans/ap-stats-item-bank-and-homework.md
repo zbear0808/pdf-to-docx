@@ -250,3 +250,13 @@ Pilot 2 lessons (6.1, 6.2), teacher review, adjust the rule, then the rest of Un
     - frq-2019-Q1: part (b)'s task was moved into the (c) intro;
     - frq-2019P-Q3: MC explanations were filed as FRQ scoring.
   - Both repos committed: stats-archive 3c0b579; pdf-to-docx 85ce54a, 862713a.
+- **Units 8-9 homework (Dec 3): done.**
+  - 8.1-8.5 and 9.1-9.7 are built with keys and committed in 605dcfe.
+  - Two-page sheets: 8.2, 8.5, 9.2, 9.5. All others are 1 page.
+  - Original items: 9.3 part (a) (hypotheses for μ1 − μ2) and 9.7 (investigative question).
+  - Builder fix: subscript plus superscript on one base.
+  - Open gaps:
+    - `check` doesn't catch text running past the right margin, or a key answer printing under the next part;
+    - an item takes only one figure;
+    - a part with label '' prints a leading space;
+    - stars in teacher-notes tables read as italics.
