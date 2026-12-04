@@ -104,16 +104,20 @@ def oblique() -> Figure:
     h = s * np.sin(ang)
     assert round(h, 2) == 6.43
     top = np.array((s * np.cos(ang), h))
-    f = Figure(width_in=1.75, height_in=1.05)
+    f = Figure(width_in=2.0, height_in=1.2)
     _cyl(f, (0, 0), r, top)
     _dash(f, top, top + (r, 0))
     f.label(top + (r / 2, T * r), "5", direction=(0, 1), italic=False, size=10, offset_pt=4)
     v = np.array((r, 0))
     tr = top + (r, 0)
-    _dash(f, v, v + (6.0, 0))
-    f.label(v + 0.7 * (tr - v), "10", direction=(1, -0.6), italic=False, size=10, offset_pt=5)
-    f.arc(v, v + (6.0, 0), tr, r=1.5)
-    f.angle_label(v, v + (6.0, 0), tr, r"$40^\circ$", dist=3.4, size=9)
+    foot = np.array((tr[0], 0.0))
+    _dash(f, v, foot)
+    _dash(f, tr, foot)
+    f.right_angle(foot, tr, v, size=0.6)
+    lb = np.array((-r, 0.0))
+    f.label(lb + 0.5 * (tr - v), "10", direction=(-0.8, 0.6), italic=False, size=10, offset_pt=6)
+    f.arc(v, foot, tr, r=1.5)
+    f.angle_label(v, foot, tr, r"$40^\circ$", dist=3.4, size=9)
     return f
 
 
@@ -162,12 +166,15 @@ def hole() -> Figure:
     """Problem 5 (IL cool-down): cylinder radius 4 cm, height 10 cm, square hole with 4 cm sides."""
     r, h, s = 4.0, 10.0, 4.0
     assert round(np.pi * r ** 2 * h - s * s * h, 1) == 342.7
-    f = Figure(width_in=0.95, height_in=1.45)
+    f = Figure(width_in=1.45, height_in=1.95)
     _cyl(f, (0, 0), r, (0, h))
     q = s / np.sqrt(2)
-    f.poly([(-q, h), (0, h + T * q), (q, h), (0, h - T * q)])
-    _dash(f, (0, 0), (r, 0))
-    f.label((r / 2, -T * r), "4 cm", direction=(0, -1), italic=False, size=9, offset_pt=5)
+    sq = [(-q, h), (0, h + T * q), (q, h), (0, h - T * q)]
+    f.poly(sq)
+    for x, y in (sq[0], sq[3], sq[2]):
+        _dash(f, (x, y), (x, y - h))
+    _dash(f, (0, 0), (-r, 0))
+    f.label((-r / 2, -T * r), "$r = 4$ cm", direction=(0, -1), italic=False, size=9, offset_pt=5)
     f.side_label((r, 0), (r, h), "10 cm", center=(0, h / 2), size=9)
     return f
 
@@ -193,7 +200,7 @@ def p1() -> Figure:
     f.label(D, "D", direction=(0, 1))
     f.label(E, "E", direction=(1, 0))
     f.label(F, "F", direction=(0.4, 1))
-    f.side_label(A, B, "5", center=C, size=10)
+    f.side_label(A, B, "5", center=_pt(3, 4, 0), size=10)
     f.side_label(C, A, "4", center=B, size=10)
     f.text((B + E) / 2 + (0.45, -0.5), "8", size=10)
     return f
@@ -207,28 +214,38 @@ def p2() -> Figure:
     assert np.isclose(np.linalg.norm(B - A), 6 * np.sqrt(2))
     f = Figure(width_in=1.5, height_in=1.15)
     _cyl(f, (0, 0), r, B - (r, 0))
+    _dash(f, (0, 0), (-r, 0))
+    f.label((-r / 2, -T * r), "2", direction=(0, -1), italic=False, size=10, offset_pt=4)
+    _dash(f, A, A + (3.5, 0))
+    f.arc(A, A + (3.5, 0), B, r=1.2)
+    f.angle_label(A, A + (3.5, 0), B, r"$45^\circ$", dist=2.6, size=9)
     f.dots([A, B], size=8)
-    f.label(A, "A", direction=(0.5, -1))
+    f.label(A, "A", direction=(0.3, -1))
     f.label(B, "B", direction=(1, 0.3))
     return f
 
 
 @figure(f"{S}_p4")
 def p4() -> Figure:
-    """Practice 4: a solid with curved sides; every horizontal cross-section is a 3 by 3 square."""
-    s = 3.0
-    ys = np.linspace(0, 10, 81)
-    xs = 1.2 * np.sin(ys * np.pi / 5)
-    f = Figure(width_in=1.0, height_in=1.6)
-    f.poly([_pt(x, y, 0) for x, y in zip(xs, ys)], closed=False)
-    f.poly([_pt(x + s, y, 0) for x, y in zip(xs, ys)], closed=False)
-    f.poly([_pt(x + s, y, s) for x, y in zip(xs, ys)], closed=False)
-    f.seg(_pt(0, 0, 0), _pt(s, 0, 0))
-    f.seg(_pt(s, 0, 0), _pt(s, 0, s))
-    _dash(f, _pt(0, 0, 0), _pt(0, 0, s))
-    _dash(f, _pt(0, 0, s), _pt(s, 0, s))
-    top = [_pt(xs[-1], 10, 0), _pt(xs[-1] + s, 10, 0), _pt(xs[-1] + s, 10, s), _pt(xs[-1], 10, s)]
-    f.poly(top)
-    f.side_label(top[0], top[1], "3", center=_pt(1.5, 9, 0), size=10)
-    f.text((top[1] + top[2]) / 2 + (0.6, -0.1), "3", size=10)
+    """Practice 4: a 6 by 6 by 10 block with a cylindrical hole (radius 2) through it, front to back.
+    Front face true shape; depth 10 drawn at half length; the back of the hole dashed."""
+    s, L, r = 6.0, 10.0, 2.0
+    assert round(s * s * L - np.pi * r * r * L, 1) == 234.3
+    f = Figure(width_in=1.7, height_in=1.35)
+    c = {(i, j, k): _pt(i * s, j * s, k * L) for i in (0, 1) for j in (0, 1) for k in (0, 1)}
+    hidden = (0, 0, 1)
+    for a in c:
+        for b in c:
+            if a < b and sum(p != q for p, q in zip(a, b)) == 1:
+                if hidden in (a, b):
+                    _dash(f, c[a], c[b])
+                else:
+                    f.seg(c[a], c[b])
+    m = np.array((s / 2, s / 2))
+    f.poly(_arc(m, r, r, 0, 2 * np.pi, 90))
+    _dash(f, m, m + (r, 0))
+    f.label(m + (r / 2, 0), "2", direction=(0, -1), italic=False, size=9, offset_pt=5)
+    f.side_label(c[(0, 0, 0)], c[(1, 0, 0)], "6", center=m, size=10)
+    f.side_label(c[(0, 0, 0)], c[(0, 1, 0)], "6", center=m, size=10)
+    f.text((c[(1, 0, 0)] + c[(1, 0, 1)]) / 2 + (0.8, -0.4), "10", size=10)
     return f

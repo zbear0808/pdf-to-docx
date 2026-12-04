@@ -96,6 +96,14 @@ def shift() -> Figure:
     plane = [_pt(-0.6, y, -0.3), _pt(3.2 + w + s + 0.6, y, -0.3), _pt(3.2 + w + s + 0.6, y, d + 0.3),
              _pt(-0.6, y, d + 0.3)]
     f.poly(plane, lw=0.5)
+    for x0 in (0.0, 3.2):
+        f.text(_pt(x0 + w / 2, 0, d / 2) + (0, 0.02), "$B$", size=9)
+    f.label(_pt(0, h / 2, 0), "h", direction=(-1, 0), size=10, offset_pt=5)
+    top = _pt(3.2 + s + w, h, 0)
+    foot = np.array((top[0], 0.0))
+    f.seg(top, foot, dashed=True, lw=THIN)
+    f.right_angle(foot, top, _pt(3.2 + w, 0, 0), size=0.2)
+    f.label((top + foot) / 2 + (0, -0.5), "h", direction=(1, 0), size=10, offset_pt=5)
     return f
 
 

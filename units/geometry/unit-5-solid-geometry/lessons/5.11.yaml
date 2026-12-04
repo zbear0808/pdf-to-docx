@@ -127,15 +127,16 @@ quicknotes:
       - 'A solid with a hole: the volume of the whole solid minus the volume of the hole.'
 
 practice:
-  title: 'Prisms practice: practice'
+  title: 'Prisms practice: homework'
   rows:
     - cells:
         - id: ptri
           target: LT1
-          prompt: 'This prism has a right triangle for a base. The right angle is at $C$. $AB = 5$, $AC = 4$, and $CF = 8$. What is the volume of the prism?'
+          prompt: 'This prism has a right triangle for a base. The right angle is at $C$. $AB = 5$, $AC = 4$, and $BE = 8$. What is the volume of the prism?'
           figure: '5.11_p1'
           fill: [['Volume:', '48 cubic units']]
           box_w: 1.5
+          work: 0.6
           answer: '$BC = \sqrt{5^2 - 4^2} = 3$. $B = \frac{1}{2} \cdot 3 \cdot 4 = 6$. $V = 6 \cdot 8$.'
         - id: pobl
           target: LT1
@@ -158,25 +159,27 @@ practice:
             - 'a circle with radius 2 inches'
             - 'a right triangle with legs 4 inches long'
             - 'a heart shape with area 16 square inches'
-          choice_cols: 2
+          choice_cols: 1
           key: 'A, B, E'
           answer: 'The base must have area $80 \div 5 = 16$ in². The circle has area $4\pi \approx 12.6$; the triangle has area 8.'
+        - id: pblock
+          target: LT2
+          prompt: 'A 6 cm by 6 cm by 10 cm block has a hole shaped like a cylinder drilled through it, front to back. The hole has radius 2 cm. Find the volume of the block. Round to the nearest tenth.'
+          figure: '5.11_p4'
+          fill: [['Volume:', '234.3 cm³']]
+          box_w: 1.4
+          work: 0.6
+          answer: '$6 \cdot 6 \cdot 10 - \pi \cdot 2^2 \cdot 10 = 360 - 40\pi \approx 234.3$.'
     - heading: SBA review
       cells:
-        - id: pcurve
-          prompt: 'This solid has curved sides. Every cross-section parallel to the base is a square with 3-unit sides. The solid is 10 units tall. What is its volume? (Lesson 5.10)'
-          figure: '5.11_p4'
-          choices: ['30 cubic units', '60 cubic units', '90 cubic units', 'not enough info']
-          key: C
-          answer: 'Every cross-section has area 9, so $9 \cdot 10 = 90$ (Cavalieri).'
-        - id: pdil
-          prompt: 'A solid has volume 6 cubic units and surface area 22 square units. It is dilated, and the image has surface area 198 square units. What is the volume of the image? (Lesson 5.8)'
+        - id: pxsec
+          prompt: 'A plane cuts a right triangular prism. Name the shape of the cross-section in each case. (Lesson 5.2)'
           fill:
-            - ['Scale factor:', '3']
-            - ['Volume of the image:', '162 cubic units']
+            - ['The plane is parallel to the triangle bases:', 'a triangle congruent to the bases']
+            - ['The plane is parallel to a rectangular side face:', 'a rectangle']
           fill_cols: 1
-          box_w: 1.4
-          answer: '$198 \div 22 = 9 = 3^2$, so $k = 3$. $6 \cdot 3^3 = 162$.'
+          box_w: 2.6
+          answer: 'A slice parallel to the bases is a copy of the base; a slice parallel to a side face is a rectangle as long as the prism.'
   selected: []
 
 plan: |
@@ -212,6 +215,6 @@ plan: |
   **In-class practice (5 min, on their own).** {ref:hole}, the IL cool-down. $160\pi - 160 \approx 342.7$ cm³. Watch for: adding the hole; using 4 as the square's area; using the diameter 8 as the radius. Collect page 2.
 
 guide_notes: |
-  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 11 for a 30-minute class. Kept: the warm-up (new heights, formulas printed), the Lesson Summary cylinder ({ref:diag}, Together), Activity 1 solids B and G ({ref:slant}, {ref:circ}), Activity 2 Cayan Tower ({ref:cayan}; the "why $57 \cdot 35$" and "what shape is the core" questions printed as givens), and the cool-down ({ref:hole}). Cut: Activity 1 "least/most difficult" (now a 30-second launch), solids A, C, D, E (plain $V = Bh$, 5.9) and F (another trig height), and the Are you ready for more. Practice: IL 1, 2, 3, 5, 7. Cut IL 4 (water bottle vs $Bh$: 5.10 practice 1), IL 6 (rotated L-shape: 5.9), IL 8 (Pyramid of Khufu: copy of 5.3's in-class problem), IL 9 (Unit 2 bisectors).
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 11 for a 30-minute class. Kept: the warm-up (new heights, formulas printed), the Lesson Summary cylinder ({ref:diag}, Together), Activity 1 solids B and G ({ref:slant}, {ref:circ}), Activity 2 Cayan Tower ({ref:cayan}; the "why $57 \cdot 35$" and "what shape is the core" questions printed as givens), and the cool-down ({ref:hole}). Cut: Activity 1 "least/most difficult" (now a 30-second launch), solids A, C, D, E (plain $V = Bh$, 5.9) and F (another trig height), and the Are you ready for more. Practice: IL 1, 2, 3, a new block-with-a-hole item (LT2, Dec 3 audit), and a new cross-section review (5.2). Cut IL 5 (curved solid with square cross-sections: 5.10's move a day later) and IL 7 (dilation: 5.10's SBA review already reviews 5.8). Cut IL 4 (water bottle vs $Bh$: 5.10 practice 1), IL 6 (rotated L-shape: 5.9), IL 8 (Pyramid of Khufu: copy of 5.3's in-class problem), IL 9 (Unit 2 bisectors).
 
-  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers without units, decimal commas, small rounding differences from rounding early (879.6 in {ref:diag}, 502.7 in {ref:slant}, 2.5 in {ref:circ}), and answers in terms of $\pi$.
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers without units, decimal commas, small rounding differences from rounding early (879.6 in {ref:diag}, 502.7 in {ref:slant}, 2.57 in {ref:circ}), and answers in terms of $\pi$.

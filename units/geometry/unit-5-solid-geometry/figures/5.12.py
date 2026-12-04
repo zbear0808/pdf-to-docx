@@ -96,16 +96,30 @@ def cards() -> Figure:
 
 @figure(f"{S}_cube")
 def cube() -> Figure:
-    """Problem 3: three congruent square pyramids (base 3 by 3, apex 3 straight above one base corner) that
-    fit together into a 3-inch cube."""
+    """Problem 3: left, the 3-inch cube with the three pyramids inside it (shared apex V at the top front-left
+    corner; the pyramid edges through the inside dashed). Right, the three pyramids pulled apart, each in its
+    place: base on the bottom, on the right face, and on the back face, all with apex V."""
     s = 3.0
     assert 3 * (s * s * s / 3) == s ** 3
-    f = Figure(width_in=2.6, height_in=1.0)
-    for i in range(3):
-        so.pyramid(f, [(0, 0), (s, 0), (s, s), (0, s)], s, apex=(0, 0), at=(i * 4.6, 0, 0))
     q = so.CABINET.pt
+    V = (0, 0, s)
+    bases = [[(0, 0, 0), (s, 0, 0), (s, s, 0), (0, s, 0)],
+             [(s, 0, 0), (s, s, 0), (s, s, s), (s, 0, s)],
+             [(0, s, 0), (s, s, 0), (s, s, s), (0, s, s)]]
+    f = Figure(width_in=3.3, height_in=1.05)
+    so.box(f, s, s, s)
+    f.seg(q(V), q((s, 0, 0)))
+    f.seg(q(V), q((s, s, s)))
+    for p in ((s, s, 0), (0, s, 0)):
+        f.seg(q(V), q(p), dashed=True, lw=THIN)
     f.side_label(q((0, 0, 0)), q((s, 0, 0)), "3 in", center=q((0, 0, s)), size=9)
     f.side_label(q((0, 0, 0)), q((0, 0, s)), "3 in", center=q((s, 0, 0)), size=9)
+    for i, base in enumerate(bases):
+        dx = 5.6 + i * 4.6
+        verts = [np.array(p) + (dx, 0, 0) for p in base] + [np.array(V) + (dx, 0, 0)]
+        faces = [[0, 1, 2, 3], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]]
+        so.polyhedron(f, verts, faces)
+    f.text((4.95, 1.9), "=", size=12)
     return f
 
 
@@ -139,12 +153,12 @@ PENT = [(np.cos(t), np.sin(t)) for t in np.radians(np.arange(5) * 72 - 90)]
 @figure(f"{S}_p1")
 def p1() -> Figure:
     """Practice 1: A oblique pentagonal pyramid, B right triangular prism lying on a rectangular face, C oblique cone."""
-    f = Figure(width_in=3.4, height_in=1.0)
-    so.pyramid(f, [(1.1 * x + 1.1, 1.1 * y + 1.1) for x, y in PENT], 2.4, apex=(-0.4, 0.6), at=(0, 0, 0))
-    so.prism(f, [(0, 0), (1.6, 0), (0.8, 1.3)], 2.6, axis="right", at=(3.4, 0, 0))
-    _ocone(f, (9.0, 0.3), 1.0, (7.4, 2.6))
-    for x, s in ((1.0, "A"), (5.0, "B"), (8.5, "C")):
-        _tag(f, x, 3.4, s)
+    f = Figure(width_in=3.4, height_in=1.15)
+    so.pyramid(f, [(1.6 * x + 1.6, 1.6 * y + 1.6) for x, y in PENT], 3.2, apex=(-0.6, 0.8), at=(0, 0, 0))
+    so.prism(f, [(0, 0), (1.6, 0), (0.8, 1.3)], 2.6, axis="right", at=(4.6, 0, 0))
+    _ocone(f, (10.2, 0.3), 1.0, (8.6, 2.8))
+    for x, s in ((1.4, "A"), (6.2, "B"), (9.7, "C")):
+        _tag(f, x, 4.2, s)
     return f
 
 
@@ -170,20 +184,21 @@ def p3() -> Figure:
 
 @figure(f"{S}_p4")
 def p4() -> Figure:
-    """Practice 4: triangular prism, right angle at C, AB = 5, AC = 4, edge length h (drawn 9 at half length)."""
+    """Practice 4: triangular prism, right angle at C, AB = 10, AC = 6 (so BC = 8), edge length h = 5
+    (drawn at half length)."""
     q = so.CABINET.pt
-    C, B, A = q((0, 0, 0)), q((3, 0, 0)), q((0, 0, 4))
-    F, E, D = q((0, 9, 0)), q((3, 9, 0)), q((0, 9, 4))
-    assert 0.5 * 3 * 4 * 9 == 54 and np.isclose(np.linalg.norm(A - B), 5)
-    f = Figure(width_in=1.7, height_in=1.5)
-    so.prism(f, [(0, 0), (3, 0), (0, 4)], 9, axis="back")
-    f.right_angle(C, A, B, size=0.35)
+    C, B, A = q((0, 0, 0)), q((8, 0, 0)), q((0, 0, 6))
+    F, E, D = q((0, 5, 0)), q((8, 5, 0)), q((0, 5, 6))
+    assert 0.5 * 8 * 6 * 5 == 120 and np.isclose(np.linalg.norm(A - B), 10)
+    f = Figure(width_in=2.1, height_in=1.6)
+    so.prism(f, [(0, 0), (8, 0), (0, 6)], 5, axis="back")
+    f.right_angle(C, A, B, size=0.6)
     f.dots([A, B, C, D, E, F], size=8)
     f.label_poly([A, B, C], "ABC", overrides={"A": (-1, 0.3), "B": (0.3, -1), "C": (-1, -0.5)})
     f.label(D, "D", direction=(0, 1))
     f.label(E, "E", direction=(1, 0))
     f.label(F, "F", direction=(0.4, 1))
-    f.side_label(A, B, "5", center=C, size=10)
-    f.side_label(C, A, "4", center=B, size=10)
-    f.text((B + E) / 2 + (0.45, -0.5), "h", size=10)
+    f.side_label(A, B, "10", center=C, size=10)
+    f.side_label(C, A, "6", center=B, size=10)
+    f.text((B + E) / 2 + (0.7, -0.6), "$h$", size=10)
     return f

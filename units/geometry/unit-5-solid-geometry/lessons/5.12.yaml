@@ -105,12 +105,14 @@ sections:
         target: LT1
         type: cr
         demand: pwc
-        prompt: 'How many faces does each solid have? What shapes are they? You can sketch each solid first.'
+        prompt: 'How many faces does each solid have? What shapes are they? You can sketch each solid in the box first.'
         fill:
           - ['Oblique triangular prism:', '5: 2 triangles, 3 parallelograms']
           - ['Triangular pyramid:', '4: all triangles']
         fill_cols: 1
         box_w: 3.0
+        box: 1.5
+        answer: 'Sketches vary.'
 
 quicknotes:
   - target: LT1
@@ -163,16 +165,17 @@ practice:
     - heading: SBA review
       cells:
         - id: ph
-          prompt: 'This prism has a right triangle for a base. The right angle is at $C$, $AB = 5$, and $AC = 4$. The volume of the prism is 54 cubic units. What is $h$? (Lesson 5.11)'
+          prompt: 'This prism has a right triangle for a base. The right angle is at $C$, $AB = 10$, and $AC = 6$. The volume of the prism is 120 cubic units. What is $h$? (Lesson 5.11)'
           figure: '5.12_p4'
-          fill: [['$h =$', '9']]
+          fill: [['$h =$', '5']]
           box_w: 1.0
-          answer: '$BC = 3$, so $B = \frac{1}{2} \cdot 3 \cdot 4 = 6$. $6h = 54$.'
-        - id: pcircle
-          prompt: 'A circle with area $\pi$ square units is dilated with scale factor 5. What is the area of the image? (Lesson 5.4)'
-          fill: [['Area:', '$25\pi$ sq units']]
-          box_w: 1.4
-          answer: 'Area is multiplied by $5^2 = 25$.'
+          answer: '$BC = \sqrt{10^2 - 6^2} = 8$, so $B = \frac{1}{2} \cdot 8 \cdot 6 = 24$. $24h = 120$.'
+        - id: pladder
+          prompt: 'A 13-foot ladder leans against a wall. Its foot is 5 feet from the wall. What angle does the ladder make with the ground? Round to the nearest degree. (Unit 4)'
+          fill: [['Angle:', '67°']]
+          box_w: 1.2
+          work: 1.4
+          answer: '$\cos^{-1}\left(\frac{5}{13}\right) \approx 67.4^\circ$.'
   selected: []
 
 plan: |
@@ -208,6 +211,6 @@ plan: |
   **In-class practice (5 min, on their own).** {ref:count}, the IL cool-down without pictures. Oblique triangular prism: 5 faces, 2 triangles and 3 parallelograms. Triangular pyramid: 4 triangles. Watch for "3 rectangles" on the oblique prism (the side faces lean, so they are parallelograms). Students can sketch first. Collect page 2.
 
 guide_notes: |
-  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 12 for a 30-minute class. Kept: the warm-up (now count and name the faces instead of drawing them), Activity 1 card sort (six drawn solids, two fixed sorts: {ref:cards}, {ref:right}), Activity 2's conjecture with the 3-pyramid cube from Additional Practice 3 instead of paper nets ({ref:cube}), the Lesson Summary (QuickNotes and figure), and cool-down #2-3 ({ref:count}). Cut: free card sorts, the Platonic solids extension, building nets (5.13 splits a prism into the 3 pyramids), and cool-down #1 (same as warm-up B). Practice: IL 1, a new right/oblique item (apex above the base but off center), IL 2, IL 5, IL 8. Cut IL 3 (3 pyramids into a 1-foot cube: {ref:cube} with new numbers), IL 4 (select bases: 5.11 practice 3), IL 6 (curved solid: 5.11 practice 4), IL 7 (volumes: 5.9 practice 3).
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 12 for a 30-minute class. Kept: the warm-up (now count and name the faces instead of drawing them), Activity 1 card sort (six drawn solids, two fixed sorts: {ref:cards}, {ref:right}), Activity 2's conjecture with the 3-pyramid cube from Additional Practice 3 instead of paper nets ({ref:cube}), the Lesson Summary (QuickNotes and figure), and cool-down #2-3 ({ref:count}). Cut: free card sorts, the Platonic solids extension, building nets (5.13 splits a prism into the 3 pyramids), and cool-down #1 (same as warm-up B). Practice: IL 1, a new right/oblique item (apex above the base but off center), IL 2, IL 5 (new numbers: $AB = 10$, $AC = 6$, $V = 120$, so it isn't 5.11's triangle), and a Unit 4 inverse-cosine ladder item (Dec 3 audit: replaced IL 8, a repeat of 5.4's circle-area move). Cut IL 3 (3 pyramids into a 1-foot cube: {ref:cube} with new numbers), IL 4 (select bases: 5.11 practice 3), IL 6 (curved solid: 5.11 practice 4), IL 7 (volumes: 5.9 practice 3).
 
   **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept everyday words ("point", "top" for apex; "leans" for oblique), names in any order ("pyramid, oblique, pentagon base"), and "1 circle" or "1 flat face" for the cone.

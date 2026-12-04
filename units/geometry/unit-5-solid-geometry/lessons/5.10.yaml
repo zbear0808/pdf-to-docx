@@ -3,7 +3,7 @@ id: '5.10'
 title: 'Cross-sections and volume'
 notes_title: 'Cross-sections and volume'
 framing: >-
-  If a stack of coins leans to the side, does it hold less metal?
+  Does $V = Bh$ still work when a prism leans?
 materials: 'Calculator, pencil'
 numbering: auto
 headings: warmup
@@ -43,7 +43,7 @@ sections:
         target: LT1
         type: cr
         demand: pwc
-        prompt: 'The two prisms have congruent bases with area $B$ and the same height $h$. The first is a **right** prism: its sides meet the base at right angles. The second is an **oblique** prism: it leans. A plane parallel to the bases cuts both prisms. Find the area of each shaded cross-section, the area if the plane moves higher, and the volume of each prism. Are the volumes equal?'
+        prompt: 'The two prisms have congruent bases with area $B$ and the same height $h$. The first is a **right** prism: its sides meet the base at right angles. The second is an **oblique** prism: it leans. A plane parallel to the bases cuts both prisms. Are the volumes equal?'
         figure: '5.10_shift'
         fill:
           - ['Cross-section:', '$B$']
@@ -68,7 +68,7 @@ sections:
           - ['Equal volumes? (yes or no)', 'yes']
         box_w: 0.9
         frame:
-          - ['Both have height 6, and', 'every cross-section has area 12', '.', 2.6]
+          - ['Both have height 6, and', 'every cross-section has area 12', '.', 2.4]
       - id: pair2
         minutes: 4
         target: LT1
@@ -95,7 +95,7 @@ sections:
         fill:
           - ['Equal volumes? (yes or no)', 'no']
         box_w: 0.9
-        box: 0.65
+        box: 0.9
         answer: '... the cone''s cross-sections are small circles, but the cylinder''s still have radius 2. The cone''s are smaller at every height, so it has less volume.'
 
   - kind: notes
@@ -111,7 +111,7 @@ sections:
         demand: dm
         prompt: 'Sketch two solids that are not identical but have the same volume. Label the measurements that show the volumes are equal.'
         draw:
-          height: 2.1
+          height: 3.0
           key_figure: '5.10_cooldown_key'
           key_fig_w: 1.8
           key_note: 'Sample: right and oblique prisms, base 3 by 2, height 4; both 24. Accept any pair with equal volumes.'
