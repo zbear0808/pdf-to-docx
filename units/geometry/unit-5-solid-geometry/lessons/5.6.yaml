@@ -86,7 +86,7 @@ sections:
         demand: dm
         prompt:
           - 'Any solid can be filled with small cubes, like this one. The solid is dilated with scale factor $k$, so each small cube is dilated too.'
-          - 'Explain why the volume of the solid is multiplied by $k^3$.'
+          - 'What is the volume of the solid multiplied by? Explain how you know.'
           - '*Optional start:* Each small cube ...'
         figure: '5.6_blocks'
         fig_w: 1.1
@@ -104,7 +104,7 @@ sections:
         type: cr
         demand: pwc
         prompt: 'A cube with 1-inch edges has volume 1 cubic inch. A cubic foot is a dilation of this cube with scale factor 12. How many cubic inches are in a cubic foot?'
-        work: 2.2
+        work: 1.8
         answer: '$1 \cdot 12^3 = 1{,}728$ cubic inches.'
       - id: triprism
         minutes: 3
@@ -119,8 +119,10 @@ sections:
           - ['Volume of the image:', '2,304 cubic cm']
         fill_cols: 1
         box_w: 1.5
-        work: 2.0
+        work: 2.4
 
+notes_figure: '5.6_cube2'
+notes_fig_w: 1.0
 quicknotes:
   - target: LT1
     title: 'I know that when a solid is dilated by a scale factor of $k$, its surface area is multiplied by $k^2$ and its volume is multiplied by $k^3$.'
@@ -152,13 +154,13 @@ practice:
     - cells:
         - id: pb
           target: LT1
-          prompt: 'A solid has volume 12 cubic units. It is dilated with scale factor $k$. Find the volume of the image for each value of $k$. Round to the nearest hundredth.'
+          prompt: 'A solid has volume 20 cubic units. It is dilated with scale factor $k$. Find the volume of the image for each value of $k$. Round to the nearest hundredth.'
           fill:
-            - ['$k = \frac{1}{4}$:', '0.19']
-            - ['$k = 0.4$:', '0.77']
-            - ['$k = 1$:', '12']
-            - ['$k = 1.2$:', '20.74']
-            - ['$k = \frac{5}{3}$:', '55.56']
+            - ['$k = \frac{1}{2}$:', '2.5']
+            - ['$k = 0.4$:', '1.28']
+            - ['$k = 1$:', '20']
+            - ['$k = 1.5$:', '67.5']
+            - ['$k = \frac{5}{3}$:', '92.59']
           fill_cols: 2
           box_w: 0.9
         - id: pd
@@ -176,7 +178,7 @@ practice:
           parts:
             - label: a.
               prompt: 'What might Kiran have done wrong?'
-              work: 0.5
+              work: 0.8
               answer: 'Kiran multiplied by $k = 3.5$. The volume is multiplied by $k^3$.'
             - label: b.
               prompt: 'What is the volume of the image?'
@@ -220,6 +222,6 @@ plan: |
   **In-class practice (5 min, on their own).** {ref:cubicft}: $12^3 = 1{,}728$. {ref:triprism}: $84 \cdot 16 = 1{,}344$ and $36 \cdot 64 = 2{,}304$. Watch for $36 \cdot 4$ or $84 \cdot 64$ (the two rules swapped). Collect page 2.
 
 guide_notes: |
-  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 6 for a 30-minute class. Kept: the warm-up (Math Talk cube volumes, as boxes), Activity 1 (the cube table, split into surface area {ref:sa} and volume {ref:vol}; the $k = 4$ row cut), the Lesson Summary prism ({ref:prism}), Activity 2 #1 ({ref:blocks}), Activity 2 #2 (the triangular prism, now in-class {ref:triprism}), and the cool-down ({ref:cubicft}). Cut: the Sierpinski extension. Practice: IL 1, 6, 2, 5, 3. Cut IL 4 (repeats 5.5's area-to-scale-factor table), IL 7 (frustum cross-section sketch, 5.3), IL 8 (hexagon in a circle needs regular polygon area, not taught in this course's Unit 4), IL 9 (Unit 1 parallel lines).
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 6 for a 30-minute class. Kept: the warm-up (Math Talk cube volumes, as boxes), Activity 1 (the cube table, split into surface area {ref:sa} and volume {ref:vol}; the $k = 4$ row cut), the Lesson Summary prism ({ref:prism}), Activity 2 #1 ({ref:blocks}), Activity 2 #2 (the triangular prism, now in-class {ref:triprism}), and the cool-down ({ref:cubicft}). Cut: the Sierpinski extension. Practice: IL 1, 6, 2, 5, 3. Practice 3 (IL 2) uses volume 20 and $k = \frac{1}{2}, 0.4, 1, 1.5, \frac{5}{3}$ instead of IL's 12 and $\frac{1}{4}, 0.4, 1, 1.2, \frac{5}{3}$, so it doesn't mirror 5.4 practice 1. {ref:blocks} asks what the volume is multiplied by (Dec 3 audit): the old wording printed $k^3$ on the page with {ref:vol}. Cut IL 4 (repeats 5.5's area-to-scale-factor table), IL 7 (frustum cross-section sketch, 5.3), IL 8 (hexagon in a circle needs regular polygon area, not taught in this course's Unit 4), IL 9 (Unit 1 parallel lines).
 
-  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers without units when the number is right, decimal commas, "times 8" or "8 times bigger", and fractions or rounded decimals in practice 2.
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers without units when the number is right, decimal commas, "times 8" or "8 times bigger", and fractions or rounded decimals in practice 3.

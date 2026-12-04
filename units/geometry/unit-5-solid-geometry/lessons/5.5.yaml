@@ -47,7 +47,7 @@ sections:
         type: cr
         demand: pwc
         prompt:
-          - 'A painting is 1 foot by 1 foot, so its area is 1 square foot. The artist has paint for 9 square feet. She makes a dilated copy of the painting with area 9 square feet.'
+          - 'A painting is 1 foot by 1 foot, so its area is 1 square foot. The artist makes a dilated copy of the painting with area 9 square feet.'
           - 'A dilation multiplies the area by $k^2$. Find the scale factor $k$.'
         fill:
           - ['$k^2 =$', '9']
@@ -57,14 +57,13 @@ sections:
 
   - kind: partner
     target: LT2
-    intro: 'Round to the nearest tenth.'
     items:
       - id: table
         minutes: 3
         target: LT2
         type: cr
         demand: pwc
-        prompt: 'The artist makes more dilated copies of the 1-square-foot painting. Find the scale factor for each area.'
+        prompt: 'The artist makes more dilated copies of the 1-square-foot painting. Find the scale factor for each area. Round to the nearest tenth.'
         table:
           header: ['Area (sq ft)', '4', '16', '25', '2']
           row_label: 'Scale factor'
@@ -93,7 +92,7 @@ sections:
             fill:
               - ['The area was multiplied by', '9']
               - ['$k =$', '3']
-            fill_cols: 2
+            fill_cols: 1
             box_w: 0.9
             work: 0
           - label: b.
@@ -114,16 +113,16 @@ sections:
         type: cr
         demand: pwc
         prompt: 'A toy train set has a model of a real building. The front of the model has area 1 square foot. The front of the real building has area 400 square feet. The real building is a dilation of the model. Find the scale factor.'
-        work: 1.8
+        work: 2.4
         answer: '$k^2 = 400$, so $k = \sqrt{400} = 20$.'
-      - id: circle
+      - id: pentagon
         minutes: 2
         target: LT1
         type: cr
         demand: pwc
-        prompt: 'A circle has area 3 square inches. It is dilated, and the image has area 48 square inches. Find the scale factor.'
+        prompt: 'A pentagon has area 72 square centimeters. It is dilated, and the image has area 8 square centimeters. Find the scale factor.'
         work: 1.8
-        answer: '$48 \div 3 = 16$, so $k = \sqrt{16} = 4$.'
+        answer: '$8 \div 72 = \frac{1}{9}$, so $k = \sqrt{\frac{1}{9}} = \frac{1}{3}$.'
 
 notes_figure: '5.5_notes'
 notes_fig_w: 1.6
@@ -145,17 +144,6 @@ practice:
   title: 'Scaling and unscaling: practice'
   rows:
     - cells:
-        - id: pa
-          target: LT1
-          prompt: 'A circle with area $8\pi$ square centimeters is dilated. The image has area $32\pi$ square centimeters. What is the scale factor?'
-          choices: ['2', '4', '8', '16']
-          choice_cols: 4
-          key: A
-          distractors:
-            B: 'divided the areas but did not take the square root'
-            C: 'used the 8 from the original area'
-            D: 'squared 4 instead of taking its square root'
-          answer: '$32\pi \div 8\pi = 4$, and $\sqrt{4} = 2$.'
         - id: pb
           target: LT1
           prompt: 'A trapezoid has area 100 square units. What scale factor gives an image with each area?'
@@ -167,6 +155,22 @@ practice:
             - ['4:', '$\frac{1}{5}$']
           fill_cols: 2
           box_w: 0.9
+          layout_ok: 'the five boxes stack in a half-width cell (fill_cols needs 0.9 in boxes); the built row is even with item 2'
+        - id: pe
+          prompt: 'Select **all** the expressions that give the measure of $\angle A$. (Unit 4)'
+          figure: '5.5_p5'
+          fig_w: 1.4
+          select_all: true
+          choices:
+            - '$\cos^{-1}\left(\frac{28}{53}\right)$'
+            - '$\cos^{-1}\left(\frac{45}{53}\right)$'
+            - '$\sin^{-1}\left(\frac{28}{53}\right)$'
+            - '$\sin^{-1}\left(\frac{45}{53}\right)$'
+            - '$\tan^{-1}\left(\frac{28}{45}\right)$'
+            - '$\tan^{-1}\left(\frac{45}{28}\right)$'
+          choice_cols: 2
+          key: 'A, D, F'
+          answer: 'From $\angle A$: adjacent 28, opposite 45, hypotenuse 53.'
     - cells:
         - id: pc
           target: LT2
@@ -186,6 +190,18 @@ practice:
           box_w: 0.9
           answer: 'Lines: perimeter is multiplied by $k$ (B, C). Curves: area is multiplied by $k^2$ (D), and $k = \sqrt{x \div 6}$ (A).'
     - cells:
+        - id: pa
+          target: LT1
+          prompt: 'A circle with area $8\pi$ square centimeters is dilated. The image has area $32\pi$ square centimeters. What is the scale factor?'
+          choices: ['2', '4', '8', '16']
+          choice_cols: 4
+          key: A
+          distractors:
+            B: 'divided the areas but did not take the square root'
+            C: 'used the 8 from the original area'
+            D: 'squared 4 instead of taking its square root'
+          answer: '$32\pi \div 8\pi = 4$, and $\sqrt{4} = 2$.'
+          work: 0.9
         - id: pd
           prompt:
             - 'A triangle has area 100 square inches. It is dilated with scale factor 0.25. Mai says the image has area 25 square inches. Lin says the image has area 6.25 square inches. (Lesson 5.4)'
@@ -196,29 +212,14 @@ practice:
               work: 0
             - label: b.
               prompt: 'What did the other student do?'
-              work: 1.2
+              work: 0.7
               answer: 'Mai multiplied by $k = 0.25$, not by $k^2 = 0.0625$.'
-        - id: pe
-          prompt: 'Select **all** the expressions that give the measure of $\angle A$. (Unit 4)'
-          figure: '5.5_p5'
-          fig_w: 1.4
-          select_all: true
-          choices:
-            - '$\cos^{-1}\left(\frac{28}{53}\right)$'
-            - '$\cos^{-1}\left(\frac{45}{53}\right)$'
-            - '$\sin^{-1}\left(\frac{28}{53}\right)$'
-            - '$\sin^{-1}\left(\frac{45}{53}\right)$'
-            - '$\tan^{-1}\left(\frac{28}{45}\right)$'
-            - '$\tan^{-1}\left(\frac{45}{28}\right)$'
-          choice_cols: 2
-          key: 'A, D, F'
-          answer: 'From $\angle A$: adjacent 28, opposite 45, hypotenuse 53.'
   selected: []
 
 plan: |
   **Overview.** In 5.4 students saw that a dilation with scale factor $k$ multiplies the area by $k^2$. Today they run it backward: from two areas to the scale factor, and they graph scale factor against area. Lesson 5.6 moves to solids (surface area and volume). Calculators out.
 
-  **Core idea.** Students see that to undo "area times $k^2$" they divide the areas and take the square root, so the scale factor grows like $\sqrt{x}$, not like a line. Spend whole-class time on {ref:canvas} and the {ref:graph} share ("Is it a line?"). Printed so you can move past them: the square root term (warm-up box, with a different number), the rule "a dilation multiplies the area by $k^2$" in {ref:canvas}, the table frame in {ref:table}, labeled axes with the point (1, 1) in {ref:graph}, and the "multiplied by" box in {ref:backward} part a. The in-class practice, {ref:toy} and {ref:circle}, checks the backward move alone; {ref:circle} needs the divide step first.
+  **Core idea.** Students see that to undo "area times $k^2$" they divide the areas and take the square root, so the scale factor grows like $\sqrt{x}$, not like a line. Spend whole-class time on {ref:canvas} and the {ref:graph} share ("Is it a line?"). Printed so you can move past them: the square root term (warm-up box, with a different number), the rule "a dilation multiplies the area by $k^2$" in {ref:canvas}, the table frame in {ref:table}, labeled axes with the point (1, 1) in {ref:graph}, and the "multiplied by" box in {ref:backward} part a. The in-class practice, {ref:toy} and {ref:pentagon}, checks the backward move alone; {ref:pentagon} needs the divide step first, and the image is smaller.
 
   **Objective.** Students will find a scale factor from an original area and an image area and describe the graph of scale factor against area. **Standards.** G-SRT.A.1b, F-IF.C.7b. SMP 2, 7.
 
@@ -229,7 +230,7 @@ plan: |
   | 3-7 | Together: Problem {num:canvas} | Teacher + class |
   | 7-19 | With a partner: Problems {num:table}-{num:backward} | Pairs, 1 min share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice: Problems {num:toy}-{num:circle} | Students, on their own |
+  | 22-27 | In-class practice: Problems {num:toy}-{num:pentagon} | Students, on their own |
   | 27-29 | Collect, assign practice | Teacher |
 
   **Warm-up (3 min).** Read the box. "Square root" names the number that times itself gives the area. For 10, students use the $\sqrt{\ }$ key: 3.16, so 3.2. Ask "Is 3.2 times 3.2 exactly 10?" (10.24, close.)
@@ -245,9 +246,9 @@ plan: |
 
   **QuickNotes (3 min).** Students turn to page 2 only now. Read together; tie the formula to {ref:backward} and the graph bullets to {ref:graph}.
 
-  **In-class practice (5 min, on their own).** {ref:toy}: $\sqrt{400} = 20$. {ref:circle}: $48 \div 3 = 16$, then $\sqrt{16} = 4$. Watch for $k = 16$ in {ref:circle}. Collect page 2.
+  **In-class practice (5 min, on their own).** {ref:toy}: $\sqrt{400} = 20$. {ref:pentagon}: $8 \div 72 = \frac{1}{9}$, then $\sqrt{\frac{1}{9}} = \frac{1}{3}$. Watch for $k = 9$ (divided the wrong way; the image is smaller, so $k < 1$) and $k = \frac{1}{9}$ (forgot the square root). Collect page 2.
 
 guide_notes: |
-  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 5 for a 30-minute class. The warm-up is the IL 5.4 warm-up (square roots), which fits this lesson. Kept: Activity 2 #1-4 ({ref:canvas}, {ref:table}, {ref:graph}; areas changed to 4, 16, 25, 2), the cool-down ({ref:toy}). New: {ref:backward} (original area not 1, and $k < 1$) and {ref:circle}. Cut: the Transamerica warm-up (5.4's forward move with a heavy reading load), Activity 3 (rate of change with primer bottles and the perimeter function; "steep, then flatter" stays in the {ref:graph} share and the QuickNotes), and the extension. Activity 1 (Mai and Lin) moved to practice 4 as 5.4 review. Practice: IL 1, 2, 3, then Activity 1, then IL 7 (written with $\cos^{-1}$, as in Unit 4). Cut IL 4 and 5 (5.4 repeats), IL 6 (5.4 practice covers it).
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 5 for a 30-minute class. The warm-up is the IL 5.4 warm-up (square roots), which fits this lesson. Kept: Activity 2 #1-4 ({ref:canvas}, {ref:table}, {ref:graph}; areas changed to 4, 16, 25, 2), the cool-down ({ref:toy}). New: {ref:backward} (original area not 1, and $k < 1$) and {ref:pentagon} (a shape that gets smaller; a pentagon, so it doesn't repeat practice 4's circle). Cut: the Transamerica warm-up (5.4's forward move with a heavy reading load), Activity 3 (rate of change with primer bottles and the perimeter function; "steep, then flatter" stays in the {ref:graph} share and the QuickNotes), and the extension. Activity 1 (Mai and Lin) moved to practice 5 as 5.4 review. Practice order (rows paired by height): 1 trapezoid (IL 2), 2 $\angle A$ (IL 7, written with $\cos^{-1}$, as in Unit 4), 3 graphs (IL 3), 4 circle (IL 1), 5 Mai and Lin. Cut IL 4 and 5 (5.4 repeats), IL 6 (5.4 practice covers it).
 
   **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept decimals or fractions (0.5 or $\frac{1}{2}$), 3.16 for 3.2, a curve that passes near the points, and "no" or "it bends" for the line question.

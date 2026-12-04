@@ -30,7 +30,7 @@ def warmup() -> Figure:
     f.dots([A, B, C, D, B2, C2, D2])
     f.label(A, "A", direction=(-1, -1))
     f.label(B, "B", direction=(0, -1))
-    f.label(C, "C", direction=(1, 1))
+    f.label(C, "C", direction=(1, -1))
     f.label(D, "D", direction=(-1, 0))
     f.label(B2, "B'", direction=(1, -1))
     f.label(C2, "C'", direction=(1, 1))

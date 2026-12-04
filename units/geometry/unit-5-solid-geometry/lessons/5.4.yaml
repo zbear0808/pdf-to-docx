@@ -80,8 +80,8 @@ sections:
         figure: '5.4_blob'
         parts:
           - label: a.
-            prompt: 'What happens to the area of each rectangle? What does that tell you about the area of the shape?'
-            work: 0.55
+            prompt: 'What happens to the area of each rectangle? What does that tell you about the area of the shape? *Optional start:* The shape is made of ...'
+            work: 0.9
             answer: 'Each rectangle''s area is multiplied by $k^2$. The rectangles make up the shape, so the shape''s area is multiplied by $k^2$ too.'
           - label: b.
             prompt: 'A circle has area 20 square inches. It is dilated with scale factor 6. Find the area of the image.'
@@ -99,7 +99,7 @@ sections:
         type: cr
         demand: pwc
         prompt: 'A 6-inch-by-10-inch rectangle is dilated with scale factor 3. Find the area of the image.'
-        work: 1.6
+        work: 2.2
         answer: '$60 \cdot 3^2 = 540$ square inches (or $18 \cdot 30 = 540$).'
       - id: hexagon
         minutes: 2
@@ -135,18 +135,8 @@ practice:
             - ['$k = 1$:', '12']
             - ['$k = \frac{1}{4}$:', '$\frac{3}{4}$']
             - ['$k = 1.2$:', '17.28']
-          fill_cols: 2
+          fill_cols: 5
           box_w: 0.9
-        - id: pd
-          prompt: 'Select the solid whose cross sections are dilations of one two-dimensional shape, using a point directly above the shape as the center and scale factors from 0 to 1. (Lesson 5.3)'
-          choices: ['cone', 'cube', 'cylinder', 'prism']
-          choice_cols: 2
-          key: A
-          distractors:
-            B: 'every cross section of a cube is the same size (scale factor 1)'
-            C: 'every cross section of a cylinder is the same circle'
-            D: 'the cross sections of a prism are all the same size'
-          answer: 'Cone: the cross sections shrink to the apex.'
     - cells:
         - id: pb
           target: LT1
@@ -171,9 +161,20 @@ practice:
           prompt:
             - 'A circle with radius 1 has area $\pi$ square units. Explain why a circle with radius $r$ has area $\pi r^2$ square units.'
             - '*Optional start:* A circle with radius $r$ is a dilation of the circle with radius 1 with scale factor ...'
-          box: 2.5
+          work: 2.4
           answer: '... $r$. A dilation with scale factor $r$ multiplies the area by $r^2$, so the area is $\pi \cdot r^2$.'
     - cells:
+        - id: pd
+          prompt: 'Each cross section of a solid is a dilation of its base. The center is a point directly above the base, and the scale factors go from 0 to 1. Which solid is it? (Lesson 5.3)'
+          choices: ['cone', 'cube', 'cylinder', 'prism']
+          choice_cols: 2
+          key: A
+          distractors:
+            B: 'every cross section of a cube is the same size (scale factor 1)'
+            C: 'every cross section of a cylinder is the same circle'
+            D: 'the cross sections of a prism are all the same size'
+          answer: 'Cone: the cross sections shrink to the apex.'
+          layout_ok: 'multiple choice next to the item 5 figure; the room under it is fine'
         - id: pe
           prompt:
             - 'Tyler and Jada want to find $x$, the length of side $BC$. Tyler writes $\tan 56^\circ = \dfrac{8}{x}$. Jada wants an equation with $x$ on top.'
