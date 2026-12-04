@@ -8,6 +8,7 @@ materials: 'Scientific calculator (degree mode), pencil'
 numbering: auto
 headings: warmup
 numbering_after_notes: continue
+notes_height: 2.0
 source: 'This unit: 4.5 Student Notes.md, 4.5 Practice Problems.md, 4.5 Notes Filled In.md (teacher key); requirements.md.'
 targets:
   - id: LT1
@@ -95,7 +96,7 @@ sections:
         prompt: 'Find the length of $\overline{AC}$. Round to the nearest hundredth.'
         figure: '4.5_partner_2'
         fill: [['$AC \approx$', '7.78 cm']]
-        work: 1.0
+        work: 0.8
         answer: '$\sin 40^\circ = 5/AC$, so $AC = 5/\sin 40^\circ \approx 7.78$ cm.'
       - id: p3
         minutes: 3
@@ -105,7 +106,7 @@ sections:
         prompt: 'Find the length of $\overline{DE}$. Round to the nearest hundredth.'
         figure: '4.5_partner_3'
         fill: [['$DE \approx$', '7.15']]
-        work: 1.0
+        work: 0.8
         answer: '$\tan 50^\circ = DE/6$, so $DE = 6 \tan 50^\circ \approx 7.15$.'
       - id: need
         minutes: 3
@@ -115,10 +116,11 @@ sections:
         prompt:
           - 'What do you need to know to find the missing sides of a right triangle? Explain how you would use it.'
           - '*Optional start:* I need to know ...'
-        box: 1.5
+        box: 1.2
         answer: 'One acute angle and one side. Name the sides from the angle, pick the ratio that uses the side I have and the side I need, then solve. (Two sides also work: use the Pythagorean Theorem.)'
 
   - kind: notes
+    new_page: false
 
   - kind: apply
     target: LT2
@@ -135,7 +137,7 @@ sections:
           - ['$BC \approx$', '2.39']
           - ['$AC \approx$', '6.58']
         fill_cols: 3
-        work: 1.5
+        work: 0.8
         answer: '$\angle A = 90^\circ - 70^\circ = 20^\circ$. $BC = 7 \cos 70^\circ \approx 2.39$. $AC = 7 \sin 70^\circ \approx 6.58$.'
 
 quicknotes:
@@ -162,21 +164,21 @@ practice:
           parts:
             - label: a.
               prompt: 'Show that this is a right triangle.'
-              work: 0.3
-              answer: '$8^2 + 15^2 = 64 + 225 = 289 = 17^2$, so it is a right triangle.'
+              work: 0.25
+              answer: '$8^2 + 15^2 = 289 = 17^2$'
             - label: b.
               prompt: 'Find the measures of the acute angles.'
-              work: 0.35
-              answer: '$\tan^{-1}(8/15) \approx 28.07^\circ$ and $90^\circ - 28.07^\circ = 61.93^\circ$.'
+              work: 0.25
+              answer: '$\tan^{-1}(8/15) \approx 28.07^\circ$, $61.93^\circ$'
     - cells:
         - id: pr2
           layout_ok: 'paired with Problem 1 the kite prints under the text and the row gets taller'
           target: LT2
           prompt: 'Kiran stakes his kite string into the ground. The string is 18 feet long and makes a $30^\circ$ angle with the ground. How high is the kite?'
           figure: '4.5_pr2'
-          fig_w: 1.6
+          fig_w: 1.3
           fill: [['Height:', '9 ft']]
-          work: 0.3
+          work: 0.2
           answer: '$h = 18 \sin 30^\circ = 9$ ft.'
     - cells:
         - id: pr3
@@ -230,14 +232,14 @@ practice:
           target: LT2
           prompt: 'Find the lengths of $AD$ and $BD$.'
           figure: '4.5_pr6'
-          fig_w: 2.1
+          fig_w: 1.8
           fill:
             - ['$BD =$', '5']
             - ['$AD \approx$', '2.08']
           fill_cols: 2
           box_w: 0.9
-          work: 0.35
-          answer: '$BD = \sqrt{13^2 - 12^2} = 5$. $\tan C = \tfrac{5}{12}$, so $AD = 5 \cdot \tfrac{5}{12} \approx 2.08$.'
+          work: 0.25
+          answer: '$BD = 5$, $AD = 5 \tan C = 5(5/12)$'
     - heading: 'SBA review'
       cells:
         - id: pr7
@@ -279,12 +281,12 @@ plan: |
   - {ref:need} is the core idea in words. Look for one acute angle, one side, and the side you have and the side you need. Accept everyday words.
   - MLL supports: word bank, a labeled figure on every problem, the optional start in {ref:need}, Turn and Talk in any language before writing, share-out in English. "Leg" means a side next to the right angle, not a body part.
 
-  **QuickNotes (3 min).** Hand out page 3 (QuickNotes and {ref:solve}) now: its LT2 bullets answer {ref:need}. Start with one pair's answer, then read the notes. $\theta$ means "the angle."
+  **QuickNotes (3 min).** The QuickNotes and {ref:solve} are at the bottom of page 2, under {ref:need} (teacher's one-off exception, Dec 3: the LT2 bullets answer {ref:need}). Have pairs finish {ref:need} before you read the notes; they can fold the page or cover the notes until then. Start with one pair's answer, then read the notes. $\theta$ means "the angle."
 
-  **In-class practice (5 min, on their own).** {ref:solve} with the QuickNotes; the partner ratio bank is not on this page. Look for the right ratio for each side: from the $70^\circ$ angle, $BC$ is adj (cos) and $AC$ is opp (sin), both with the hyp. Watch for tan with the hypotenuse, or $BC$ and $AC$ swapped. If many students pick the wrong ratio, start 4.6 with a quick label-the-sides sort. Collect page 3.
+  **In-class practice (5 min, on their own).** {ref:solve} with the QuickNotes. The partner ratio bank is on the same page, which is fine: the ratio choice is still the student's. Look for the right ratio for each side: from the $70^\circ$ angle, $BC$ is adj (cos) and $AC$ is opp (sin), both with the hyp. Watch for tan with the hypotenuse, or $BC$ and $AC$ swapped. If many students pick the wrong ratio, start 4.6 with a quick label-the-sides sort. Collect the sheet.
 
 guide_notes: |
-  **Compact layout (Dec 3).** Handout still 3 pages: the LT2 QuickNotes bullet "You need one acute angle and one side" answers {ref:need}, so the notes can't share page 2 with it, and pages 1-2 can't hold everything before the notes. {ref:solve} prints its figure beside the text. Practice: figures beside their text, select-all choices in symbols (same measurements), choices in rows, shorter key answers, title shortened. No problem, number, or scaffold changed.
+  **Compact layout (Dec 3).** Handout 3 → 2 pages. The QuickNotes (`new_page: false`) and {ref:solve} sit under {ref:need} on page 2. The teacher allowed this as a one-off exception for 4.5 ("Allow it, 2 pages"), even though the LT2 bullet "You need one acute angle and one side" answers {ref:need}. {ref:solve} prints its figure beside the text, with work 0.8 in. Practice: figures beside their text, select-all choices in symbols (same measurements), choices in rows, shorter key answers, title shortened. No problem, number, or scaffold changed.
 
   **Nov 19: cut for the core idea.** Printed the rocket triangle (the warm-up now names two sides and picks an estimate instead of drawing), the 7-24-25 triangle with its Pythagorean check (the sketch problem and the right-triangle part are cut, so {ref:ratios} is one problem), the {ref:p2} triangle (was a sketch from words), and the three ratios above the partner problems. {ref:p1} moved to Together so the ratio choice is modeled once. Cut the extension and its "If you finish early" line, the partner intro (talk move and hints), and the section subtitles. The Check your understanding item is partner {ref:need} again (source Activity 2 #5) with one open box; its 3-box frame gave the answer. Practice unchanged.
 
