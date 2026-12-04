@@ -116,7 +116,7 @@ practice:
           figure: 3.13_p3
           fig_w: 2.0
           answer: '$\frac{12}{h} = \frac{h}{3}$, $h^2 = 36$, $h = 6$'
-          work: 0.8
+          work: 0.6
         - n: 4
           prompt:
             - '$\overline{A''B''} \parallel \overline{AB}$, so $\triangle CA''B'' \sim \triangle CAB$ (AA).'
@@ -125,20 +125,20 @@ practice:
           figure: 3.13_p4
           fig_w: 1.7
           answer: '$CA = 12 \cdot 2.5 = 30$, $A''A = 30 - 12 = 18$'
-          work: 0.7
+          work: 0.5
     - heading: SBA review
       cells:
         - n: 5
           prompt: 'Hassan has twice as many five-dollar bills as one-dollar bills in his wallet. He has 33 dollars in all. How many of each bill does he have?'
           answer: ['$x + 5(2x) = 33$, $x = 3$', '3 ones, 6 fives']
-          work: 1.4
+          work: 1.0
         - n: 6
           prompt: ['Solve the system by graphing.', '$y = x - 2$', '$y = x^2 - x - 2$']
           figure: 3.13_p7
-          fig_w: 2.4
+          fig_w: 2.2
           answer: '$(0, -2)$ and $(2, 0)$'
           work: 0.1
-  selected: [[1, 'A, E'], [3, '6'], [5, '3 ones, 6 fives']]
+  selected: []
 
 plan: |
   **Overview.** Last lesson of Unit 3. Students already know AA (3.9) and the Pythagorean theorem. Today they see that the altitude from the right angle splits a right triangle into two smaller triangles that are similar to it and to each other. Then they use matching sides to find lengths.

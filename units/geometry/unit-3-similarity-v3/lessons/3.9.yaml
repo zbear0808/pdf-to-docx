@@ -93,7 +93,7 @@ practice:
           figure: 3.9_pr1
           fig_w: 2.3
           layout: stacked
-          work: 0.5
+          work: 0.4
           answer: ['$\triangle ABC\sim\triangle DFE$ (AA), $k=18\div6=3$.', '$DF=8\cdot3=24$']
         - n: 2
           prompt: ['In $\triangle ABC$, $m\angle A=35^\circ$ and $m\angle B=20^\circ$.', 'So $m\angle C=180^\circ-35^\circ-20^\circ=125^\circ$.', 'Select **all** the triangles that are similar to $\triangle ABC$.']
@@ -106,7 +106,7 @@ practice:
           figure: 3.9_pr3
           fig_w: 2.1
           layout: stacked
-          work: 0.7
+          work: 0.4
           answer: ['Yes. $\angle A\cong\angle D$ (both $36^\circ$) and $\angle ACB\cong\angle DCE$.', 'So $\triangle ABC\sim\triangle DEC$ by AA.']
         - n: 4
           prompt: 'Decide if each statement must be true, is maybe true, or cannot be true. Explain.'
@@ -122,13 +122,13 @@ practice:
               fill: [['Choice:', 'maybe true']]
               box_w: 1.4
               work: 0.3
-              answer: 'Yes if both are $45^\circ$-$45^\circ$-$90^\circ$ (AA). Otherwise not.'
+              answer: 'Only if both are $45^\circ$-$45^\circ$-$90^\circ$.'
     - cells:
         - n: 5
           prompt: ['The sides of parallelograms $ABCD$ and $WXYZ$ are proportional: $\dfrac{WX}{AB}=\dfrac{3}{2}$ and $\dfrac{XY}{BC}=\dfrac{9}{6}=\dfrac{3}{2}$.', 'Are the parallelograms similar? Explain how you know.']
           figure: 3.9_pr7
           fig_w: 1.5
-          work: 0.5
+          work: 0.35
           answer: 'We can''t tell. No angles are given. If $\angle A\cong\angle W$, they are similar. If not, they are not.'
     - heading: SBA review
       cells:
@@ -136,7 +136,7 @@ practice:
           prompt: 'Write an equation in slope-intercept form for the line with slope 2 that passes through $(-4,-3)$.'
           work: 0.5
           answer: ['$-3=2(-4)+b$, so $b=5$', '$y=2x+5$']
-  selected: [[1, '24'], [2, 'A, C, D'], [3, 'yes (AA)'], [4, 'a. cannot; b. maybe'], [5, 'can''t tell'], [6, '$y=2x+5$']]
+  selected: []
 
 plan: |
   **Overview.** Students know similarity as a dilation followed by rigid motions (3.6-3.7) and ASA from Unit 2. Today they find that two pairs of congruent angles are enough (AA) and explain why with a dilation plus ASA. Lesson 3.11 uses AA to prove the side splitter theorem; 3.13 uses it for the altitude to the hypotenuse.
