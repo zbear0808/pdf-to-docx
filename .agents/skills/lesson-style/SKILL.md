@@ -79,6 +79,7 @@ Less is more when first making lessons, so cut down on repetitive problems. A fi
 - No item repeats a handout item or another practice item with new numbers. Spaced review of earlier lessons is fine. An exact copy of another lesson's item gets cut from the later lesson; route it to that lesson's owner.
 - Keep each distinct skill at least once and the hardest, most interesting item.
 - Every practice set gets a full practice key; `selected` names only items that exist.
+- The student "answers to selected problems" block may be dropped (`selected` empty) when it's what pushes the practice set onto a second page (teacher, Dec 3).
 
 ### 5b. AP Statistics homework (Period 5, Math Medic lessons)
 
