@@ -1,71 +1,215 @@
-# Lesson 5.17 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.17'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.17'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Volume and density'
+notes_title: 'Density'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  Why does a kilogram of feathers take up so much more space than a kilogram of steel?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 17 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'Density is the ratio of mass to volume (mass ÷ volume). Objects of the same size can have different masses, and the same mass can take up very different volumes.'
+    able_to: 'Find the density of a solid by first finding its volume, and use density to find a mass or a volume.'
+    standard: 'G-MG.A.2, G-GMD.A.3'
+  - id: LT2
+    understand: 'An object floats in water when its density is less than the density of water, 1 gram per cubic centimeter.'
+    able_to: 'Decide whether a solid floats or sinks from its mass and its dimensions.'
+    standard: 'G-MG.A.2'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: warmup
+        minutes: 3
+        target: LT1
+        type: sr
+        demand: mem
+        prompt: 'Think about 1,000 kilograms of feathers and 1,000 kilograms of steel.'
+        fill:
+          - ['Which has more mass? (feathers / steel / the same)', 'the same']
+          - ['Which takes up more space? (feathers / steel / the same)', 'feathers']
+        fill_cols: 1
+        box_w: 1.2
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: pillow
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.17_example'
-        answer: TODO
-  - kind: partner
-    items:
-      - minutes: 11
-        target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
-  - kind: apply
-    items:
-      - minutes: 5
-        target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt:
+          - '**Density** = mass ÷ volume. It tells how much mass is packed into each unit of volume.'
+          - 'The feathers in a pillow have a mass of 0.059 kg. The pillow is a rectangular prism. Find the density of the feathers in kilograms per cubic meter (kg/m³).'
+        figure: '5.17_pillow'
+        fig_w: 1.9
+        fill:
+          - ['Volume $\approx$', '0.0236 m³']
+          - ['Density $\approx$', '2.5 kg/m³']
+        fill_cols: 2
+        box_w: 1.1
 
+  - kind: partner
+    target: LT1
+    items:
+      - id: anchor
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'A steel anchor is a square pyramid with a mass of 30 kg. Find the density of steel. Use $V = \frac{1}{3}Bh$.'
+        figure: '5.17_anchor'
+        fig_w: 1.45
+        fill:
+          - ['Volume $\approx$', '0.00373 m³']
+          - ['Density $\approx$', '8,000 kg/m³']
+        fill_cols: 2
+        box_w: 1.2
+        answer: '$\frac{1}{3}(0.2)^2(0.28) \approx 0.00373$; $30 \div 0.00373 \approx 8{,}036$'
+      - id: thousand
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'Use your densities from {ref:pillow} and {ref:anchor}. What volume do 1,000 kg of feathers fill? What volume do 1,000 kg of steel fill?'
+        fill:
+          - ['Feathers:', 'about 400 m³']
+          - ['Steel:', 'about 0.12 m³']
+        fill_cols: 2
+        box_w: 1.3
+        frame:
+          - ['In the warm-up, the feathers take up more space because', 'their density is much less: the same 1,000 kg is spread over about 3,000 times the volume', '.', 3.6]
+        answer: 'Volume = mass ÷ density: $1{,}000 \div 2.5 = 400$, $1{,}000 \div 8{,}036 \approx 0.12$'
+
+  - kind: notes
+
+  - kind: apply
+    target: LT2
+    items:
+      - id: lime
+        minutes: 5
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt:
+          - 'The density of water is 1 gram per cm³. An object floats if its density is less than 1 g/cm³ and sinks if it is greater.'
+          - 'A lime is a sphere with mass 90 grams. Will the lime sink or float? Explain or show your reasoning. The volume of a sphere is $V = \frac{4}{3}\pi r^3$.'
+        figure: '5.17_lime'
+        fig_w: 1.0
+        box: 1.6
+        answer: '$V = \frac{4}{3}\pi(2.5)^3 \approx 65.4$ cm³. Density $= 90 \div 65.4 \approx 1.38$ g/cm³, more than 1, so the lime sinks.'
+
+notes_height: 1.9
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I know that the density of an object is the ratio between its mass and its volume.'
+    bullets:
+      - 'Density = mass ÷ volume. Units: kg/m³ or g/cm³.'
+      - 'Example: a baseball and an apple each have volume 200 cm³. Baseball: $145 \div 200 = 0.725$ g/cm³. Apple: $100 \div 200 = 0.5$ g/cm³. The baseball is more dense.'
+  - target: LT2
+    title: 'I can solve problems involving density and volume.'
+    bullets:
+      - 'To find the density of a solid, first find its volume with the formula for its shape.'
+      - 'Mass = density × volume. Volume = mass ÷ density.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Volume and density: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pr1
+          target: LT1
+          prompt: 'A metal washer has an inner diameter of $\frac{1}{4}$ inch and an outer diameter of $\frac{3}{4}$ inch. It is $\frac{1}{4}$ inch thick. The metal has a density of 0.285 pound per cubic inch. How much do 5 washers weigh? Round to the nearest hundredth.'
+          figure: '5.17_p1'
+          fig_w: 1.15
+          fill:
+            - ['Volume of 1 washer $\approx$', '0.0982 in³']
+            - ['5 washers weigh about', '0.14 lb']
+          fill_cols: 1
+          box_w: 1.1
+          answer: '$\pi(0.375^2 - 0.125^2)(0.25) \approx 0.0982$; $5 \cdot 0.285 \cdot 0.0982 \approx 0.14$'
+        - id: pr2
+          target: LT1
+          prompt: 'A cell is a sphere with radius 0.001 cm, so its volume is about $4.19 \times 10^{-9}$ cm³. Cells have a density of 1.1 grams per cm³. A koala has a mass of about 6 kg, or 6,000 grams. About how many cells are in a koala?'
+          fill:
+            - ['Mass of 1 cell $\approx$', '$4.6 \times 10^{-9}$ g']
+            - ['Cells in a koala $\approx$', '$1.3 \times 10^{12}$']
+          fill_cols: 1
+          box_w: 1.3
+          work: 0.9
+          answer: '$1.1 \cdot 4.19 \times 10^{-9} \approx 4.6 \times 10^{-9}$; $6{,}000 \div (4.6 \times 10^{-9}) \approx 1.3 \times 10^{12}$ (about 1.3 trillion)'
+    - cells:
+        - id: pr3
+          target: LT2
+          prompt: 'The density of water is 1 g/cm³. A toy is a rectangular prism 1 cm by 2 cm by 2 cm with a mass of 3 grams. Will it sink or float? Explain.'
+          work: 1.0
+          answer: 'Volume 4 cm³. Density $3 \div 4 = 0.75$ g/cm³ is less than 1: floats.'
+        - id: pr4
+          prompt: 'A cube and a sphere both have volume 512 cubic units. Which has the greater surface area? Explain. (Lesson 5.16)'
+          work: 1.0
+          answer: 'The cube. Its edge is 8, so SA = 384. A sphere is more compact: $r \approx 4.96$, SA $\approx 309.5$.'
+    - cells:
+        - id: pr5
+          prompt: 'A right cone has a base with diameter 10 units. Its volume is $100\pi$ cubic units. How long is a segment from the apex to the edge of the base? (Lesson 5.15)'
+          choices: ['5 units', '12 units', '13 units', '15 units']
+          choice_cols: 2
+          key: C
+          distractors:
+            A: 'gave the radius'
+            B: 'gave the height, not the slant segment'
+            D: 'added the radius and the diameter (5 + 10)'
+          answer: '$\frac{1}{3}\pi(25)h = 100\pi$, so $h = 12$; $\sqrt{5^2 + 12^2} = 13$.'
+        - id: pr6
+          prompt: 'A pyramid has height 4 inches and volume 40 cubic inches. Select **all** the figures that could be its base. (Lesson 5.14)'
+          select_all: true
+          choices:
+            - 'a 5 in by 2 in rectangle'
+            - 'a 3 in by 10 in rectangle'
+            - 'a triangle with height 10 in and base 3 in'
+            - 'a right triangle with one leg 5 in and hypotenuse 13 in'
+            - 'a heart shape with area 30 in²'
+          key: 'B, D, E'
+          answer: '$40 = \frac{1}{3}B(4)$, so $B = 30$ in². D: the other leg is 12, area $\frac{1}{2}(5)(12) = 30$.'
+  selected: [['1', '0.14 lb'], ['3', 'floats'], ['5', 'C']]
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** Second lesson of Section E (Let's put it to work). Students have volume formulas for every solid (5.9-5.15). Today volume meets mass: density = mass ÷ volume. Lesson 5.18 graphs scale factor against volume.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that density = mass ÷ volume, so to compare materials they first find each solid's volume, and the same relationship runs backward (volume = mass ÷ density). Spend whole-class time on {ref:pillow} (what "per cubic meter" means) and the {ref:thousand} share (it answers the warm-up). Printed so you can move past them: every length already in meters and every mass in kg (no unit conversion), the density definition in {ref:pillow}, and $V = \frac{1}{3}Bh$ in {ref:anchor}. The in-class practice, {ref:lime}, is the IL cool-down with the sphere formula printed.
+
+  **Objective.** Students will find densities of solids from their dimensions and masses and use density to find a volume or decide if an object floats. **Standards.** G-MG.A.2, G-GMD.A.3. SMP 4, 6.
+
+  **Quick look (29 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:pillow} | Teacher + class |
+  | 8-19 | With a partner: Problems {num:anchor}-{num:thousand} | Students (pairs), 2 min share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 22-27 | In-class practice: Problem {num:lime} | Students, on their own |
+  | 27-29 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Hands up: who said steel for "more mass"? Both are 1,000 kg, so the masses are the same. The feathers take up far more space. Keep the everyday words students use ("feathers are fluffy, spread out, light") on the board; in Together they become "less dense".
+
+  **Together (5 min, doc camera).** {ref:pillow}. Volume: $0.66 \cdot 0.51 \cdot 0.07 \approx 0.0236$ m³. Density: $0.059 \div 0.0236 \approx 2.5$ kg/m³. Say it in words: "Each cubic meter of feathers has about 2.5 kg." A cubic meter is about the size of a dishwasher box.
+
+  **With a partner (11 min).** {ref:anchor} (4 min), {ref:thousand} (5 min), share (2 min). Turn and talk in any language, then share in English.
+  - {ref:anchor}: Watch for: $B = 0.2$ instead of $0.2^2 = 0.04$, or leaving out the $\frac{1}{3}$ (gives about 2,700). Accept answers from 8,000 to 8,040.
+  - {ref:thousand}: Assessing: "Density is kg for each m³. How many m³ hold 1,000 kg?" Advancing (stuck): "If each m³ holds 2.5 kg, how many m³ hold 5 kg?" Watch for: multiplying $1{,}000 \cdot 2.5$. Share: 400 m³ of feathers is about the size of a classroom; 0.12 m³ of steel fits in a small box.
+  - MLL supports: the labeled pillow and anchor figures; "mass" (how heavy, in kg or g) vs. "volume" (how much space); "dense" as "packed tight"; gestures for spread out vs. packed.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now. Read together. Tie "mass ÷ volume" to {ref:pillow} and "volume = mass ÷ density" to {ref:thousand}. The baseball and apple show same volume, different mass.
+
+  **In-class practice (5 min, on their own).** {ref:lime} with the QuickNotes, no partner. $V \approx 65.4$ cm³, density $\approx 1.38$ g/cm³, sinks. Full credit: a density compared with 1, or the mass compared with the mass of 65.4 cm³ of water (65.4 g). Watch for: $90 \div 2.5$ (dividing by the radius) and comparing 90 with 65.4 with no reason. Collect page 2.
+
+guide_notes: |
+  **Source changes (Dec 3).** Built from IL Geometry Unit 5 Lesson 17, cut to 30 minutes (requirements.md §4). The warm-up is the IL warm-up with a second question (which takes up more space). Activity 1 gives every length in meters and the pillow mass as 0.059 kg (IL gives cm and grams); its questions 3 and 4 are {ref:thousand}. Cut: Are You Ready for More? (iridium pencil) and Activity 2 (aquarium: hollow-cylinder volume, gallons, fish per 100 gallons), since it is a second density context with heavy routine work; practice 1 (the washer) keeps the hollow-cylinder case. The cool-down is {ref:lime}.
+
+  **Practice.** IL practice problems 1, 2a, 3, 4, 6, 7. Cut IL 2b (hippo: same move as the koala), IL 5 (a second 5.16 review), IL 8 ($V = Bh$ select all, review of 5.9), IL 9 (perpendicular lines, Unit 1, off-target). Practice 2 prints the cell volume so the item is about density, not scientific notation.
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept home-language words, everyday words ("packed", "heavy for its size"), rounded answers (2.5 or 2.50; 8,000 or 8,036), and a correct comparison with water's mass instead of density on {ref:lime}.

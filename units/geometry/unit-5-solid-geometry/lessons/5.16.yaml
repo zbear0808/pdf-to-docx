@@ -1,71 +1,231 @@
-# Lesson 5.16 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.16'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.16'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Surface area and volume'
+notes_title: 'Same volume, different surface area'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  For the same amount of space inside, what shape uses the least outside?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 16 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'Solids with the same volume can have very different surface areas. For a fixed volume, compact shapes (close to a cube, or a sphere) have the least surface area, and long thin or flat wide shapes have the most.'
+    able_to: 'Find and compare the surface areas of prisms with the same volume, and design a prism with a large or small surface area for its volume.'
+    standard: 'G-MG.A.3, G-GMD.A.3'
+  - id: LT2
+    understand: 'The surface area to volume ratio, $\text{SA} \div V$, gives the square units of surface for each cubic unit of volume.'
+    able_to: 'Compute $\text{SA} \div V$ and use it to explain a real situation.'
+    standard: 'G-MG.A.1, G-MG.A.3'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: warmup
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt: 'Find the volume and the surface area of the box. The surface area is the total area of all 6 faces.'
+        figure: '5.16_box'
+        fig_w: 1.7
+        fill:
+          - ['Volume:', '30 cm³']
+          - ['Surface area:', '62 cm²']
+        fill_cols: 2
+        box_w: 1.0
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: v48
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.16_example'
-        answer: TODO
-  - kind: partner
-    items:
-      - minutes: 11
-        target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
-  - kind: apply
-    items:
-      - minutes: 5
-        target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'Each rectangular prism has volume 48 cubic units. Find the surface area of each prism.'
+        fill:
+          - ['1 by 1 by 48:', '194 units²']
+          - ['2 by 4 by 6:', '88 units²']
+          - ['3 by 4 by 4:', '80 units²']
+        fill_cols: 3
+        box_w: 1.0
 
+  - kind: partner
+    target: LT1
+    items:
+      - id: battery
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: dm
+        prompt: 'Look back at {ref:v48}.'
+        parts:
+          - label: a.
+            prompt: 'Which prism has the least surface area? Describe its shape.'
+            fill: [['Least surface area:', '3 by 4 by 4']]
+            box_w: 1.1
+            frame:
+              - ['Its shape is close to a', 'cube', '.', 1.3]
+          - label: b.
+            prompt: 'A battery holds a lithium block shaped like a rectangular prism, with volume 48 mm³. More surface area stores more energy. Find a prism with surface area greater than 194 mm².'
+            fill:
+              - ['Dimensions:', '0.5 by 1 by 96 (sample)']
+              - ['Surface area:', '289 mm² (sample)']
+            fill_cols: 2
+            box_w: 1.85
+      - id: animals
+        minutes: 4
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt:
+          - 'Model an elephant as a sphere and a snake as a cylinder. $\text{SA} \div V$ (surface area ÷ volume) tells how many square feet of skin there are for each cubic foot of body. A snake gets its heat from the sun through its skin.'
+          - 'Elephant: $V \approx 381.7$ ft³, $\text{SA} \approx 254.5$ ft². Snake: $V \approx 0.094$ ft³, $\text{SA} \approx 1.95$ ft².'
+        figure: '5.16_animals'
+        fig_w: 2.3
+        fill:
+          - ['Elephant $\text{SA} \div V \approx$', '0.67']
+          - ['Snake $\text{SA} \div V \approx$', '20.7']
+        fill_cols: 2
+        box_w: 0.9
+        frame:
+          - ['The snake''s shape helps because', 'about 31 times as much skin per ft³ as the elephant, so heat gets in fast', '.', 3.2]
+
+  - kind: notes
+
+  - kind: apply
+    target: LT1
+    items:
+      - id: cool
+        minutes: 5
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'Each prism has volume 216 cubic units. Which prism has the least surface area? Explain or show your reasoning.'
+        figure: '5.16_cool'
+        fig_w: 2.7
+        box: 2.0
+        answer: 'Prism A. Surface areas: A $= 6(36) = 216$, B $= 2(16 + 54 + 54) = 248$, C $= 2(16 + 13.5 + 216) = 491$. A is a cube, the most compact shape.'
+
+notes_height: 1.9
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can use surface area and volume relationships to solve problems.'
+    bullets:
+      - 'Solids with the same volume can have very different surface areas.'
+      - 'For a fixed volume, a prism close to a cube has the least surface area. Long thin prisms and flat wide prisms have the most.'
+      - 'A sphere has even less surface area than a cube with the same volume.'
+  - target: LT2
+    title: 'I can compare surface area to volume.'
+    bullets:
+      - 'Surface area to volume ratio: $\text{SA} \div V$ = square units of surface for each cubic unit of volume.'
+      - 'A larger ratio means more surface for the size: the object heats up or cools down faster.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Surface area and volume: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pr1
+          target: LT1
+          prompt: 'These solids all have the same volume. Which has the least surface area?'
+          figure: '5.16_p1'
+          fig_w: 3.1
+          choices: ['cube', 'tall prism', 'sphere', 'cylinder']
+          choice_cols: 2
+          key: C
+          distractors:
+            A: 'knows the cube is best among prisms, but a sphere is even more compact'
+            B: 'thinks a narrow solid uses less surface'
+            D: 'picked the round solid with flat ends'
+          answer: 'A sphere has the least surface area for its volume.'
+        - id: pr3
+          target: LT1
+          prompt: 'Two pieces of ice have the same volume but different shapes. The piece with more surface area cools a drink faster.'
+          parts:
+            - label: a.
+              prompt: 'Describe two pieces of ice with the same volume and different surface areas.'
+              work: 0.7
+              answer: 'Sample: a 2 cm cube (SA 24 cm²) and a 1 by 1 by 8 cm stick (SA 34 cm²), both 8 cm³.'
+            - label: b.
+              prompt: 'Which piece cools a drink faster?'
+              work: 0.4
+              answer: 'The one with more surface area (the stick).'
+    - cells:
+        - id: pr2
+          target: LT2
+          prompt: 'Prism A is 3 in by 4 in by 8 in. Prism B is 5 in by 5 in by 6 in.'
+          parts:
+            - label: a.
+              prompt: 'Before you calculate, predict which prism has the greater surface area to volume ratio, $\text{SA} \div V$.'
+              fill: [['Prediction:', 'A (longer and thinner)']]
+              box_w: 1.9
+            - label: b.
+              prompt: 'Find the surface area, the volume, and $\text{SA} \div V$ for each prism.'
+              fill:
+                - ['A: SA', '136 in²']
+                - ['$V$', '96 in³']
+                - ['$\text{SA} \div V \approx$', '1.42']
+                - ['B: SA', '170 in²']
+                - ['$V$', '150 in³']
+                - ['$\text{SA} \div V \approx$', '1.13']
+              fill_cols: 3
+              box_w: 0.95
+              answer: 'A has the greater ratio: it is farther from a cube.'
+    - cells:
+        - id: pr5
+          prompt: 'A cone-shaped cup has its circular base on top and its tip at the bottom. The radius is 12 in and the height is 8 in. Water fills it to a height of 2 in. What fraction of the cup''s volume is filled? (Lesson 5.14)'
+          fill: [['Fraction:', '$\frac{1}{64}$']]
+          box_w: 1.0
+          work: 0.6
+          answer: 'The water is a cone dilated by $\frac{2}{8}$: $\left(\frac{1}{4}\right)^3 = \frac{1}{64}$.'
+        - id: pr4
+          prompt: 'The figure is rotated 360° around the vertical axis. Each small square is 1 inch long. Find the volume of the solid. Round to the nearest tenth. (Lesson 5.15)'
+          figure: '5.16_p4'
+          fig_w: 1.2
+          fill: [['Volume:', '37.7 in³']]
+          box_w: 1.1
+          work: 0.6
+          answer: 'Cylinder ($r = 2$, $h = 2$) on a cone ($r = 2$, $h = 3$): $8\pi + 4\pi = 12\pi \approx 37.7$'
+  selected: [['1', 'C'], ['3', 'A: 136, 96, 1.42; B: 170, 150, 1.13'], ['5', '37.7 in³']]
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** Section E (Let's put it to work) starts here. Students have the volume formulas for every solid (5.9-5.15) and know surface area from middle school. Today they hold the volume fixed and watch the surface area change. Lesson 5.17 uses volume for density; 5.18 graphs scale factor against volume.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that prisms with the same volume can have very different surface areas, and the closer a solid is to a cube (or a sphere), the less surface area it has for its volume. Spend whole-class time on {ref:v48} (the three surface areas side by side) and the {ref:battery} share. Printed so you can move past them: the three sets of dimensions in {ref:v48} (all volume 48), the volumes and surface areas of the elephant and snake in {ref:animals} (sphere and cylinder formulas aren't today's point), and the meaning of $\text{SA} \div V$. The in-class practice, {ref:cool}, is the IL cool-down.
+
+  **Objective.** Students will compare surface areas of solids with the same volume and use $\text{SA} \div V$ to explain a real situation. **Standards.** G-MG.A.1, G-MG.A.3, G-GMD.A.3. SMP 4, 7.
+
+  **Quick look (29 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:v48} | Teacher + class |
+  | 8-19 | With a partner: Problems {num:battery}-{num:animals} | Students (pairs), 1 min share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 22-27 | In-class practice: Problem {num:cool} | Students, on their own |
+  | 27-29 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Volume $5 \cdot 2 \cdot 3 = 30$ cm³. Surface area: three pairs of faces, $2(10 + 15 + 6) = 62$ cm². Point at each pair on the figure (front and back, top and bottom, the two ends). Watch for: adding only three faces (31).
+
+  **Together (5 min, doc camera).** {ref:v48}. Do 1 by 1 by 48 together: $2(1 \cdot 1 + 1 \cdot 48 + 1 \cdot 48) = 194$. Students do the other two (88, 80). Ask "Same volume. Why are these so different?" Sketch the long 1 by 1 by 48 stick next to the 3 by 4 by 4 block.
+
+  **With a partner (11 min).** {ref:battery} (5 min), {ref:animals} (4 min), share (2 min). Turn and talk in any language, then share in English.
+  - {ref:battery}a: Assessing: "Which edges are almost the same?" Accept "a box", "a cube", "chunky".
+  - {ref:battery}b: Advancing (stuck at whole numbers): "Can an edge be 0.5 mm?" Any prism with volume 48 and more than 194 mm² is correct. Watch for: dimensions whose product isn't 48. Share two answers: a long stick and a thin sheet. Both are far from a cube.
+  - {ref:animals}: Read the context first (3-Reads: "What is this about? What do we find? What numbers matter?"). Watch for: $V \div \text{SA}$ instead of $\text{SA} \div V$. Ask "Which animal has more skin for its size? Why is that good for a cold-blooded snake?" Elephants are warm-blooded: a small ratio keeps heat in.
+  - MLL supports: the labeled box, sphere, and snake figures; "face" (flat side of a solid, not a person's face), "surface" (the outside), "ratio" as "for each"; gestures for long and thin vs. chunky.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now. Read together. Tie "close to a cube" to {ref:battery}a and the ratio to {ref:animals}. The sphere bullet: a sphere is even more compact than a cube.
+
+  **In-class practice (5 min, on their own).** {ref:cool} with the QuickNotes, no partner. Full credit: Prism A with the three surface areas (216, 248, 491), or a clear "A is a cube, the most compact" argument. Watch for: choosing C because it is "thin" (thin means more surface, not less). Collect page 2.
+
+guide_notes: |
+  **Source changes (Dec 3).** Built from IL Geometry Unit 5 Lesson 16, cut to 30 minutes (requirements.md §4). The warm-up (fencing, 180 ft) is replaced by a box surface-area review that sets up {ref:v48}. Activity 1's class chart uses three set prisms with volume 48 (Lesson 5.6 already used the 3 by 4 by 5 prism with volume 60). The battery question is {ref:battery}b. Activity 2 (elephant and snake) keeps the ratio and its meaning, with the volumes and surface areas printed. Activity 3 (strength), the extension (Are You Ready for More), and the Lesson Summary's 216 prisms are cut (the summary's numbers answer the cool-down). The cool-down is {ref:cool}.
+
+  **Practice.** IL practice problems 1, 3, 2, 6, 4 (in that print order). Cut IL 5 (needs a triangle area from an angle, IL Unit 4 Lessons 11-12, not taught), IL 7 (one-step pyramid formula, covered in 5.13-5.15), IL 8 (same move as 5.8 practice: surface area to volume of a dilated cone).
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept home-language words, everyday shape words ("stick", "sheet", "chunky", "like a box"), and decimal or rounded ratios.
