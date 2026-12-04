@@ -1,71 +1,228 @@
-# Lesson 5.10 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.10'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.10'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Cross-sections and volume'
+notes_title: 'Cross-sections and volume'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  If a stack of coins leans to the side, does it hold less metal?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 10 (Student Task Statements, Cool-down, Practice Problems, Additional Practice 4); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'If two solids have the same height and their cross-sections have equal areas at every height, the solids have the same volume (Cavalieri''s Principle). Sliding a prism or cylinder from right to oblique keeps its volume, so $V = Bh$ works for oblique prisms and cylinders, with $h$ measured at a right angle to the base.'
+    able_to: 'Decide whether two solids have equal volumes by comparing their heights and cross-section areas, and find the volume of an oblique prism or cylinder.'
+    standard: 'G-GMD.A.1, G-GMD.A.3'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: coins
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt: 'Stacks A and B have the same 10 coins. In stack B, each coin is slid over a little. Are the heights the same or different? Is the amount of metal the same or different?'
+        figure: '5.10_coins'
+        fill:
+          - ['Heights:', 'same']
+          - ['Metal:', 'same']
+        fill_cols: 2
+        box_w: 1.0
+        frame:
+          - ['How can you tell?', 'Same coins, slid over', '', 2.0]
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: shift
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.10_example'
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'The two prisms have congruent bases with area $B$ and the same height $h$. The first is a **right** prism: its sides meet the base at right angles. The second is an **oblique** prism: it leans. A plane parallel to the bases cuts both prisms. Find the area of each shaded cross-section, the area if the plane moves higher, and the volume of each prism. Are the volumes equal?'
+        figure: '5.10_shift'
+        fill:
+          - ['Cross-section:', '$B$']
+          - ['Higher up:', '$B$']
+          - ['Each volume:', '$Bh$']
+          - ['Equal?', 'yes']
+        fill_cols: 2
+        box_w: 0.9
+        fig_w: 2.0
+
   - kind: partner
+    target: LT1
     items:
-      - minutes: 11
+      - id: pair1
+        minutes: 3
         target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
+        type: cr
+        demand: pwc
+        prompt: 'Do the cylinder and the prism have equal volumes?'
+        figure: '5.10_pair1'
+        fill:
+          - ['Equal volumes? (yes or no)', 'yes']
+        box_w: 0.9
+        frame:
+          - ['Both have height 6, and', 'every cross-section has area 12', '.', 2.6]
+      - id: pair2
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'Find the height and volume of the oblique cylinder and the volume of the right cylinder. Leave $\pi$ in your answers. Are the volumes equal?'
+        figure: '5.10_pair2'
+        fill:
+          - ['Oblique height:', '7']
+          - ['Oblique volume:', '$63\pi$']
+          - ['Right volume:', '$90\pi$']
+          - ['Equal?', 'no']
+        fill_cols: 2
+        box_w: 0.9
+      - id: pair3
+        minutes: 4
+        target: LT1
+        type: cr
+        demand: dm
+        prompt:
+          - 'The cylinder and the cone have the same base and the same height. Do they have equal volumes? Explain using cross-sections.'
+          - '*Optional start:* Near the top, ...'
+        figure: '5.10_pair3'
+        fill:
+          - ['Equal volumes? (yes or no)', 'no']
+        box_w: 0.9
+        box: 0.65
+        answer: '... the cone''s cross-sections are small circles, but the cylinder''s still have radius 2. The cone''s are smaller at every height, so it has less volume.'
+
+  - kind: notes
+    new_page: true
+
   - kind: apply
+    target: LT1
     items:
-      - minutes: 5
+      - id: sketch
+        minutes: 5
         target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: dm
+        prompt: 'Sketch two solids that are not identical but have the same volume. Label the measurements that show the volumes are equal.'
+        draw:
+          height: 2.1
+          key_figure: '5.10_cooldown_key'
+          key_fig_w: 1.8
+          key_note: 'Sample: right and oblique prisms, base 3 by 2, height 4; both 24. Accept any pair with equal volumes.'
 
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I know that if two solids have equal-area cross-sections at all heights, they have the same volumes.'
+    bullets:
+      - '**Cavalieri''s Principle:** two solids with the same height, and cross-sections with equal areas at every height, have the same volume.'
+      - 'A **right** prism or cylinder has sides at right angles to its base. An **oblique** one leans.'
+      - 'Sliding a stack of paper over doesn''t change its volume. So $V = Bh$ works for right and oblique prisms and cylinders.'
+      - 'The height $h$ is measured straight up, at a right angle to the base, not along the slanted side.'
+      - 'Same base and same height is not enough. The cross-sections have to match at every height.'
+notes_figure: '5.10_notes'
+notes_fig_w: 1.8
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Cross-sections and volume: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pvase
+          target: LT1
+          prompt: 'This vase has a base with area $B$ square inches and a height of $h$ inches. Which statement is true?'
+          figure: '5.10_vase'
+          choices:
+            - 'Its volume is less than $Bh$ cubic inches.'
+            - 'Its volume is equal to $Bh$ cubic inches.'
+            - 'Its volume is greater than $Bh$ cubic inches.'
+            - 'You cannot compare its volume to $Bh$.'
+          key: C
+          answer: 'Every cross-section above the base is bigger than $B$.'
+        - id: pjuice
+          prompt: 'One juice container is a cylinder with radius 3.5 cm and height 12.5 cm. Another is a rectangular prism 6.4 cm long, 4 cm wide, and 12.5 cm tall. Which holds more juice? Round to the nearest tenth. (Lesson 5.9)'
+          fill:
+            - ['Cylinder:', '481.1 cm³']
+            - ['Prism:', '320 cm³']
+            - ['Holds more:', 'cylinder']
+          fill_cols: 1
+          box_w: 1.3
+          answer: '$\pi \cdot 3.5^2 \cdot 12.5 \approx 481.1$; $6.4 \cdot 4 \cdot 12.5 = 320$.'
+    - cells:
+        - id: pzig
+          target: LT1
+          prompt: 'This glass vase is 10 inches tall. Every cross-section parallel to the base is a rectangle 6 inches by 3 inches.'
+          figure: '5.10_zigzag'
+          parts:
+            - label: a.
+              prompt: 'Pretend the glass has no thickness. What is the volume of the vase?'
+              fill: [['Volume:', '180 cubic in']]
+              box_w: 1.4
+              work: 0
+              answer: '$6 \cdot 3 \cdot 10$.'
+            - label: b.
+              prompt: 'The glass is $\frac{1}{2}$ inch thick on each side and on the bottom. How much space is inside the vase? Show your reasoning.'
+              fill: [['Space inside:', '95 cubic in']]
+              box_w: 1.4
+              work: 0.7
+              answer: 'Inside, the cross-sections are 5 by 2 and the height is 9.5: $5 \cdot 2 \cdot 9.5 = 95$.'
+        - id: psort
+          target: LT1
+          prompt: 'A rectangular prism has a base with area 16 cm² and a height of 5 cm. Each solid below also has a base with area 16 cm² and a height of 5 cm. Select **all** the solids with the same volume as the rectangular prism. Explain your choice.'
+          select_all: true
+          choices: ['triangular prism', 'cylinder', 'square pyramid', 'oblique rectangular prism']
+          key: 'A, B, D'
+          work: 1.3
+          answer: 'Each has cross-sections with area 16 at every height, so volume 80 cm³. The pyramid''s cross-sections get smaller.'
+    - heading: SBA review
+      cells:
+        - id: pdil
+          prompt: 'A solid has volume 2 cubic units and surface area 10 square units. It is dilated, and the image has volume 128 cubic units. What is the surface area of the image? (Lesson 5.8)'
+          fill:
+            - ['Scale factor:', '4']
+            - ['Surface area of the image:', '160 sq units']
+          fill_cols: 2
+          box_w: 1.3
+          answer: '$128 \div 2 = 64 = 4^3$, so $k = 4$. $10 \cdot 4^2 = 160$.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** In 5.9 students used $V = Bh$ for right prisms and cylinders. Today they see why it also works when the solid leans: Cavalieri's Principle. 5.11 uses it on harder solids; 5.12-5.13 move to pyramids and cones. Calculators out.
+
+  **Core idea.** Students see that two solids with the same height and equal-area cross-sections at every height have the same volume, so an oblique prism or cylinder has volume $Bh$, with $h$ measured straight up. Spend whole-class time on {ref:shift} and the {ref:pair3} share. Printed so you can move past them: every length and $B = 12$ on the figures, the dashed height 7 with its right-angle mark in {ref:pair2}, and the shaded cross-sections in {ref:shift}. The in-class practice, {ref:sketch}, is open: students make their own example.
+
+  **Objective.** Students will decide whether two solids have equal volumes by comparing heights and cross-sections, and find the volume of an oblique cylinder. **Standards.** G-GMD.A.1, G-GMD.A.3. SMP 3, 7.
 
   **Quick look (30 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
-  | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:shift} | Teacher + class |
+  | 8-20 | With a partner: Problems {num:pair1}-{num:pair3} | Pairs, 1 min share |
+  | 20-23 | QuickNotes | Teacher + class |
+  | 23-28 | In-class practice: Problem {num:sketch} | Students, on their own |
+  | 28-30 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Intuition check. If you have a roll of coins or a stack of paper, slide it on the doc camera. Everyday words are the goal: "it's the same coins", "it just leans". Write one student phrase on the board; in {ref:shift} name it: a leaning solid is **oblique**.
+
+  **Together (5 min, doc camera).** {ref:shift}. Point at the shaded cross-sections: "Same shape as the base? Same area?" Move a ruler up and down as the plane: still $B$ at every height. Then: "Same height, same area at every height, so same amount of space." Write $V = Bh$ under both prisms. Name it Cavalieri's Principle only at the QuickNotes.
+
+  **With a partner (12 min).** {ref:pair1} (3 min), {ref:pair2} (4 min), {ref:pair3} (4 min). Turn and talk in any language, then share in English.
+  - Assessing: "What shape is a cross-section of the prism? Of the cylinder? What are their areas?" "Which number is the height of the oblique cylinder?"
+  - Advancing: "The shapes are different. Can the volumes still be equal?" "What if the oblique cylinder's slanted side were 7 instead?"
+  - Watch for: using 10 (the slanted side) as the height in {ref:pair2}; ask "Is 10 measured straight up?" Saying "same base and height, so equal" in {ref:pair3}; ask "What does a cross-section near the top of the cone look like?"
+  - Share: one pair explains {ref:pair3}. Revoice: "the cross-sections have to match at every height, not just at the bottom."
+  - MLL supports: labeled drawings (dashed lines are hidden edges or heights), the right-angle mark shows "straight up". **Right** here means "at a right angle", not the direction; **oblique** means leaning. "Cross-section" is the shape you see when you cut straight across.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now (the notes state the principle and the cone case, which answer Problems {num:shift}-{num:pair3}). Read together; point the paper-stack picture back to the warm-up coins.
+
+  **In-class practice (5 min, on their own).** {ref:sketch}. Any correct pair counts: a right and an oblique prism with the same base and height, a 2 by 6 by 2 box and a 4 by 3 by 2 box, a cylinder and a prism with equal base areas. Watch for two solids with the same base but different heights, or an oblique solid labeled with its slanted side. Collect page 2.
+
+guide_notes: |
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 10 for a 30-minute class. Kept: the warm-up (two coin stacks, as same/different boxes), Activity 1 (shifted prisms, {ref:shift}; the "sketch the cross-sections" part cut because the figure shades them), Activity 2 pairs 1, 2, and 6 ({ref:pair1}, {ref:pair2}, {ref:pair3}), the cool-down ({ref:sketch}), and the Lesson Summary (QuickNotes and the paper-stack figure). Cut: Activity 2 pairs 3, 4, and 5 (each is another slide of a solid, the same move as {ref:shift}), and the recomposition extension. Practice: IL 1, IL 2, IL 3, Additional Practice 4, IL 6. Cut IL 4 and 8 (naming solids: practice 3 does the same sort with numbers), IL 5 (hollow cylinder from a rotated rectangle: 5.9's move), IL 7 ($k$ from two surface areas: 5.7's move).
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers without units, decimal commas, everyday words ("it leans", "it gets skinny at the top"), and answers with $\pi$ as decimals ({ref:pair2}: about 197.9 and 282.7).

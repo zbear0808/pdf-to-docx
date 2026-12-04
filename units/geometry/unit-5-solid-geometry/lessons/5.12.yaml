@@ -1,71 +1,213 @@
-# Lesson 5.12 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.12'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.12'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Prisms and pyramids'
+notes_title: 'Prisms and pyramids'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  How is a pyramid like a prism, and how is it different?
+materials: 'Pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 12 (Student Task Statements, Cool-down, Practice Problems, Additional Practice 3); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: 'Prisms and cylinders have 2 congruent, parallel bases. Pyramids and cones have 1 base and an apex, the point where the other faces meet. Any of them can be right or oblique.'
+    able_to: 'Sort and name solids (base shape; prism, pyramid, cylinder, or cone; right or oblique) and describe their faces.'
+    standard: 'G-GMD.B.4'
+  - id: LT2
+    understand: '3 congruent pyramids can fill a cube, so each one has $\frac{1}{3}$ the volume of the prism with the same base and height (a conjecture; Lesson 5.13 shows it for every pyramid).'
+    able_to: 'Find the volume of one pyramid from the cube it helps fill.'
+    standard: 'G-GMD.A.1, G-GMD.A.3'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: faces
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt: 'For each solid, write the number of flat faces and their shapes.'
+        figure: '5.12_warmup'
+        fill:
+          - ['A:', '5: 1 square, 4 triangles']
+          - ['B:', '5: 2 triangles, 3 rectangles']
+          - ['C:', '1: a circle (and a curved side)']
+        fill_cols: 1
+        box_w: 2.5
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: cards
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.12_example'
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt:
+          - 'A **prism** or **cylinder** has 2 **bases**: congruent, parallel faces on opposite ends. A **pyramid** or **cone** has 1 base and an **apex**: one point where all the other faces meet.'
+          - 'Sort solids A-F.'
+        figure: '5.12_cards'
+        fill:
+          - ['2 bases:', 'A, B, E']
+          - ['1 base and an apex:', 'C, D, F']
+        fill_cols: 1
+        box_w: 1.1
+
   - kind: partner
+    target: LT1
     items:
-      - minutes: 11
+      - id: right
+        minutes: 4
         target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
+        type: cr
+        demand: pwc
+        prompt: 'Sort solids A-F in {ref:cards} again: right or oblique?'
+        fill:
+          - ['Right:', 'A, C, F']
+          - ['Oblique:', 'B, D, E']
+        fill_cols: 2
+        box_w: 1.1
+        frame:
+          - ['A cone is right when', 'its apex is straight above the center of its base', '.', 4.0]
+      - id: cube
+        minutes: 6
+        target: LT2
+        type: cr
+        demand: dm
+        prompt: 'These 3 congruent square pyramids fit together to make a cube with 3-inch edges. Each pyramid has a 3 by 3 square base. Its apex is 3 inches straight above one corner of the base.'
+        figure: '5.12_cube'
+        parts:
+          - label: a.
+            prompt: 'What fraction of the cube is one pyramid?'
+            fill: [['Fraction:', '$\frac{1}{3}$']]
+            box_w: 0.9
+            work: 0
+          - label: b.
+            prompt: 'What is the volume of one pyramid?'
+            fill: [['Volume:', '9 cubic in']]
+            box_w: 1.2
+            work: 0
+          - label: c.
+            prompt: 'Make a conjecture. How does the volume of a pyramid compare with the volume of a prism that has the same base and height?'
+            work: 0.75
+            answer: 'The pyramid has $\frac{1}{3}$ of the prism''s volume, so $V = \frac{1}{3}Bh$.'
+
+  - kind: notes
+
   - kind: apply
+    target: LT1
     items:
-      - minutes: 5
+      - id: count
+        minutes: 4
         target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
-        box: 1.5
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'How many faces does each solid have? What shapes are they? You can sketch each solid first.'
+        fill:
+          - ['Oblique triangular prism:', '5: 2 triangles, 3 parallelograms']
+          - ['Triangular pyramid:', '4: all triangles']
+        fill_cols: 1
+        box_w: 3.0
 
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can explain the relationships between pyramids, cones, prisms, and cylinders.'
+    bullets:
+      - 'A **prism** or **cylinder** has 2 congruent, parallel bases.'
+      - 'A **pyramid** or **cone** has 1 base and an **apex**, the point where the other faces meet.'
+      - '**Right:** the apex, or the center of the top base, is straight above the center of the base. **Oblique:** it is not, so the solid leans.'
+      - '3 congruent pyramids can fill a cube. So a pyramid has $\frac{1}{3}$ the volume of the prism with the same base and height. Lesson 5.13 shows this works for every pyramid.'
+notes_figure: '5.12_notes'
+notes_fig_w: 2.0
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Prisms and pyramids: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: pname
+          target: LT1
+          prompt: 'Give each solid a geometric name. Be as precise as you can.'
+          figure: '5.12_p1'
+          fill:
+            - ['A:', 'oblique pentagonal pyramid']
+            - ['B:', 'right triangular prism']
+            - ['C:', 'oblique cone']
+          fill_cols: 1
+          box_w: 2.2
+        - id: pright
+          target: LT1
+          prompt: 'The dashed segments meet the bases at right angles. The dots are the centers of the bases. Is each solid right or oblique? Explain how you know for A.'
+          figure: '5.12_p3'
+          fill:
+            - ['A:', 'oblique']
+            - ['B:', 'right']
+          fill_cols: 2
+          box_w: 0.9
+          work: 0.7
+          answer: 'The apex of A is above a point inside the base, but not above the center.'
+    - cells:
+        - id: pmatch
+          target: LT1
+          prompt: 'Each list is all the faces of one solid. Match each list with its solid: 1 right triangular prism, 2 oblique square prism, 3 triangular pyramid, 4 rectangular pyramid.'
+          fill:
+            - ['A. 2 congruent triangles and 3 rectangles:', '1']
+            - ['B. 4 triangles and 1 rectangle:', '4']
+            - ['C. 2 squares and 4 congruent parallelograms:', '2']
+            - ['D. 4 congruent equilateral triangles:', '3']
+          fill_cols: 1
+          box_w: 0.9
+          answer: 'A-1, B-4, C-2, D-3.'
+    - heading: SBA review
+      cells:
+        - id: ph
+          prompt: 'This prism has a right triangle for a base. The right angle is at $C$, $AB = 5$, and $AC = 4$. The volume of the prism is 54 cubic units. What is $h$? (Lesson 5.11)'
+          figure: '5.12_p4'
+          fill: [['$h =$', '9']]
+          box_w: 1.0
+          answer: '$BC = 3$, so $B = \frac{1}{2} \cdot 3 \cdot 4 = 6$. $6h = 54$.'
+        - id: pcircle
+          prompt: 'A circle with area $\pi$ square units is dilated with scale factor 5. What is the area of the image? (Lesson 5.4)'
+          fill: [['Area:', '$25\pi$ sq units']]
+          box_w: 1.4
+          answer: 'Area is multiplied by $5^2 = 25$.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** Students know prisms and cylinders, right and oblique (5.9-5.11). Today adds pyramids and cones: one base and an apex. The cube built from 3 pyramids sets up 5.13, where students show $V = \frac{1}{3}Bh$ for every pyramid and cone.
 
-  **Quick look (30 min).**
+  **Core idea.** Students see that a pyramid or cone has one base and an apex where a prism or cylinder has a second base, that right and oblique mean the same thing for all four, and that 3 pyramids fill a cube, so a pyramid holds $\frac{1}{3}$ of the matching prism. Printed so you can move past them: the six drawn solids (no cards to cut), the definitions of base and apex in {ref:cards}, and the pyramids' base and height in {ref:cube}. Spend whole-class time on the {ref:cards} sort and the {ref:cube} conjecture.
+
+  **Objective.** Students will sort and name prisms, pyramids, cylinders, and cones (right or oblique) and conjecture that a pyramid has $\frac{1}{3}$ the volume of the prism with the same base and height. **Standards.** G-GMD.B.4, G-GMD.A.1. SMP 3, 7.
+
+  **Quick look (29 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:cards} | Teacher + class |
+  | 8-19 | With a partner: Problems {num:right}-{num:cube} | Pairs, 1 min share |
   | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 22-27 | In-class practice: Problem {num:count} | Students, on their own |
+  | 27-29 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** Faces review. Ask "Does C have a flat face? How many?" Accept "the bottom circle and the round side."
+
+  **Together (5 min, doc camera).** {ref:cards}. Read the two definitions aloud and point to a base on A and an apex on C. Sort A and C with the class, then students finish. "B is a cylinder that leans. Does leaning change how many bases it has?"
+
+  **With a partner (11 min).** {ref:right} (4 min), {ref:cube} (6 min). Turn and talk in any language, then share in English.
+  - Assessing: "Where is the center of the base of D? Is the apex above it?" "How many pyramids make the cube? What is the cube's volume?"
+  - Advancing: "Could a pyramid have its apex above the base and still be oblique?" (Yes: above the base but not above the center; practice 2.) "Would 3 pyramids always fill a prism, or only this cube?" (5.13 answers it.)
+  - Watch for: calling B or E a pyramid because it leans; calling a cone with a slanted side "oblique" when the apex is over the center; dividing 27 by 4 in {ref:cube} (counting the cube's faces).
+  - Share: one pair reads their {ref:cube} conjecture. Revoice it as "one third of base times height". Don't prove it today.
+  - MLL supports: "apex" is the top point; "base" here is not the bottom of the page, it is the face the solid is named for. **Right** means a right angle, not the direction. Labeled drawings; dashed lines are hidden edges.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now (the notes state the $\frac{1}{3}$ conjecture, the answer to {ref:cube}). Read together; tie the last bullet to {ref:cube}.
+
+  **In-class practice (5 min, on their own).** {ref:count}, the IL cool-down without pictures. Oblique triangular prism: 5 faces, 2 triangles and 3 parallelograms. Triangular pyramid: 4 triangles. Watch for "3 rectangles" on the oblique prism (the side faces lean, so they are parallelograms). Students can sketch first. Collect page 2.
+
+guide_notes: |
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 12 for a 30-minute class. Kept: the warm-up (now count and name the faces instead of drawing them), Activity 1 card sort (six drawn solids, two fixed sorts: {ref:cards}, {ref:right}), Activity 2's conjecture with the 3-pyramid cube from Additional Practice 3 instead of paper nets ({ref:cube}), the Lesson Summary (QuickNotes and figure), and cool-down #2-3 ({ref:count}). Cut: free card sorts, the Platonic solids extension, building nets (5.13 splits a prism into the 3 pyramids), and cool-down #1 (same as warm-up B). Practice: IL 1, a new right/oblique item (apex above the base but off center), IL 2, IL 5, IL 8. Cut IL 3 (3 pyramids into a 1-foot cube: {ref:cube} with new numbers), IL 4 (select bases: 5.11 practice 3), IL 6 (curved solid: 5.11 practice 4), IL 7 (volumes: 5.9 practice 3).
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept everyday words ("point", "top" for apex; "leans" for oblique), names in any order ("pyramid, oblique, pentagon base"), and "1 circle" or "1 flat face" for the cone.

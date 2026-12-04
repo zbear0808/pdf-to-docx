@@ -1,71 +1,217 @@
-# Lesson 5.11 (scaffold). Replace every TODO, then: uv run lesson-builder check <unit> -l '5.11'
-# Fields: templates/unit/lessons/example.yaml and .agents/skills/lesson-builder/references/api_cheatsheet.md
+schema_version: 1
 id: '5.11'
-title: 'TODO title'
-notes_title: 'TODO topic for the QuickNotes page'
+title: 'Prisms practice'
+notes_title: 'Prisms practice'
 framing: >-
-  TODO: one or two sentences that pose today's question.
-materials: TODO
-numbering: auto                   # items without n: are numbered 1, 2, ... (the warm-up stays unnumbered)
-numbering_after_notes: continue   # the in-class practice after the QuickNotes keeps counting
-headings: warmup                  # the handout prints only the Warm-up heading; problems run on
-targets:                          # TODO: from requirements.md section 2
+  $V = Bh$ works for every prism and cylinder. What do you have to find before you can use it?
+materials: 'Calculator, pencil'
+numbering: auto
+headings: warmup
+numbering_after_notes: continue
+max_pages: 2
+source: 'IL Geometry Unit 5 Lesson 11 (Student Task Statements, Cool-down, Practice Problems); requirements.md.'
+targets:
   - id: LT1
-    understand: 'TODO: Students will understand that ...'
-    able_to: 'TODO: Students will be able to ...'
+    understand: '$V = Bh$ works for every prism and cylinder, right or oblique. Often a measurement is missing first: the height at a right angle to the base (from a right triangle or the sine ratio) or the radius (from the circumference).'
+    able_to: 'Find a missing height or radius, then the volume of a right or oblique prism or cylinder.'
+    standard: 'G-GMD.A.3, G-SRT.C.8'
+  - id: LT2
+    understand: 'The volume of a solid made of prisms and cylinders, or with a hole in it, is a sum or a difference of their volumes.'
+    able_to: 'Find the volume of a composite solid and the percent of it that one part takes up.'
+    standard: 'G-GMD.A.3, G-MG.A.2'
 
 sections:
   - kind: warmup
+    target: LT1
     items:
-      - minutes: 3
-        prompt: 'TODO warm-up prompt.'
-        answer: TODO
+      - id: heights
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: mem
+        prompt:
+          - 'Find the height of each solid. Round to the nearest tenth.'
+          - 'Pythagorean Theorem: $a^2 + b^2 = c^2$. In a right triangle, $\sin(\text{angle}) = \dfrac{\text{opposite}}{\text{hypotenuse}}$.'
+        figure: '5.11_warmup'
+        fill:
+          - ['Height of A:', '16.0 in']
+          - ['Height of B:', '9.2 mm']
+        fill_cols: 2
+        box_w: 0.95
+
   - kind: together
+    target: LT1
     items:
-      - id: together_1
+      - id: diag
         minutes: 5
         target: LT1
-        prompt: 'TODO prompt.'
-        figure: '5.11_example'
-        answer: TODO
+        type: cr
+        demand: pwc
+        prompt: 'The cylinder has radius 5 cm. The 15 cm segment goes from the top edge to the opposite bottom edge. The dashed diameter is $2 \cdot 5 = 10$ cm. Find the volume of the cylinder. Round to the nearest tenth.'
+        figure: '5.11_diag'
+        fill:
+          - ['Base area:', '$25\pi$ cm²']
+          - ['Height:', '$\sqrt{125} \approx 11.2$ cm']
+          - ['Volume:', '878.1 cm³']
+        fill_cols: 2
+        box_w: 1.4
+
   - kind: partner
+    target: LT1
     items:
-      - minutes: 11
+      - id: slant
+        minutes: 3
         target: LT1
-        prompt: 'TODO prompt. Look back at {ref:together_1}.'
-        answer: TODO
-  - kind: notes                   # new page: notes_title + QuickNotes
+        type: cr
+        demand: pwc
+        prompt: 'This oblique cylinder has radius 5 cm. Its slanted side is 10 cm long and makes a 40° angle with the base. Find its height and volume. Round to the nearest tenth.'
+        figure: '5.11_oblique'
+        fill:
+          - ['Height:', '6.4 cm']
+          - ['Volume:', '504.9 cm³']
+        fill_cols: 2
+        box_w: 1.2
+      - id: circ
+        minutes: 3
+        target: LT1
+        type: cr
+        demand: pwc
+        prompt: 'This oblique cylinder has a circumference of 4 m and a height of 2 m. Find its radius and volume. Round to the nearest hundredth.'
+        figure: '5.11_circ'
+        fill:
+          - ['Radius:', '0.64 m']
+          - ['Volume:', '2.55 m³']
+        fill_cols: 2
+        box_w: 1.2
+      - id: cayan
+        minutes: 6
+        target: LT2
+        type: cr
+        demand: dm
+        prompt:
+          - 'The Cayan Tower in Dubai is 306 m tall. Every floor has the same floor plan. The plan is 2 parallelograms put together, so its area is $57 \cdot 35 = 1{,}995$ m².'
+          - 'The core of the building is a cylinder with diameter 17 m. It runs from the bottom to the top and carries air, pipes, and wires.'
+          - 'Round the volumes to the nearest whole number and the percent to the nearest tenth.'
+        figure: '5.11_cayan'
+        fill:
+          - ['Volume of the building:', '610,470 m³']
+          - ['Volume of the core:', '69,456 m³']
+          - ['Percent of the building that is core:', '11.4%']
+        fill_cols: 1
+        box_w: 1.3
+
+  - kind: notes
+
   - kind: apply
+    target: LT2
     items:
-      - minutes: 5
-        target: LT1
-        prompt: 'TODO in-class practice: the core idea on its own, least scaffolded.'
+      - id: hole
+        minutes: 5
+        target: LT2
+        type: cr
+        demand: pwc
+        prompt: 'This cylinder has radius 4 cm and height 10 cm. A hole shaped like a square prism goes through it from top to bottom. The square has 4 cm sides. Find the volume of the solid. Round to the nearest tenth.'
+        figure: '5.11_hole'
         box: 1.5
-        answer: TODO
+        answer: 'Cylinder: $\pi \cdot 4^2 \cdot 10 = 160\pi \approx 502.7$. Hole: $4 \cdot 4 \cdot 10 = 160$. Solid: $160\pi - 160 \approx 342.7$ cm³.'
 
 quicknotes:
   - target: LT1
-    bullets: ['TODO: one fact per bullet.']
+    title: 'I can calculate volumes of right and oblique prisms and cylinders and figures composed of prisms and cylinders.'
+    bullets:
+      - '$V = Bh$ works for every prism and cylinder, right or oblique (Lesson 5.10).'
+      - 'First find what is missing. The height $h$ is measured at a right angle to the base.'
+      - 'A right triangle inside the solid: use $a^2 + b^2 = c^2$.'
+      - 'A slanted side $s$ at an angle to the base: $h = s \cdot \sin(\text{angle})$.'
+      - 'A circumference $C$: $r = C \div (2\pi)$.'
+      - 'A solid with a hole: the volume of the whole solid minus the volume of the hole.'
 
 practice:
-  title: 'TODO topic: practice'
+  title: 'Prisms practice: practice'
   rows:
     - cells:
-        - prompt: 'TODO practice item.'
-          answer: TODO
-        - prompt: 'TODO practice item.'
-          answer: TODO
-  selected: auto                  # answers to selected problems, taken from each item
+        - id: ptri
+          target: LT1
+          prompt: 'This prism has a right triangle for a base. The right angle is at $C$. $AB = 5$, $AC = 4$, and $CF = 8$. What is the volume of the prism?'
+          figure: '5.11_p1'
+          fill: [['Volume:', '48 cubic units']]
+          box_w: 1.5
+          answer: '$BC = \sqrt{5^2 - 4^2} = 3$. $B = \frac{1}{2} \cdot 3 \cdot 4 = 6$. $V = 6 \cdot 8$.'
+        - id: pobl
+          target: LT1
+          prompt: 'This oblique cylinder has radius 2. Slide the base along segment $AB$ to get the top. $AB = 6\sqrt{2}$, and $AB$ makes a 45° angle with the base. What is the volume? Give the exact answer.'
+          figure: '5.11_p2'
+          fill:
+            - ['Height:', '6']
+            - ['Volume:', '$24\pi$']
+          fill_cols: 2
+          box_w: 0.9
+          answer: '$h = 6\sqrt{2} \cdot \sin 45^\circ = 6$. $V = \pi \cdot 2^2 \cdot 6$.'
+    - cells:
+        - id: pbase
+          target: LT1
+          prompt: 'A prism has a height of 5 inches and a volume of 80 cubic inches. Select **all** the figures that could be its base.'
+          select_all: true
+          choices:
+            - 'a square with 4-inch sides'
+            - 'a 2-inch by 8-inch rectangle'
+            - 'a circle with radius 2 inches'
+            - 'a right triangle with legs 4 inches long'
+            - 'a heart shape with area 16 square inches'
+          choice_cols: 2
+          key: 'A, B, E'
+          answer: 'The base must have area $80 \div 5 = 16$ in². The circle has area $4\pi \approx 12.6$; the triangle has area 8.'
+    - heading: SBA review
+      cells:
+        - id: pcurve
+          prompt: 'This solid has curved sides. Every cross-section parallel to the base is a square with 3-unit sides. The solid is 10 units tall. What is its volume? (Lesson 5.10)'
+          figure: '5.11_p4'
+          choices: ['30 cubic units', '60 cubic units', '90 cubic units', 'not enough info']
+          key: C
+          answer: 'Every cross-section has area 9, so $9 \cdot 10 = 90$ (Cavalieri).'
+        - id: pdil
+          prompt: 'A solid has volume 6 cubic units and surface area 22 square units. It is dilated, and the image has surface area 198 square units. What is the volume of the image? (Lesson 5.8)'
+          fill:
+            - ['Scale factor:', '3']
+            - ['Volume of the image:', '162 cubic units']
+          fill_cols: 1
+          box_w: 1.4
+          answer: '$198 \div 22 = 9 = 3^2$, so $k = 3$. $6 \cdot 3^3 = 162$.'
+  selected: []
 
 plan: |
-  **Overview.** TODO: where this lesson sits in the unit.
+  **Overview.** 5.9 gave $V = Bh$ for right prisms and cylinders, and 5.10 showed it works for oblique ones too. Today is practice: the formula is the same every time, but a measurement is missing first. Unit 4 tools (Pythagorean Theorem, sine) come back. Next, 5.12 starts pyramids and cones. Calculators out.
+
+  **Core idea.** Students see that $V = Bh$ always works, so the work is getting $B$ and the straight-up $h$ from what they are given, and subtracting a hole. Printed so you can move past them: both formulas in the warm-up, "diameter $= 2 \cdot 5 = 10$" in {ref:diag}, the Cayan floor area $1{,}995$ m² and "the core is a cylinder" in {ref:cayan}. Spend whole-class time on {ref:diag} (finding the hidden triangle) and the {ref:cayan} share.
+
+  **Objective.** Students will find a missing height or radius and the volume of right and oblique cylinders and of a building with a cylindrical core. **Standards.** G-GMD.A.3, G-SRT.C.8, G-MG.A.2. SMP 1, 4.
 
   **Quick look (30 min).**
   | Time | Part | Who talks |
   |---|---|---|
-  | 0-3 | Warm-up | Students |
-  | 3-8 | Together | Teacher + class |
-  | 8-19 | With a partner | Students (pairs) |
-  | 19-22 | QuickNotes | Teacher + class |
-  | 22-27 | In-class practice | Students (on their own) |
-  | 27-30 | Collect, assign practice | Teacher |
+  | 0-3 | Warm-up | Students, quick share |
+  | 3-8 | Together: Problem {num:diag} | Teacher + class |
+  | 8-20 | With a partner: Problems {num:slant}-{num:cayan} | Pairs, 1 min share |
+  | 20-23 | QuickNotes | Teacher + class |
+  | 23-28 | In-class practice: Problem {num:hole} | Students, on their own |
+  | 28-30 | Collect, assign practice | Teacher |
+
+  **Warm-up (3 min).** A: $\sqrt{17.3^2 - 6.5^2} \approx 16.0$ in. B: $12 \sin 50^\circ \approx 9.2$ mm. Ask "Which side of the triangle is the height in B?" (opposite the 50°). Check calculators are in degree mode.
+
+  **Together (5 min, doc camera).** {ref:diag}. Trace the right triangle on the figure: diameter 10 along the bottom, the left side is the height, the 15 cm segment is the hypotenuse. $10^2 + h^2 = 15^2$, $h = \sqrt{125}$. Then $V = 25\pi \cdot \sqrt{125} \approx 878.1$. Say: "The formula was easy. Finding $h$ was the work." Keep $\sqrt{125}$ in the calculator; rounding to 11.2 first gives 879.6 (accept it).
+
+  **With a partner (12 min).** Launch (30 s): "Which of these three looks hardest? Why?" Then {ref:slant} (3 min), {ref:circ} (3 min), {ref:cayan} (6 min). Turn and talk in any language, then share in English.
+  - Assessing: "Where is the right triangle in {ref:slant}? Which side is 10?" "What does circumference measure? Which formula has $C$ in it?"
+  - Advancing: "In {ref:cayan}, would the percent change if the tower were twice as tall? Why?" (No: core area ÷ floor area $= 226.98 \div 1{,}995$; the height cancels.)
+  - Watch for: using 10 as the height in {ref:slant}; using $\cos$ (gives 7.7); using $C = 4$ as the radius or the diameter in {ref:circ}; radius 17 instead of 8.5 for the core.
+  - Share: one pair explains why the {ref:cayan} percent doesn't depend on 306.
+  - MLL supports: "core" here is the center part of the building, like an apple core. "Circumference" is the distance around the circle. Labeled figures; rounding rules printed in each prompt.
+
+  **QuickNotes (3 min).** Students turn to page 2 only now (the notes list the height, radius, and hole moves, which answer Problems {num:diag}-{num:cayan}). Read together; point each bullet back to its problem.
+
+  **In-class practice (5 min, on their own).** {ref:hole}, the IL cool-down. $160\pi - 160 \approx 342.7$ cm³. Watch for: adding the hole; using 4 as the square's area; using the diameter 8 as the radius. Collect page 2.
+
+guide_notes: |
+  **Source (Dec 3).** Built from IL Geometry Unit 5 Lesson 11 for a 30-minute class. Kept: the warm-up (new heights, formulas printed), the Lesson Summary cylinder ({ref:diag}, Together), Activity 1 solids B and G ({ref:slant}, {ref:circ}), Activity 2 Cayan Tower ({ref:cayan}; the "why $57 \cdot 35$" and "what shape is the core" questions printed as givens), and the cool-down ({ref:hole}). Cut: Activity 1 "least/most difficult" (now a 30-second launch), solids A, C, D, E (plain $V = Bh$, 5.9) and F (another trig height), and the Are you ready for more. Practice: IL 1, 2, 3, 5, 7. Cut IL 4 (water bottle vs $Bh$: 5.10 practice 1), IL 6 (rotated L-shape: 5.9), IL 8 (Pyramid of Khufu: copy of 5.3's in-class problem), IL 9 (Unit 2 bisectors).
+
+  **Scoring notes.** Formative, no points. Score the math, not grammar or spelling. Accept answers without units, decimal commas, small rounding differences from rounding early (879.6 in {ref:diag}, 502.7 in {ref:slant}, 2.5 in {ref:circ}), and answers in terms of $\pi$.
