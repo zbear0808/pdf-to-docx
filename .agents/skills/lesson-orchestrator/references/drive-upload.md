@@ -11,6 +11,7 @@ My Drive/Geometry/
   Unit 3 Similarity/
     Faded scaffolding/                    <- unit-3-similarity-faded/output/* (history copy)
   Unit 4 Right triangles and trig/
+  (Geometry v3 also has Unit 4 Right triangles and trig/ <- unit-4-right-triangle-trig-v3; Unit 5 Solid geometry/ goes in My Drive/Geometry v3/)
 My Drive/Geometry v2/
   Unit 3 Similarity/                      <- units/geometry/unit-3-similarity-v2/output/*
 My Drive/Geometry v3/
